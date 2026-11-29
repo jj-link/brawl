@@ -9,6 +9,10 @@ Sections:
 mo_menu_name/sora_menu_name/sora_menu_name_function_3b4.cpp:
 	.text       start:0x000003B4 end:0x0000044C
 
+mo_menu_name/sora_menu_name/sora_menu_name_function_44c.cpp:
+	.text       start:0x0000044C end:0x000005A8
+	.rodata     start:0x00000010 end:0x00000030
+
 mo_menu_name/sora_menu_name/sora_menu_name_function_5a8.cpp:
 	.text       start:0x000005A8 end:0x000008D0
 

@@ -18,6 +18,13 @@ mo_menu_main/sora_menu_main/sora_menu_main_function_37c.cpp:
 mo_menu_main/sora_menu_main/sora_menu_main_function_3bc.cpp:
 	.text       start:0x000003BC end:0x000003C8
 
+mo_menu_main/sora_menu_main/sora_menu_main_function_3c8.cpp:
+	.text       start:0x000003C8 end:0x00000554
+
+mo_menu_main/sora_menu_main/sora_menu_main_function_554.cpp:
+	.text       start:0x00000554 end:0x00000958
+	.data       start:0x00000558 end:0x00000578
+
 mo_menu_main/sora_menu_main/sora_menu_main_function_2628.cpp:
 	.text       start:0x00002628 end:0x000028A4
 
@@ -473,6 +480,10 @@ mo_menu_main/sora_menu_main/sora_menu_main_function_17f40.cpp:
 mo_menu_main/sora_menu_main/sora_menu_main_function_17fd4.cpp:
 	.text       start:0x00017FD4 end:0x000180A4
 
+mo_menu_main/sora_menu_main/sora_menu_main_function_180a4.cpp:
+	.text       start:0x000180A4 end:0x00018B80
+	.data       start:0x000022B0 end:0x000022D8
+
 mo_menu_main/sora_menu_main/sora_menu_main_function_18b80.cpp:
 	.text       start:0x00018B80 end:0x00018C10
 
@@ -833,6 +844,10 @@ mo_menu_main/sora_menu_main/sora_menu_main_function_23d34.cpp:
 
 mo_menu_main/sora_menu_main/sora_menu_main_function_24220.cpp:
 	.text       start:0x00024220 end:0x000242B0
+
+mo_menu_main/sora_menu_main/sora_menu_main_function_242b0.cpp:
+	.text       start:0x000242B0 end:0x000246B8
+	.data       start:0x00002D60 end:0x00002D7C
 
 mo_menu_main/sora_menu_main/sora_menu_main_function_246b8.cpp:
 	.text       start:0x000246B8 end:0x000248E0

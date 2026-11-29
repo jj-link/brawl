@@ -1264,11 +1264,19 @@ mo_stage/st_mansion/st_mansion_function_a104.cpp:
 mo_stage/st_mansion/st_mansion_function_a1b4.cpp:
 	.text       start:0x0000A1B4 end:0x0000A20C
 
+mo_stage/st_mansion/st_mansion_function_a20c.cpp:
+	.text       start:0x0000A20C end:0x0000A590
+	.data       start:0x000024D8 end:0x000024F4
+
 mo_stage/st_mansion/st_mansion_function_a590.cpp:
 	.text       start:0x0000A590 end:0x0000A640
 
 mo_stage/st_mansion/st_mansion_function_a640.cpp:
 	.text       start:0x0000A640 end:0x0000A698
+
+mo_stage/st_mansion/st_mansion_function_a698.cpp:
+	.text       start:0x0000A698 end:0x0000AA78
+	.data       start:0x00002738 end:0x00002754
 
 mo_stage/st_mansion/st_mansion_function_aa78.cpp:
 	.text       start:0x0000AA78 end:0x0000AB28

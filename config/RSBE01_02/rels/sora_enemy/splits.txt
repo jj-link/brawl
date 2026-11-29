@@ -1914,6 +1914,10 @@ mo_enemy/sora_enemy/sora_enemy_function_21424.cpp:
 mo_enemy/sora_enemy/sora_enemy_function_21464.cpp:
 	.text       start:0x00021464 end:0x00021498
 
+mo_enemy/sora_enemy/sora_enemy_function_21498.cpp:
+	.text       start:0x00021498 end:0x00022118
+	.data       start:0x00002DB0 end:0x00002E88
+
 mo_enemy/sora_enemy/sora_enemy_function_22118.cpp:
 	.text       start:0x00022118 end:0x0002240C
 	.data       start:0x00002E88 end:0x00002EC0
@@ -3134,6 +3138,10 @@ mo_enemy/sora_enemy/sora_enemy_function_32fac.cpp:
 
 mo_enemy/sora_enemy/sora_enemy_function_33048.cpp:
 	.text       start:0x00033048 end:0x000330D8
+
+mo_enemy/sora_enemy/sora_enemy_function_330d8.cpp:
+	.text       start:0x000330D8 end:0x00033544
+	.data       start:0x000051E8 end:0x00005210
 
 mo_enemy/sora_enemy/sora_enemy_function_33544.cpp:
 	.text       start:0x00033544 end:0x00033578
