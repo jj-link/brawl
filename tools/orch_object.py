@@ -7,10 +7,28 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import struct
 import subprocess
+import uuid
 from pathlib import Path
+
+
+def _run_objcopy(objcopy: Path, args: list[str], obj: Path) -> None:
+    """Write objcopy output to a unique temp file and swap it into place.
+
+    GNU binutils objcopy creates an in-place temp file via mktemp("stXXXXXX") in the object's directory when given
+    only one filename; under parallel Ninja builds on Windows, concurrent invocations in the same folder collide
+    with Permission denied. Passing an explicit output file avoids objcopy's internal temp file altogether.
+    """
+    tmp = obj.with_name(f"{obj.name}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp")
+    try:
+        subprocess.run([str(objcopy), *args, str(obj), str(tmp)], check=True)
+        os.replace(tmp, obj)
+    finally:
+        if tmp.exists():
+            tmp.unlink(missing_ok=True)
 
 _SYMBOL = re.compile(r"^([0-9a-fA-F]+) (.{7})\s+(\S+)\s+([0-9a-fA-F]+)\s+(?:\.hidden )?(\S+)\s*$", re.M)
 _ORIGINAL = re.compile(r'^"?([^" =]+)"? = (extab|extabindex):0x([0-9A-Fa-f]+); // type:object size:0x([0-9A-Fa-f]+)', re.M)
@@ -69,7 +87,7 @@ def preserve_symbols(obj: Path, bindings: list[dict], objdump: Path, objcopy: Pa
         args.extend(["--globalize-symbol", name])
     if args:
         metadata = _comment_snapshot(obj.read_bytes(), renames=renames)
-        subprocess.run([str(objcopy), *args, str(obj)], check=True)
+        _run_objcopy(objcopy, args, obj)
         _restore_comment(obj, metadata)
 
 
@@ -157,6 +175,17 @@ def _restore_comment(obj, snapshot):
     obj.write_bytes(data)
 
 
+_POOL_RELOC_KINDS = {"R_PPC_ADDR32": 1}
+_RELOC_ADDEND = re.compile(r"^(.*?)([+-]0x[0-9a-fA-F]+)$")
+
+
+def _parse_reloc_target(spec: str) -> tuple[str, int]:
+    match = _RELOC_ADDEND.match(spec)
+    if not match:
+        return spec, 0
+    return match.group(1), int(match.group(2), 16)
+
+
 def _constant_pool_plan(data, bindings, *, function=None):
     """Validate complete immutable pools and every incoming reference before removing any bytes."""
     sections, names, symbols = _elf_tables(data)
@@ -213,14 +242,46 @@ def _constant_pool_plan(data, bindings, *, function=None):
             cursor += binding["size"]
         if cursor != sections[section][5]:
             raise ValueError("unowned trailing bytes in constant pool")
+    expected_relocs: dict[int, list[tuple[int, int, str, int]]] = {}
+    for binding in bindings:
+        rels = binding.get("relocations") or ()
+        if not rels:
+            continue
+        sec_idx = names.index(binding["section"])
+        for entry in rels:
+            if not isinstance(entry, (list, tuple)) or len(entry) != 3:
+                raise ValueError("invalid constant pool relocation contract")
+            rel_off, kind_name, target_spec = entry
+            if kind_name not in _POOL_RELOC_KINDS:
+                raise ValueError(f"unsupported pool relocation kind: {kind_name}")
+            target_sym, target_addend = _parse_reloc_target(target_spec)
+            expected_relocs.setdefault(sec_idx, []).append(
+                (int(binding["offset"]) + int(rel_off), _POOL_RELOC_KINDS[kind_name], target_sym, target_addend))
+    checked_reloc_sections: set[int] = set()
     for section in sections:
         if section[1] not in {4, 9}:
             continue
         width = 12 if section[1] == 4 else 8
         if section[9] != width or section[5] % width or section[7] >= len(names):
             raise ValueError("invalid ELF relocation section")
-        if section[7] in discard and section[5]:
-            raise ValueError("relocated data is not a numeric constant pool")
+        if section[7] in discard:
+            wanted = expected_relocs.get(section[7])
+            if not wanted:
+                if section[5]:
+                    raise ValueError("relocated data is not a numeric constant pool")
+                continue
+            actual = []
+            for at in range(section[4], section[4] + section[5], width):
+                site, info = struct.unpack_from(">II", data, at)
+                index, kind = info >> 8, info & 255
+                if index >= len(symbols) or symbols[index][2][5] in discard:
+                    raise ValueError("unproven relocation inside constant pool")
+                addend = struct.unpack_from(">i", data, at + 8)[0] if width == 12 else 0
+                actual.append((site, kind, symbols[index][1], addend))
+            if sorted(actual) != sorted(wanted):
+                raise ValueError("constant pool relocations changed")
+            checked_reloc_sections.add(section[7])
+            continue
         for at in range(section[4], section[4] + section[5], width):
             site, info = struct.unpack_from(">II", data, at)
             index, kind = info >> 8, info & 255
@@ -232,6 +293,8 @@ def _constant_pool_plan(data, bindings, *, function=None):
                         or site % 4 != (0 if kind == 109 else 2)
                         or not owner[1] <= site <= owner[1] + owner[2] - (4 if kind == 109 else 2)):
                     raise ValueError("unproven reference into constant pool")
+    if checked_reloc_sections != set(expected_relocs):
+        raise ValueError("missing expected constant pool relocations")
     return {b["name"]: symbols[index][2][2] for b in bindings for index in selected
             if symbols[index][1] == b["name"]}
 
@@ -245,7 +308,7 @@ def externalize_constants(obj: Path, bindings: list[dict], objcopy: Path) -> Non
     metadata = _comment_snapshot(data, external={b["name"]: b["original"] for b in bindings})
     args = [arg for b in bindings for arg in ("--redefine-sym", f'{b["name"]}={b["original"]}',
                                             "--globalize-symbol", b["original"])]
-    subprocess.run([str(objcopy), *args, str(obj)], check=True)
+    _run_objcopy(objcopy, args, obj)
     data = bytearray(obj.read_bytes())
     _, names, symbols = _elf_tables(data)
     originals = {b["original"]: b for b in bindings}
@@ -262,8 +325,7 @@ def externalize_constants(obj: Path, bindings: list[dict], objcopy: Path) -> Non
     if changed != originals.keys():
         raise ValueError("objcopy lost constant symbols")
     obj.write_bytes(data)
-    subprocess.run([str(objcopy), *[f"--remove-section={s}" for s in sorted({b["section"] for b in bindings})],
-                    str(obj)], check=True)
+    _run_objcopy(objcopy, [f"--remove-section={s}" for s in sorted({b["section"] for b in bindings})], obj)
     _restore_comment(obj, metadata)
 
 
