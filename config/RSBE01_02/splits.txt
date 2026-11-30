@@ -25310,6 +25310,11 @@ havok/fn_802BDA88.cpp:
 	extab       start:0x80007AB4 end:0x80007ABC
 	extabindex  start:0x8000A87C end:0x8000A888
 
+havok/fn_802BE124.cpp:
+	.text       start:0x802BE124 end:0x802BE7C4
+	extab       start:0x80007ABC end:0x80007AC4
+	extabindex  start:0x8000A888 end:0x8000A894
+
 havok/fn_802BFA30.cpp:
 	extab       start:0x80007ADC end:0x80007AF4
 	extabindex  start:0x8000A8B8 end:0x8000A8C4
@@ -34004,6 +34009,9 @@ network/fn_803AF38C.c:
 
 network/fn_803AF50C.c:
 	.text       start:0x803AF50C end:0x803AF67C
+
+network/fn_803AF67C.c:
+	.text       start:0x803AF67C end:0x803AFA84
 
 network/fn_803AFA84.c:
 	.text       start:0x803AFA84 end:0x803AFB84
