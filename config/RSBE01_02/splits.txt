@@ -23997,6 +23997,12 @@ havok/fn_802987A4.cpp:
 havok/fn_80298EA8.cpp:
 	.text       start:0x80298EA8 end:0x80298EAC
 
+havok/fn_80298EAC.cpp:
+	.text       start:0x80298EAC end:0x802997C0
+	extab       start:0x80006710 end:0x80006718
+	extabindex  start:0x80009AA8 end:0x80009AB4
+	.data       start:0x80486604 end:0x80486668
+
 havok/fn_802997C0.cpp:
 	.text       start:0x802997C0 end:0x802997CC
 
@@ -29210,6 +29216,11 @@ havok/fn_8031D9AC.cpp:
 	extab       start:0x80008C94 end:0x80008C9C
 	extabindex  start:0x8000BC14 end:0x8000BC20
 	.text       start:0x8031D9AC end:0x8031DBD8
+
+havok/fn_8031DEE0.cpp:
+	.text       start:0x8031DEE0 end:0x8031E6FC
+	extab       start:0x80008CA4 end:0x80008CAC
+	extabindex  start:0x8000BC2C end:0x8000BC38
 
 havok/fn_8031EA8C.cpp:
 	extab       start:0x80008CBC end:0x80008CC4
