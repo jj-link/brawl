@@ -28776,6 +28776,11 @@ havok/fn_80303004.cpp:
 havok/fn_8030300C.cpp:
 	.text       start:0x8030300C end:0x80303018
 
+havok/fn_80303018.cpp:
+	.text       start:0x80303018 end:0x80303700
+	extab       start:0x800087DC end:0x800087E4
+	extabindex  start:0x8000B704 end:0x8000B710
+
 havok/fn_80303700.cpp:
 	.text       start:0x80303700 end:0x80303704
 
