@@ -6698,3 +6698,543 @@ extern "C" void fn_124_7848(void* a, int b, Pair* c) {
 }
 }  // namespace decomp_orch_fn_124_7848
 // decomp-orchestrator: end fn_124_7848
+
+// decomp-orchestrator: begin fn_124_70
+#include <new>
+#include <ft/ft_fighter_build_data.h>
+#include <so/so_heap_module_impl.h>
+#include <so/so_module_accesser.h>
+#include <so/so_value_accesser.h>
+#include <ft/ft_common_data_accesser.h>
+#include <ft/ft_cancel_module.h>
+#include <so/event/so_event_manage_module_impl.h>
+#include <types.h>
+class ftInsideEventManageModuleTypes;
+template<u32, u32, u32, u32, u32, u32, u32, u32, u32, u32,
+         u32, u32, u32, u32, u32, u32, u32, u32, u32, class>
+class soInsideEventManageModuleBuildConfig;
+namespace decomp_orch_fn_124_70 {
+#pragma optimization_level reset
+#pragma use_simple_stdpnew on
+
+
+
+
+
+
+
+
+
+#pragma force_active on
+
+#ifndef soInsideEventManageModuleBuilder_MEMBER_LIST
+
+
+
+
+template<class Config, class Types>
+class soInsideEventManageModuleBuilder {
+public:
+    soInsideEventManageModuleBuilder();
+};
+#endif
+
+typedef soInsideEventManageModuleBuildConfig<
+    32, 40, 4, 4, 4, 4, 4, 4, 5, 4, 4, 4, 4, 4, 1, 1, 0, 2, 1,
+    ftInsideEventManageModuleTypes
+> PurinEventConfig;
+
+typedef soInsideEventManageModuleBuilder<
+    PurinEventConfig, ftInsideEventManageModuleTypes
+> PurinEventBuilder;
+
+namespace decomp_orch_fn_124_70 {
+
+struct PurinBuildQueries : soModuleAccesserBuildData {
+    virtual s32 getHeapSlotNo() const = 0;
+    virtual void* getModelExtendNodeTable() const = 0;
+    virtual float getModelScale() const = 0;
+    virtual soSoundIdExchanger* getSoundIdExchanger() const = 0;
+    virtual soPreCheckAnimCmdData* getPreCheckAnimCmdData() const = 0;
+    virtual void* getEffectNodeData() const = 0;
+    virtual soEffectScreenData* getEffectScreenData() const = 0;
+    virtual s32* getTerritoryRect() const = 0;
+    virtual void* getTerritoryParam() const = 0;
+    virtual void* getTargetSearchParam() const = 0;
+    virtual soIkData* getIkData() const = 0;
+    virtual float getSlopeAngleLimit() const = 0;
+};
+
+struct AnimLocals {
+    signed char flags[11];
+    char pad0;
+    short kinds[11];
+    char pad1[2];
+    void* pairs[22];
+    unsigned int buildData[12];
+    void* finalData[14];
+};
+
+class PairRegister {
+public:
+    virtual void v08();
+    virtual void v0c(void**, short*);
+};
+
+class RegisterVirtual {
+public:
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14(int, void*);
+};
+
+class AnimModuleVirtual {
+public:
+    virtual void v08(); virtual void v0c(void*); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2c(void*); virtual void v30(); virtual void v34();
+    virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54();
+    virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64();
+    virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74();
+    virtual void v78(void**, int); virtual void v7c(); virtual void v80(); virtual void v84();
+    virtual void v88(); virtual void v8c(void*);
+};
+
+class CheckVirtual {
+public:
+    virtual int v08();
+};
+
+#define VALUE() ((soEventManager*)((char*)((soModuleAccesser*)(b + 0x9D0))->m_enumerationStart->m_eventManageModule + 8))->getManageId()
+#define PAIR(i, first, second, kind) \
+    local.kinds[i] = kind; \
+    local.pairs[2 * i] = first; \
+    local.pairs[2 * i + 1] = second; \
+    ((PairRegister*)*(void**)((char*)*(void**)(b + 0xAA8) + 0x6C))->v0c(&local.pairs[2 * i], &local.kinds[i])
+#define SCRIPT(i, offset, count, kind, declaration, target) \
+    data->getAnimCmdData(i, 2); \
+    data->getAnimCmdData(i, 1); \
+    { \
+        void* commands = data->getAnimCmdData(i, 0); \
+        declaration target = scripts + offset; \
+        fn_27_C7744(target, commands, count); \
+        fn_27_D22D0(target + 0x14, 0); \
+        fn_124_7574(target + 0xC0, target, lbl_27_bss_D8C, lbl_27_bss_D8C); \
+        local.flags[i] = 0; \
+        short value = VALUE(); \
+        fn_124_7590(target + 0xDC, value, target + 0x14, i, 1, lbl_124_rodata_4, &local.flags[i]); \
+        PAIR(i, target + 0xDC, target + 0xC0, kind); \
+    }
+
+extern "C" {
+void fn_27_1257EC(void*, int, int, int, void*);
+void fn_27_14B5F8(void*, void*);
+void fn_27_3513C(void*, short, void*, void*);
+void fn_27_64C8C(void*, void*, int);
+void fn_27_65EE4(void*, void*);
+void fn_27_154088(void*, void*);
+void fn_27_693F4(void*, void*);
+void fn_27_5B248(void*, void*, void*, int);
+void fn_124_5ED8(void*, int, int, unsigned char, void*);
+void fn_124_5F40(void*, void*, float, void*, void*);
+void fn_124_5FC8(void*, void*, void*);
+void fn_124_5AB8(void*, s32, void*);
+void fn_124_619C(void*, void*, void*);
+void fn_124_620C(void*, void*, void*);
+void fn_124_6270(void*, void*, int, unsigned char, void*);
+void fn_124_6334(void*, void*, int, unsigned char, void*);
+void fn_124_63F8(void*, void*, int, unsigned char);
+void fn_124_64CC(void*, void*, int, unsigned char);
+void fn_124_65A0(void*, void*, int, unsigned char, void*);
+void fn_124_6638(void*, void*, void*);
+void fn_124_66A4(void*, void*, void*);
+void fn_124_6700(void*, void*, void*, void*);
+void fn_124_6790(void*, void*);
+void fn_124_67E4(void*, void*, short);
+void fn_124_6854(void*, void*, void*, void*, void*);
+void fn_27_A1DA4(void*, void*, void*);
+void fn_124_68C0(void*, short);
+void fn_124_6904(void*, void*, void*, void*);
+void fn_124_6DBC(void*, void*);
+void fn_124_718C(void*);
+void fn_124_71EC(void*, void*);
+void fn_124_7300(void*, void*, void*, void*, void*, void*, void*);
+void fn_27_14FBD8(void*, void*);
+void fn_124_73CC(void*, void*, unsigned char, void*);
+void fn_124_7464(void*, void*, void*);
+void fn_27_ACAC4(void*, void*, int, int, unsigned char, float);
+void fn_27_B62E4(void*, void*, float, int);
+void fn_124_74F8(void*, void*, void*);
+void fn_27_BEBB4(void*, void*, int, int);
+void fn_27_C20D8(void*, void*, int, int, void*);
+void fn_27_196664(void*, void*);
+void fn_27_5BED0(void*, void*);
+void fn_27_14CCEC(void*, void*);
+void fn_27_C74BC(void*, void*, int);
+void fn_27_1A60B8(void*, int);
+void fn_27_D22D0(void*, int);
+void fn_27_C7744(void*, void*, int);
+void* fn_124_7720();
+void fn_124_7574(void*, void*, void*, void*);
+void fn_124_7590(void*, short, void*, int, int, float, signed char*);
+void fn_124_7790(void*, void*, int);
+void fn_27_1A079C(void*, int);
+void* fn_124_780C(void*, int);
+void fn_124_7848(void*, int, void*);
+void* __dynamic_cast(void*, long, const void*, const void*, short);
+void fn_27_14E0B8(void*, void*);
+void fn_27_1404D4(void*, void*);
+void fn_124_5AA4(void*, int);
+void fn_27_17437C(void*, void*);
+void fn_27_126470(void*);
+void fn_27_C749C(void*);
+extern char lbl_124_data_10A4[], lbl_124_data_114C[], lbl_124_data_F1C[], lbl_124_data_F9C[];
+extern char lbl_124_data_11C[];
+extern char lbl_27_data_2F9F8[], lbl_27_data_2FAA0[], lbl_27_data_2FB48[];
+extern char lbl_27_data_2FBF0[], lbl_27_data_2FC98[], lbl_27_data_2FD40[], lbl_27_data_2FDE8[];
+extern char lbl_27_bss_8BFC[], lbl_124_bss_22C[], lbl_124_bss_23C[], lbl_124_bss_24C[], lbl_124_bss_25C[];
+extern char lbl_27_bss_8C0C[], lbl_27_bss_8C1C[], lbl_27_bss_8C2C[], lbl_27_bss_8C3C[];
+extern char lbl_27_bss_8C4C[], lbl_27_bss_8C5C[], lbl_27_bss_8C6C[];
+extern float lbl_124_rodata_4;
+extern char lbl_27_bss_D8C[], lbl_27_bss_8C4[];
+extern float lbl_124_rodata_0;
+extern char lbl_124_data_600[];
+extern char lbl_27_bss_3AC[];
+extern char lbl_27_bss_3CC[];
+extern char lbl_27_bss_4BC[];
+extern char lbl_27_bss_46C0[];
+extern char lbl_27_bss_46D8[];
+extern char lbl_27_bss_5B0[];
+extern char lbl_27_bss_5D8[];
+extern char lbl_27_bss_69C[];
+extern char lbl_27_bss_A48[];
+}
+
+template<char* Table>
+struct PurinPool {
+    void* vtable;
+    PurinPool() {
+        fn_124_5AA4(this, 0);
+        vtable = Table;
+    }
+};
+
+template<char* Table>
+struct PurinListener {
+    void* vtable;
+    void* secondaryVtable;
+    PurinListener(void* accesser) {
+        fn_27_17437C(this, accesser);
+        vtable = Table;
+        secondaryVtable = Table + 0x40;
+    }
+};
+
+
+
+extern "C" void* fn_124_70(
+    char* self, int entryId, int instHeap, int modelHeap, int motionHeap)
+{
+    char* extraCommand;
+    char* finalCommand;
+    void* early_main0;
+    void* early_main1;
+    void* early_constant;
+    char* command;
+    char* motionCommand;
+    Heaps::HeapType motionInstanceHeap;
+    char* listeners;
+    char* scripts;
+    char* b;
+    fn_27_1257EC(self, entryId, 0x25, instHeap, self + 0xB64);
+
+    *(char**)(self + 0x3C) = lbl_124_data_600;
+    *(char**)(self + 0x40) = lbl_124_data_600 + 0x64;
+    *(char**)(self + 0x48) = lbl_124_data_600 + 0x70;
+    *(char**)(self + 0x54) = lbl_124_data_600 + 0x84;
+    *(char**)(self + 0x64) = lbl_124_data_600 + 0xDC;
+    *(char**)(self + 0x70) = lbl_124_data_600 + 0xEC;
+    *(char**)(self + 0x7C) = lbl_124_data_600 + 0xFC;
+    *(char**)(self + 0x88) = lbl_124_data_600 + 0x110;
+    *(char**)(self + 0x94) = lbl_124_data_600 + 0x128;
+    *(char**)(self + 0xA0) = lbl_124_data_600 + 0x140;
+    *(char**)(self + 0xAC) = lbl_124_data_600 + 0x158;
+    *(char**)(self + 0xB8) = lbl_124_data_600 + 0x16C;
+    *(char**)(self + 0xC4) = lbl_124_data_600 + 0x180;
+    *(char**)(self + 0xD0) = lbl_124_data_600 + 0x190;
+    *(char**)(self + 0xDC) = lbl_124_data_600 + 0x1C4;
+    *(char**)(self + 0xE8) = lbl_124_data_600 + 0x1D4;
+    *(char**)(self + 0xF4) = lbl_124_data_600 + 0x1E8;
+    *(char**)(self + 0x100) = lbl_124_data_600 + 0x254;
+
+    AnimLocals local;
+    new (local.buildData) ftFighterBuildData(
+        entryId, Fighter_Jigglypuff, (Heaps::HeapType)instHeap,
+        (Heaps::HeapType)modelHeap, (Heaps::HeapType)motionHeap, 0,
+        *(soModuleAccesser**)(self + 0x60), -1, self + 0x9A38, self + 0x9A40);
+
+    b = self + 0x194;
+    new (b) PurinEventBuilder;
+
+    new (b + 0x9D0) soModuleAccesser(
+        (StageObject*)self,
+        (soResourceModule*)(b + 0x1168),
+        (soModelModule*)(b + 0x1374),
+        (soMotionModule*)(b + 0x1664),
+        (soPostureModule*)(b + 0x1810),
+        (soGroundModule*)(b + 0x18D8),
+        (soSituationModule*)(b + 0x1930),
+        b + 0x199C,
+        (soCollisionAttackModule*)(b + 0x1FFC),
+        (soCollisionHitModule*)(b + 0x2990),
+        (soCollisionShieldModule*)(b + 0x2BBC),
+        (soCollisionShieldModule*)(b + 0x3624),
+        (soCollisionShieldModule*)lbl_27_bss_3AC,
+        b + 0x37F8,
+        (soCollisionSearchModule*)lbl_27_bss_3CC,
+        (soDamageModule*)(b + 0x398C),
+        b + 0x3A90,
+        b + 0x3AF4,
+        (soStopModule*)(b + 0x3B28),
+        b + 0x3B4C,
+        b + 0x3C00,
+        (soSoundModule*)(b + 0x3C30),
+        (soLinkModule*)(b + 0x3DD0),
+        (soVisibilityModule*)(b + 0x3E24),
+        (soControllerModule*)(b + 0x440C),
+        (soCameraModule*)(b + 0x45C8),
+        (soWorkManageModule*)(b + 0x45EC),
+        lbl_27_bss_4BC,
+        (soAnimCmdModule*)(b + 0x4620),
+        (soStatusModule*)(b + 0x54F8),
+        lbl_27_bss_46C0,
+        lbl_27_bss_46D8,
+        (soKineticModule*)(b + 0x55A8),
+        (soEventManageModule*)(b + 0xB8),
+        b + 0x71B8,
+        (soEffectModule*)(b + 0x7260),
+        b + 0x7398,
+        (soAreaModule*)(b + 0x73D8),
+        lbl_27_bss_5B0,
+        lbl_27_bss_5D8,
+        b + 0x7740,
+        b + 0x7788,
+        (soShadowModule*)(b + 0x7808),
+        (soItemManageModule*)(b + 0x78F4),
+        (soColorBlendModule*)(b + 0x7960),
+        b + 0x7AB4,
+        b + 0x7B00,
+        (soSlowModule*)(b + 0x7B68),
+        lbl_27_bss_69C,
+        b + 0xAB0,
+        (soParamCustomizeModule*)(b + 0xAC8),
+        b + 0x7BA4);
+
+    #define data ((PurinBuildQueries*)local.buildData)
+    modelHeap = data->getHeapSlotNo();
+    motionCommand = (char*)data->getNWMotionInstanceHeap();
+    command = (char*)data->getNWModelInstanceHeap();
+    Heaps::HeapType instanceHeap = data->getInstanceHeap();
+    new (b + 0xAB0) soHeapModuleImpl(
+        instanceHeap, (Heaps::HeapType)(long)command, (Heaps::HeapType)(long)motionCommand, modelHeap);
+
+    fn_27_14B5F8(b + 0xAC8, b + 0x9D0);
+    fn_124_5ED8(b + 0x115C, data->getMdlResId(), data->getAnmResId(),
+                data->getResGroupNo(), b + 0x9D0);
+
+    motionCommand = (char*)data->getModelExtendNodeTable();
+    float modelScale = data->getModelScale();
+    fn_124_5F40(b + 0x1180, b + 0x9D0, modelScale, motionCommand, lbl_27_bss_A48);
+    fn_124_5FC8(b + 0x1440, b + 0x9D0, data->getMotionData());
+    fn_124_619C(b + 0x17D4, b + 0x9D0, lbl_27_bss_A48);
+    fn_124_620C(b + 0x1888, b + 0x9D0, data->getGroundConditionChecker());
+
+    short heapValue = VALUE();
+    fn_27_3513C(b + 0x1930, heapValue, b + 0x9D0, lbl_27_bss_A48);
+    fn_124_5AB8(b + 0x196C, data->getTeam(), b + 0x9D0);
+    fn_124_6270(b + 0x19E0, b + 0x9D0, *(int*)(self + 0x28),
+                (unsigned char)(*(unsigned int*)(self + 0x2C) >> 7),
+                lbl_27_bss_A48);
+    fn_124_6334(b + 0x209C, b + 0x9D0, *(int*)(self + 0x28),
+                (unsigned char)(*(unsigned int*)(self + 0x2C) >> 7),
+                lbl_27_bss_A48);
+    fn_124_63F8(b + 0x29F8, b + 0x9D0, *(int*)(self + 0x28),
+                (unsigned char)(*(unsigned int*)(self + 0x2C) >> 7));
+    fn_124_64CC(b + 0x2C10, b + 0x9D0, *(int*)(self + 0x28),
+                (unsigned char)(*(unsigned int*)(self + 0x2C) >> 7));
+    fn_124_65A0(b + 0x367C, b + 0x9D0, *(int*)(self + 0x28),
+                (unsigned char)(*(unsigned int*)(self + 0x2C) >> 7),
+                lbl_27_bss_A48);
+    fn_124_6638(b + 0x38E0, b + 0x9D0, lbl_27_bss_A48);
+    fn_27_64C8C(b + 0x3A90, b + 0x9D0, 1);
+    fn_27_65EE4(b + 0x3AF4, b + 0x9D0);
+    fn_27_154088(b + 0x3B28, b + 0x9D0);
+    fn_27_693F4(b + 0x3B4C, b + 0x9D0);
+    fn_124_66A4(b + 0x3B84, b + 0x9D0, data->getShakeData());
+    fn_124_6700(b + 0x3C1C, b + 0x9D0, data->getSoundIdExchanger(), lbl_27_bss_A48);
+    fn_124_6790(b + 0x3C8C, b + 0x9D0);
+    fn_27_5B248(b + 0x3E24, b + 0x9D0, data->getVisibilityData(), 2);
+
+    short heapValue2 = VALUE();
+    fn_124_67E4(b + 0x3E54, b + 0x9D0, heapValue2);
+
+    motionCommand = (char*)data->getCameraClipSphereSet();
+    void* visibility1 = data->getCameraRangeSet();
+    fn_124_6854(b + 0x4578, b + 0x9D0, visibility1, motionCommand, lbl_27_bss_A48);
+    void* work = data->getParamAccesser();
+    fn_27_A1DA4(b + 0x45EC, b + 0x9D0, work);
+    short value3 = VALUE();
+    fn_124_68C0(b + 0x4620, value3);
+    motionCommand = (char*)data->getPreCheckAnimCmdData();
+    void* work1 = data->getStatusData();
+    fn_124_6904(b + 0x4714, b + 0x9D0, work1, motionCommand);
+    fn_124_6DBC(b + 0x55A8, b + 0x9D0);
+    fn_124_718C(b + 0x58B0);
+    fn_124_71EC(b + 0x5A94, b + 0x9D0);
+    fn_124_7300(b + 0x71F4, b + 0x9D0, data->getEffectNodeData(), data->getEffectEmitData(), data->getEffectCommonData(), data->getEffectScreenData(), lbl_27_bss_A48);
+    fn_27_14FBD8(b + 0x7398, b + 0x9D0);
+    int status = data->getAreaCategory();
+    fn_124_73CC(b + 0x73C8, b + 0x9D0, (unsigned char)status, lbl_27_bss_A48);
+    data->getTerritoryRect();
+    data->getTerritoryParam();
+    data->getTargetSearchParam();
+    void* kinetic = data->getIkData();
+    fn_124_7464(b + 0x773C, b + 0x9D0, kinetic);
+    float slope = data->getSlopeAngleLimit();
+    fn_27_ACAC4(b + 0x7788, b + 0x9D0, 0, 1, 0, slope);
+    fn_27_B62E4(b + 0x7808, b + 0x9D0, lbl_124_rodata_0, 0);
+    void* effect = data->getItemNodeData();
+    fn_124_74F8(b + 0x7850, b + 0x9D0, effect);
+    fn_27_BEBB4(b + 0x7960, b + 0x9D0, 10, 1);
+    void* jostle = data->getJostleData();
+    fn_27_C20D8(b + 0x7AB4, b + 0x9D0, 0, 8, jostle);
+    fn_27_196664(b + 0x7B00, b + 0x9D0);
+    fn_27_5BED0(b + 0x7B68, b + 0x9D0);
+    fn_27_14CCEC(b + 0x7BA4, b + 0x9D0);
+
+    if (((CheckVirtual*)(b + 0x5A70))->v08() == 0) {
+        ((RegisterVirtual*)*(void**)((char*)*(void**)(b + 0xAA8) + 0x64))->v14(1, b + 0x5A70);
+    }
+    fn_27_C74BC(b + 0x7D24, *(void**)((char*)*(void**)((char*)local.buildData + 0x0C) + 0x18), 14);
+    scripts = b + 0x7D34;
+    fn_27_1A60B8(scripts, 0);
+    fn_27_1A60B8(scripts + 0x48C, 0);
+    fn_27_D22D0(scripts + 0x91C, 0);
+    void* defaultScript = fn_124_7720();
+    fn_124_7574(scripts + 0x9C8, scripts, scripts + 0x48C, defaultScript);
+    local.flags[0] = 0;
+    short initialValue = VALUE();
+    fn_124_7590(scripts + 0x9E4, initialValue, scripts + 0x91C, 0, 1, lbl_124_rodata_4, &local.flags[0]);
+    fn_124_7790(scripts, 0, 0x120);
+    fn_124_7790(scripts + 0x48C, 0, 0x120);
+    fn_124_7790(fn_124_7720(), 0, 0);
+    PAIR(0, scripts + 0x9E4, scripts + 0x9C8, 1);
+    SCRIPT(1, 0xA34, 0x1F5, 2, char*, target)
+    SCRIPT(2, 0xB60, 0x1F5, 0x40, , command)
+    SCRIPT(3, 0xC8C, 0x1F5, 0x40, char*, target)
+    SCRIPT(4, 0xDB8, 0x1F5, 2, char*, target)
+    SCRIPT(5, 0xEE4, 0x1F5, 0x20, char*, target)
+    SCRIPT(6, 0x1010, 0x1F5, 0x80, char*, target)
+    SCRIPT(7, 0x113C, 0x1F5, 0x80, char*, target)
+    SCRIPT(8, 0x1268, 0x1F5, 0x20, , motionCommand)
+    {
+        extraCommand = scripts + 0x1394;
+        char* target = extraCommand;
+        local.flags[9] = 1;
+        short value = VALUE();
+        fn_124_7590(target, value, target + 0x50, 9, 1, lbl_124_rodata_4, &local.flags[9]);
+        fn_27_1A079C(target + 0x50, 0);
+        PAIR(9, target, lbl_27_bss_8C4, 4);
+    }
+    SCRIPT(10, 0x14B8, 0x29, 0x10, , finalCommand)
+
+    early_main0 = data->getAnimCmdData(0, 0);
+    fn_124_7790(fn_124_780C(scripts, 0), early_main0, 0x112);
+    early_main1 = data->getAnimCmdData(0, 1);
+    fn_124_7790(fn_124_780C(scripts, 1), early_main1, 0x112);
+    fn_124_7790(fn_124_780C(scripts, 0),
+        *(void**)((char*)*(void**)((char*)local.buildData + 0x0C) + 0x24), 14);
+    fn_124_7790(fn_124_780C(scripts, 1),
+        *(void**)((char*)*(void**)((char*)local.buildData + 0x0C) + 0x28), 14);
+    void* disguise0 = ((ftFighterBuildData*)local.buildData)->getAnimCmdDisguiseList(false, 0);
+    fn_124_7848(scripts, 0, disguise0);
+    void* disguise1 = ((ftFighterBuildData*)local.buildData)->getAnimCmdDisguiseList(false, 1);
+    fn_124_7848(scripts, 1, disguise1);
+    ((AnimModuleVirtual*)*(void**)((char*)*(void**)(b + 0xAA8) + 0x70))->v8c(b + 0x7D24);
+
+    early_constant = soValueAccesser::getConstantIndefinite((soModuleAccesser*)(b + 0x9D0), 0xA805, 0);
+    void* cast = __dynamic_cast(*(void**)((char*)*(void**)(b + 0xAA8) + 0x90), 0,
+                               lbl_124_data_10A4, lbl_124_data_114C, 0);
+    if (cast) fn_27_14E0B8(cast, early_constant);
+    ((AnimModuleVirtual*)*(void**)((char*)*(void**)(b + 0xAA8) + 0x90))->v2c(early_constant);
+    fn_27_1404D4(self + 0x94AC, *(void**)(self + 0x60));
+    new (self + 0x94E8) PurinPool<lbl_124_data_F1C>;
+    b = *(char**)(self + 0x60);
+    listeners = self + 0x99A0;
+    fn_124_5AA4(listeners, 0);
+    *(void**)listeners = lbl_124_data_F9C;
+    #define CONSTRUCT_LISTENER(offset, table) \
+        new (listeners + offset) PurinListener< table >(b)
+    CONSTRUCT_LISTENER(0x08, lbl_27_data_2F9F8);
+    CONSTRUCT_LISTENER(0x20, lbl_27_data_2FAA0);
+    CONSTRUCT_LISTENER(0x34, lbl_27_data_2FB48);
+    CONSTRUCT_LISTENER(0x48, lbl_27_data_2FBF0);
+    CONSTRUCT_LISTENER(0x5C, lbl_27_data_2FC98);
+    CONSTRUCT_LISTENER(0x70, lbl_27_data_2FD40);
+    CONSTRUCT_LISTENER(0x84, lbl_27_data_2FDE8);
+    #undef CONSTRUCT_LISTENER
+    *(void**)(self + 0x9A38) = soValueAccesser::getConstantIndefinite((soModuleAccesser*)*(void**)(self + 0x60), 0xA7F9, 0);
+    *(int*)(self + 0x9A3C) = 1;
+    *(void**)(self + 0x9A40) = soValueAccesser::getConstantIndefinite((soModuleAccesser*)*(void**)(self + 0x60), 0xA7FC, 0);
+    *(int*)(self + 0x9A44) = 1;
+    fn_27_126470(self);
+    ((ftCancelModule*)(self + 0x94AC))->postInitialize(*(soModuleAccesser**)(self + 0x60));
+    *(char**)(self + 0x3C) = lbl_124_data_11C;
+    *(char**)(self + 0x40) = lbl_124_data_11C + 0x64;
+    *(char**)(self + 0x48) = lbl_124_data_11C + 0x70;
+    *(char**)(self + 0x54) = lbl_124_data_11C + 0x84;
+    *(char**)(self + 0x64) = lbl_124_data_11C + 0xDC;
+    *(char**)(self + 0x70) = lbl_124_data_11C + 0xEC;
+    *(char**)(self + 0x7C) = lbl_124_data_11C + 0xFC;
+    *(char**)(self + 0x88) = lbl_124_data_11C + 0x110;
+    *(char**)(self + 0x94) = lbl_124_data_11C + 0x128;
+    *(char**)(self + 0xA0) = lbl_124_data_11C + 0x140;
+    *(char**)(self + 0xAC) = lbl_124_data_11C + 0x158;
+    *(char**)(self + 0xB8) = lbl_124_data_11C + 0x16C;
+    *(char**)(self + 0xC4) = lbl_124_data_11C + 0x180;
+    *(char**)(self + 0xD0) = lbl_124_data_11C + 0x190;
+    *(char**)(self + 0xDC) = lbl_124_data_11C + 0x1C4;
+    *(char**)(self + 0xE8) = lbl_124_data_11C + 0x1D4;
+    *(char**)(self + 0xF4) = lbl_124_data_11C + 0x1E8;
+    *(char**)(self + 0x100) = lbl_124_data_11C + 0x254;
+    fn_27_C749C(self + 0x9A48);
+    *(void**)(self + 0x9A58) = g_ftCommonDataAccesser.getData((ftKind)0x25);
+    local.finalData[0] = lbl_27_bss_8BFC;
+    local.finalData[1] = lbl_124_bss_22C;
+    local.finalData[2] = lbl_124_bss_23C;
+    local.finalData[3] = lbl_124_bss_24C;
+    local.finalData[4] = lbl_124_bss_25C;
+    local.finalData[5] = lbl_27_bss_8C0C;
+    local.finalData[6] = lbl_27_bss_8C1C;
+    local.finalData[7] = lbl_27_bss_8C2C;
+    local.finalData[8] = lbl_27_bss_8C3C;
+    local.finalData[9] = lbl_27_bss_8C4C;
+    local.finalData[10] = lbl_27_bss_8C5C;
+    local.finalData[11] = lbl_27_bss_8C6C;
+    local.finalData[12] = lbl_124_bss_25C;
+    local.finalData[13] = lbl_124_bss_25C;
+    ((AnimModuleVirtual*)*(void**)((char*)*(void**)((char*)*(void**)(self + 0x60) + 0xD8) + 0x70))->v78(local.finalData, 14);
+
+    return self;
+}
+
+#undef data
+#undef SCRIPT
+#undef PAIR
+#undef VALUE
+
+} // namespace decomp_orch_fn_124_70
+}  // namespace decomp_orch_fn_124_70
+// decomp-orchestrator: end fn_124_70
