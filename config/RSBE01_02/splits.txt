@@ -7963,6 +7963,9 @@ sora/misc/fn_800FECD4.cpp:
 sora/misc/fn_800FED80.cpp:
 	.text       start:0x800FED80 end:0x800FEE4C
 
+sora/misc/fn_800FEE4C.cpp:
+	.text       start:0x800FEE4C end:0x800FEF94
+
 sora/misc/fn_800FEF94.cpp:
 	.text       start:0x800FEF94 end:0x800FEFC0
 
@@ -26976,6 +26979,9 @@ havok/fn_802D8204.cpp:
 
 havok/fn_802D830C.cpp:
 	.text       start:0x802D830C end:0x802D8340
+
+havok/fn_802D8340.cpp:
+	.text       start:0x802D8340 end:0x802D851C
 
 havok/fn_802D851C.cpp:
 	.text       start:0x802D851C end:0x802D85DC
