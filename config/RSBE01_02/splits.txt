@@ -114,6 +114,9 @@ sora/misc/fn_8000DB68.cpp:
 sora/misc/fn_8000DB80.cpp:
 	.text       start:0x8000DB80 end:0x8000DBA8
 
+sora/misc/fn_8000DBA8.cpp:
+	.text       start:0x8000DBA8 end:0x8000E1F4
+
 sora/misc/fn_8000E1F4.cpp:
 	.text       start:0x8000E1F4 end:0x8000E1F8
 
@@ -15061,6 +15064,9 @@ nw4r/fn_801C1110.cpp:
 
 nw4r/fn_801C1118.cpp:
 	.text       start:0x801C1118 end:0x801C1120
+
+nw4r/fn_801C1120.cpp:
+	.text       start:0x801C1120 end:0x801C1750
 
 nw4r/fn_801C1750.cpp:
 	.text       start:0x801C1750 end:0x801C1E88
