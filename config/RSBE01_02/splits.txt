@@ -17589,6 +17589,9 @@ RVL_SDK/fn_801EE720.c:
 RVL_SDK/fn_801EE880.c:
 	.text       start:0x801EE880 end:0x801EE90C
 
+RVL_SDK/fn_801EE90C.c:
+	.text       start:0x801EE90C end:0x801EEA04
+
 RVL_SDK/fn_801EEA04.c:
 	.text       start:0x801EEA04 end:0x801EEBE4
 
@@ -30146,6 +30149,9 @@ havok/fn_803318EC.cpp:
 havok/fn_803318F8.cpp:
 	.text       start:0x803318F8 end:0x80331980
 
+havok/fn_80331980.cpp:
+	.text       start:0x80331980 end:0x80331A88
+
 havok/fn_80331A88.cpp:
 	.text       start:0x80331A88 end:0x80331AF8
 
@@ -32883,6 +32889,9 @@ network/fn_8038E370.c:
 
 network/fn_8038E38C.c:
 	.text       start:0x8038E38C end:0x8038E3F0
+
+network/fn_8038E3F0.c:
+	.text       start:0x8038E3F0 end:0x8038E4E8
 
 network/fn_8038E86C.c:
 	.text       start:0x8038E86C end:0x8038E9E8
