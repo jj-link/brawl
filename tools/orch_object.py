@@ -216,8 +216,8 @@ def _constant_pool_plan(data, bindings, *, function=None):
             continue
         anchor = (info == 0 and not size and not value
                   and re.fullmatch(r"\.\.\.(?:rodata|sdata2)\.\d+", name))
-        numeric = info == 1 and size > 0 and re.fullmatch(r"@\d+", name)
-        if not (anchor or numeric) or value + size > sections[section][5]:
+        local_obj = info == 1 and size > 0
+        if not (anchor or local_obj) or value + size > sections[section][5]:
             raise ValueError(f"unexpected definition in constant pool: {name}")
         binding = by_name.get(name)
         if binding is None:
