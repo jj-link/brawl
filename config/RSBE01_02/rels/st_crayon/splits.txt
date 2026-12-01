@@ -933,6 +933,10 @@ mo_stage/st_crayon/st_crayon_function_af78.cpp:
 mo_stage/st_crayon/st_crayon_function_afac.cpp:
 	.text       start:0x0000AFAC end:0x0000AFE0
 
+mo_stage/st_crayon/st_crayon_function_afe0.cpp:
+	.text       start:0x0000AFE0 end:0x0000B13C
+	.ctors      start:0x00000004 end:0x00000008
+
 mo_stage/st_crayon/st_crayon_function_b13c.cpp:
 	.text       start:0x0000B13C end:0x0000B144
 
