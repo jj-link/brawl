@@ -11610,6 +11610,9 @@ nw4r/fn_80174758.cpp:
 nw4r/fn_80174798.cpp:
 	.text       start:0x80174798 end:0x801747D8
 
+nw4r/fn_80174AE8.cpp:
+	.text       start:0x80174AE8 end:0x80174B58
+
 nw4r/fn_80174E38.cpp:
 	.text       start:0x80174E38 end:0x801750E8
 
@@ -29645,6 +29648,11 @@ havok/fn_80319E10.cpp:
 	extab       start:0x80008C14 end:0x80008C1C
 	extabindex  start:0x8000BB54 end:0x8000BB60
 	.text       start:0x80319E10 end:0x8031A180
+
+havok/fn_8031A7CC.cpp:
+	.text       start:0x8031A7CC end:0x8031AAA0
+	extab       start:0x80008C24 end:0x80008C2C
+	extabindex  start:0x8000BB6C end:0x8000BB78
 
 havok/fn_8031AAA0.cpp:
 	.text       start:0x8031AAA0 end:0x8031AAC4
