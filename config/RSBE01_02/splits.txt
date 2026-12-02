@@ -29709,6 +29709,11 @@ havok/fn_8031D9AC.cpp:
 	extabindex  start:0x8000BC14 end:0x8000BC20
 	.text       start:0x8031D9AC end:0x8031DBD8
 
+havok/fn_8031DBD8.cpp:
+	.text       start:0x8031DBD8 end:0x8031DEE0
+	extab       start:0x80008C9C end:0x80008CA4
+	extabindex  start:0x8000BC20 end:0x8000BC2C
+
 havok/fn_8031DEE0.cpp:
 	.text       start:0x8031DEE0 end:0x8031E6FC
 	extab       start:0x80008CA4 end:0x80008CAC
