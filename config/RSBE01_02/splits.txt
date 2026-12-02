@@ -33038,6 +33038,10 @@ network/fn_803900EC.c:
 network/fn_803900F4.c:
 	.text       start:0x803900F4 end:0x803900FC
 
+network/fn_803900FC.c:
+	.text       start:0x803900FC end:0x8039028C
+	.data       start:0x80491528 end:0x80491570
+
 network/fn_8039028C.c:
 	.text       start:0x8039028C end:0x8039037C
 
