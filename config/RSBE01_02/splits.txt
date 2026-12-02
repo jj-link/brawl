@@ -10599,6 +10599,9 @@ sora/misc/fn_801593A0.cpp:
 sora/misc/fn_801593CC.cpp:
 	.text       start:0x801593CC end:0x801593D0
 
+sora/misc/fn_801593D0.cpp:
+	.text       start:0x801593D0 end:0x80159420
+
 sora/misc/fn_80159420.cpp:
 	.text       start:0x80159420 end:0x80159484
 
@@ -35555,6 +35558,9 @@ network/fn_803C8720.c:
 
 network/fn_803C87E0.c:
 	.text       start:0x803C87E0 end:0x803C8898
+
+network/fn_803C8898.c:
+	.text       start:0x803C8898 end:0x803C8AB0
 
 network/fn_803C8AB0.c:
 	.text       start:0x803C8AB0 end:0x803C8AFC
