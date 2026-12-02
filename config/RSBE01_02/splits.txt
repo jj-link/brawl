@@ -147,6 +147,9 @@ sora/misc/fn_8000E7B0.cpp:
 sora/misc/fn_8000E82C.cpp:
 	.text       start:0x8000E82C end:0x8000E8C8
 
+sora/misc/fn_8000E8C8.cpp:
+	.text       start:0x8000E8C8 end:0x8000EB1C
+
 sora/misc/fn_8000FD34.cpp:
 	.text       start:0x8000FD34 end:0x80010190
 
@@ -33061,6 +33064,9 @@ network/fn_8038E3F0.c:
 
 network/fn_8038E86C.c:
 	.text       start:0x8038E86C end:0x8038E9E8
+
+network/fn_8038ED50.c:
+	.text       start:0x8038ED50 end:0x8038EE84
 
 network/fn_8038EE84.c:
 	.text       start:0x8038EE84 end:0x8038EFB8
