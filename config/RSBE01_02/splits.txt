@@ -6858,6 +6858,9 @@ sora/misc/fn_800DCC30.cpp:
 sora/misc/fn_800DCCBC.cpp:
 	.text       start:0x800DCCBC end:0x800DCD2C
 
+sora/misc/fn_800DCD2C.cpp:
+	.text       start:0x800DCD2C end:0x800DCD44
+
 sora/misc/fn_800DCD44.cpp:
 	.text       start:0x800DCD44 end:0x800DCD5C
 
@@ -17964,6 +17967,9 @@ RVL_SDK/fn_801F31DC.c:
 RVL_SDK/fn_801F31F0.c:
 	.text       start:0x801F31F0 end:0x801F3204
 
+RVL_SDK/fn_801F3204.c:
+	.text       start:0x801F3204 end:0x801F3294
+
 RVL_SDK/fn_801F3294.c:
 	.text       start:0x801F3294 end:0x801F33FC
 
@@ -27448,6 +27454,9 @@ havok/fn_802DBA6C.cpp:
 
 havok/fn_802DBAD4.cpp:
 	.text       start:0x802DBAD4 end:0x802DBAE4
+
+havok/fn_802DBAE4.cpp:
+	.text       start:0x802DBAE4 end:0x802DBB04
 
 havok/fn_802DBB04.cpp:
 	.text       start:0x802DBB04 end:0x802DBB0C
