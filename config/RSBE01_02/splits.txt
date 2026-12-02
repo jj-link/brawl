@@ -19590,6 +19590,9 @@ RVL_SDK/fn_80213ADC.c:
 RVL_SDK/fn_80213B58.c:
 	.text       start:0x80213B58 end:0x80213C80
 
+RVL_SDK/fn_80213C80.c:
+	.text       start:0x80213C80 end:0x80213E00
+
 RVL_SDK/fn_80213E00.c:
 	.text       start:0x80213E00 end:0x80213ED4
 
@@ -29771,6 +29774,11 @@ havok/fn_80326124.cpp:
 	extab       start:0x80008E24 end:0x80008E2C
 	extabindex  start:0x8000BDDC end:0x8000BDE8
 	.text       start:0x80326124 end:0x803261F4
+
+havok/fn_803261F4.cpp:
+	.text       start:0x803261F4 end:0x803264D4
+	extab       start:0x80008E2C end:0x80008E34
+	extabindex  start:0x8000BDE8 end:0x8000BDF4
 
 havok/fn_8032672C.cpp:
 	.text       start:0x8032672C end:0x80326920
