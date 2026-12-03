@@ -1806,6 +1806,9 @@ sora/misc/fn_800400FC.cpp:
 sora/misc/fn_800403C4.cpp:
 	.text       start:0x800403C4 end:0x800403E8
 
+sora/misc/fn_80040518.cpp:
+	.text       start:0x80040518 end:0x8004058C
+
 sora/misc/fn_8004058C.cpp:
 	.text       start:0x8004058C end:0x800405E0
 
@@ -9053,6 +9056,9 @@ sora/misc/fn_801173C0.cpp:
 sora/misc/fn_80117D44.cpp:
 	.text       start:0x80117D44 end:0x80118294
 
+sora/misc/fn_80118294.cpp:
+	.text       start:0x80118294 end:0x801183C0
+
 sora/misc/fn_80118E24.cpp:
 	.text       start:0x80118E24 end:0x8011951C
 
@@ -13811,6 +13817,9 @@ nw4r/fn_8019FD30.cpp:
 nw4r/fn_801A045C.cpp:
 	.text       start:0x801A045C end:0x801A04EC
 
+nw4r/fn_801A04EC.cpp:
+	.text       start:0x801A04EC end:0x801A0798
+
 nw4r/fn_801A0C84.cpp:
 	.text       start:0x801A0C84 end:0x801A0D0C
 
@@ -17044,6 +17053,9 @@ RVL_SDK/fn_801DB9EC.c:
 RVL_SDK/fn_801DBFEC.c:
 	.text       start:0x801DBFEC end:0x801DC120
 
+RVL_SDK/fn_801DC120.c:
+	.text       start:0x801DC120 end:0x801DC2C4
+
 RVL_SDK/fn_801DC2C4.c:
 	.text       start:0x801DC2C4 end:0x801DC318
 
@@ -17430,6 +17442,9 @@ RVL_SDK/fn_801E2980.c:
 
 RVL_SDK/fn_801E2984.c:
 	.text       start:0x801E2984 end:0x801E2988
+
+RVL_SDK/fn_801E2988.c:
+	.text       start:0x801E2988 end:0x801E2ADC
 
 RVL_SDK/fn_801E2ADC.c:
 	.text       start:0x801E2ADC end:0x801E2AE8
@@ -18451,6 +18466,9 @@ RVL_SDK/fn_801F8F84.c:
 
 RVL_SDK/fn_801F904C.c:
 	.text       start:0x801F904C end:0x801F928C
+
+RVL_SDK/fn_801F928C.c:
+	.text       start:0x801F928C end:0x801F9404
 
 RVL_SDK/fn_801F9664.c:
 	.text       start:0x801F9664 end:0x801F9688
@@ -21839,6 +21857,9 @@ RVL_SDK/fn_80249768.c:
 RVL_SDK/fn_802499B0.c:
 	.text       start:0x802499B0 end:0x80249BA8
 
+RVL_SDK/fn_80249BA8.c:
+	.text       start:0x80249BA8 end:0x80249F40
+
 RVL_SDK/fn_80249F40.c:
 	.text       start:0x80249F40 end:0x8024A1DC
 
@@ -22049,6 +22070,9 @@ RVL_SDK/fn_802501E4.c:
 
 RVL_SDK/fn_802502B4.c:
 	.text       start:0x802502B4 end:0x80250344
+
+RVL_SDK/fn_80250344.c:
+	.text       start:0x80250344 end:0x8025042C
 
 RVL_SDK/fn_8025042C.c:
 	.text       start:0x8025042C end:0x8025047C
@@ -33232,6 +33256,9 @@ network/fn_8038B83C.c:
 
 network/fn_8038C160.c:
 	.text       start:0x8038C160 end:0x8038C338
+
+network/fn_8038C338.c:
+	.text       start:0x8038C338 end:0x8038C4FC
 
 network/fn_8038C4FC.c:
 	.text       start:0x8038C4FC end:0x8038C6CC
