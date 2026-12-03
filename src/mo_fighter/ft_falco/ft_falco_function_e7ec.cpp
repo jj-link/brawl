@@ -1,0 +1,764 @@
+#include <new>
+#pragma use_simple_stdpnew on
+
+#include <types.h>
+#include <so/so_module_accesser.h>
+#include <so/so_heap_module_impl.h>
+#pragma force_active on
+
+template<> class soInstanceManagerSimpleEntity<soEventUnit*, soArrayVector<soInstanceUnit<soEventUnit*>, 19> > {
+public:
+    soInstanceManagerSimpleEntity();
+private:
+    u32 m_storage[46];
+};
+
+#define FALCO_EVENT_UNIT(Observer, Count, Words) \
+    template<> class soEventUnitWithWorkArea<Observer, Count> { \
+    public: \
+        soEventUnitWithWorkArea(s16, s16); \
+    private: \
+        u32 m_storage[Words]; \
+    };
+
+FALCO_EVENT_UNIT(soDamageEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soSituationEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCollisionHitEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCollisionAttackEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soModelEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCaptureEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCollisionShieldEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCollisionReflectorEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCollisionAbsorberEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soCollisionSearchEventObserver, 4, 23)
+FALCO_EVENT_UNIT(soItemManageEventObserver, 1, 14)
+FALCO_EVENT_UNIT(soMotionEventObserver, 1, 15)
+#undef FALCO_EVENT_UNIT
+
+typedef unsigned char Byte;
+typedef unsigned long Word;
+class FalcoVirtualInterface {
+public:
+    virtual Word slot08() = 0;
+    virtual Word slot0C() = 0;
+    virtual Word slot10() = 0;
+    virtual Word slot14() = 0;
+    virtual Word slot18() = 0;
+    virtual Word slot1C() = 0;
+    virtual Word slot20() = 0;
+    virtual Word slot24() = 0;
+    virtual Word slot28() = 0;
+    virtual Word slot2C() = 0;
+    virtual Word slot30() = 0;
+    virtual Word slot34() = 0;
+    virtual Word slot38() = 0;
+    virtual Word slot3C() = 0;
+    virtual Word slot40() = 0;
+    virtual Word slot44() = 0;
+    virtual Word slot48() = 0;
+    virtual Word slot4C() = 0;
+    virtual float slot50() = 0;
+    virtual Word slot54() = 0;
+    virtual Word slot58() = 0;
+    virtual Word slot5C() = 0;
+    virtual Word slot60() = 0;
+    virtual Word slot64() = 0;
+    virtual Word slot68() = 0;
+    virtual Word slot6C() = 0;
+    virtual Word slot70() = 0;
+    virtual Word slot74() = 0;
+    virtual Word slot78() = 0;
+    virtual Word slot7C() = 0;
+    virtual Word slot80() = 0;
+    virtual Word slot84() = 0;
+    virtual Word slot88() = 0;
+    virtual Word slot8C() = 0;
+    virtual Word slot90(int, int) = 0;
+};
+class FalcoPairRegistry {
+public:
+    virtual Word slot08() = 0;
+    virtual void add(void*, short*) = 0;
+};
+class FalcoListenerRegistry {
+public:
+    virtual Word slot08() = 0;
+    virtual Word slot0C() = 0;
+    virtual Word slot10() = 0;
+    virtual void add(void*, int, short*, short) = 0;
+};
+class FalcoArrayRegistry {
+public:
+    virtual Word slot08() = 0;
+    virtual Word slot0C() = 0;
+    virtual Word slot10() = 0;
+    virtual void add(int, void*) = 0;
+};
+class Object_vptr_0 {
+public:
+    virtual void fn_108_8008();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10(void*);
+};
+struct FalcoAbsoluteAttackRecord {
+    Word header[9];
+    float position[3];
+    Word middle[2];
+    unsigned int reserved : 27;
+    unsigned int category : 5;
+    Word tail[11];
+    inline void initialize(float zero) {
+        position[0] = zero;
+        position[1] = zero;
+        position[2] = zero;
+        category = 0;
+    }
+};
+#pragma always_inline on
+#pragma inline_depth(8)
+static inline Word& word(void* p, int offset) { return *reinterpret_cast<Word*>(static_cast<Byte*>(p) + offset); }
+static inline Byte* pointer(void* p, int offset) { return *reinterpret_cast<Byte**>(static_cast<Byte*>(p) + offset); }
+static inline float& scalar(void* p, int offset) { return *reinterpret_cast<float*>(static_cast<Byte*>(p) + offset); }
+struct FalcoWorkPrefix { Word header[2]; };
+class FalcoWork : public FalcoWorkPrefix {
+public:
+    virtual Word slot08(); virtual Word slot0C(); virtual Word slot10(); virtual Word slot14();
+    virtual Word slot18(); virtual Word slot1C(); virtual Word slot20(); virtual Word slot24();
+    virtual Word slot28(); virtual Word slot2C(); virtual Word slot30(); virtual Word slot34();
+    virtual Word slot38(); virtual Word slot3C(); virtual Word slot40(); virtual Word slot44();
+    virtual Word slot48(); virtual Word slot4C(); virtual Word slot50(); virtual Word slot54();
+    virtual Word slot58(); virtual Word slot5C(); virtual Word slot60(); virtual Word slot64();
+    virtual Word slot68(); virtual Word slot6C();
+};
+static inline soModuleAccesser* articleAccesser(Byte* modules) {
+    return reinterpret_cast<soModuleAccesser*>(modules + 0x7F8);
+}
+static inline Word eventId(Byte* modules) {
+    Byte* events = pointer(pointer(modules, 0x8D0), 0x80) + 8;
+    return reinterpret_cast<FalcoVirtualInterface*>(events)->slot24();
+}
+struct FalcoArticleConstants {
+    float one;
+    float negativeOne;
+    float zero;
+};
+
+extern "C" {
+extern const FalcoArticleConstants lbl_108_rodata_18;
+extern Byte lbl_108_data_7290[];
+extern Byte lbl_108_data_7514[];
+extern Byte lbl_108_data_7834[];
+extern Byte lbl_108_data_7A0C[];
+extern Byte lbl_108_data_72A0[];
+extern Byte lbl_108_data_7960[];
+extern Byte lbl_108_data_72A4[];
+extern Byte lbl_108_data_72A8[];
+extern Byte lbl_108_data_7780[];
+extern Byte lbl_27_data_13730[];
+extern Byte lbl_27_bss_344[];
+extern Byte lbl_27_bss_398[];
+extern Byte lbl_27_bss_3AC[];
+extern Byte lbl_27_bss_3BC[];
+extern Byte lbl_27_bss_3CC[];
+extern Byte lbl_27_bss_3DC[];
+extern Byte lbl_27_bss_3F4[];
+extern Byte lbl_27_bss_404[];
+extern Byte lbl_27_bss_424[];
+extern Byte lbl_27_bss_47C[];
+extern Byte lbl_27_bss_48C[];
+extern Byte lbl_27_bss_4BC[];
+extern Byte lbl_27_bss_170[];
+extern Byte lbl_27_bss_188[];
+extern Byte lbl_27_bss_55C[];
+extern Byte lbl_27_bss_584[];
+extern Byte lbl_27_bss_598[];
+extern Byte lbl_27_bss_5B0[];
+extern Byte lbl_27_bss_5D8[];
+extern Byte lbl_27_bss_5EC[];
+extern Byte lbl_27_bss_604[];
+extern Byte lbl_27_bss_614[];
+extern Byte lbl_27_bss_628[];
+extern Byte lbl_27_bss_640[];
+extern Byte lbl_27_bss_654[];
+extern Byte lbl_27_bss_66C[];
+extern Byte lbl_27_bss_69C[];
+extern Byte lbl_27_bss_A48[];
+extern Byte lbl_27_bss_DBC[];
+extern Byte lbl_27_bss_9BC[];
+extern Byte lbl_27_bss_D8C[];
+extern Byte lbl_27_bss_8C4[];
+extern signed char lbl_108_bss_220;
+extern Byte lbl_108_bss_224[];
+extern Byte lbl_108_bss_1C0[];
+extern signed char lbl_108_bss_238;
+extern Byte lbl_108_bss_23C[];
+extern Byte lbl_108_bss_1E4[];
+extern signed char lbl_108_bss_230;
+extern Byte lbl_108_bss_234[];
+extern Byte lbl_108_bss_1D8[];
+extern signed char lbl_108_bss_228;
+extern Byte lbl_108_bss_22C[];
+extern Byte lbl_108_bss_1CC[];
+extern signed char lbl_108_bss_240;
+extern Byte lbl_108_bss_244[];
+extern Byte lbl_108_bss_1F0[];
+extern signed char lbl_108_bss_248;
+extern Byte lbl_108_bss_24C[];
+extern Byte lbl_108_bss_1FC[];
+void fn_27_1DC5E8(void*, int, void*, Word, Word, Word, unsigned char, int, void*, int, int, int, int, int, int, int);
+void fn_27_1D7EF0(void*, void*, Word, Word, int, void*, void*, int);
+void fn_27_1A9430(void*, short, short);
+void fn_27_1AA1F4(void*, short, short);
+void fn_27_D5878(void*, short, short);
+void fn_27_1AA878(void*, short, short);
+void fn_108_7F30(void*, int);
+void fn_27_CBD88(void*, int, int);
+void fn_27_197C78(void*);
+void fn_27_82A94(void*, short);
+void __register_global_object(void*, void*, void*);
+void fn_27_CD8C8(void*, int);
+void fn_27_D2A38(void*, int);
+void fn_108_85F0(void*, void*);
+void fn_27_AB15C(void*, void*);
+void fn_27_AB18C(void*, short);
+void fn_27_C7470(void*, Word, int);
+void fn_27_197C28(void*);
+void fn_27_82794(void*, short);
+void fn_27_197C08(void*);
+void fn_27_82754(void*, short);
+void fn_27_C94E0(void*);
+void fn_27_82A14(void*, short);
+void fn_27_13844(void*, void*, void*, void*, void*, void*, void*, void*, short, int, void*);
+void fn_27_19FF5C(void*, int, int);
+void fn_27_3513C(void*, short, void*, void*);
+void fn_108_1070C(void*, Word);
+void fn_27_B5048(void*, void*, void*, void*, void*, void*);
+void fn_27_19CB88(void*, int, void*, int);
+void fn_27_CB6E0(void*, int, int);
+void fn_27_C94AC(void*, int, void*);
+void fn_108_10764(void*, short);
+void fn_27_197C18(void*);
+void fn_27_82B14(void*, short);
+void fn_27_687F8(void*, void*, void*, Word);
+void fn_27_57FC8(void*);
+void fn_27_561E0(void*, void*, void*, Word, int, int, void*);
+void fn_27_6A244(void*, void*, void*);
+void fn_27_5AD88(void*, void*, Word, int);
+void fn_27_A1DA4(void*, void*, Word);
+void fn_27_711E4(void*, short, void*);
+void fn_27_1AC390(void*, int);
+void fn_27_C74BC(void*, Word, int);
+void fn_108_9118(void*, void*, int, void*, int, void*, int);
+void fn_27_1A1E04(void*, int);
+void fn_27_1A29F0(void*, int, void*, int);
+void fn_27_1A4038(void*, int);
+void fn_27_CBAA0(void*, int, int);
+void fn_27_73930(void*, void*, void*, void*, void*, void*, void*, Word, int, int);
+void fn_27_1DBE08(void*, void*, void*, void*);
+void fn_27_1AEB6C(void*, int);
+void fn_27_CBEC8(void*, int, int);
+void fn_27_C9FE4(void*, int, int);
+void fn_27_D37BC(void*, int, void*, int);
+void fn_27_C948C(void*);
+void fn_27_82C54(void*, short);
+void fn_27_9747C(void*, void*, void*, Word, void*, void*, Word, void*, Word, int, Word, void*);
+void fn_27_5C600(void*, void*);
+void fn_27_C319C(void*, void*);
+void fn_27_C7744(void*, Word, int);
+void fn_27_D22D0(void*, int);
+void fn_108_9C4C(void*, void*, void*, void*);
+void fn_108_9C68(void*, short, void*, int, int, float, Byte*);
+void fn_27_1DBA64(void*);
+void fn_108_AA84(void*, float, float, float);
+void fn_27_1D90FC(void*);
+void fn_27_1D8FC8(void*, int);
+}
+struct FalcoMotionEventStorage {
+    Word storage[59];
+    inline FalcoMotionEventStorage(Word id) { fn_27_1A9430(this, static_cast<short>(id), 4); }
+};
+struct FalcoStatusEventStorage {
+    Word storage[107];
+    inline FalcoStatusEventStorage(Word id) { fn_27_1AA1F4(this, static_cast<short>(id), 5); }
+};
+struct FalcoUnknownEventStorage {
+    Word storage[17];
+    inline FalcoUnknownEventStorage(Word id) { fn_27_D5878(this, static_cast<short>(id), 7); }
+};
+struct FalcoUnknownEventStorage11 {
+    Word storage[17];
+    inline FalcoUnknownEventStorage11(Word id) { fn_27_1AA878(this, static_cast<short>(id), 11); }
+};
+struct FalcoArticleEventStorage {
+    soInstanceManagerSimpleEntity<soEventUnit*, soArrayVector<soInstanceUnit<soEventUnit*>, 19> > manager;
+    soEventManageModuleImpl events;
+    FalcoMotionEventStorage motion;
+    FalcoStatusEventStorage status;
+    soEventUnitWithWorkArea<soDamageEventObserver, 4> damage;
+    FalcoUnknownEventStorage unknown;
+    soEventUnitWithWorkArea<soSituationEventObserver, 4> situation;
+    soEventUnitWithWorkArea<soCollisionHitEventObserver, 4> hit;
+    soEventUnitWithWorkArea<soCollisionAttackEventObserver, 4> attack;
+    soEventUnitWithWorkArea<soModelEventObserver, 4> model;
+    FalcoUnknownEventStorage11 unknown11;
+    soEventUnitWithWorkArea<soCaptureEventObserver, 4> capture;
+    soEventUnitWithWorkArea<soCollisionShieldEventObserver, 4> shield;
+    soEventUnitWithWorkArea<soCollisionReflectorEventObserver, 4> reflector;
+    soEventUnitWithWorkArea<soCollisionAbsorberEventObserver, 4> absorber;
+    soEventUnitWithWorkArea<soCollisionSearchEventObserver, 4> search;
+    soEventUnitWithWorkArea<soItemManageEventObserver, 1> item;
+    soEventUnitWithWorkArea<soMotionEventObserver, 1> motion1;
+    inline Word id() { return reinterpret_cast<FalcoVirtualInterface*>(&events)->slot54(); }
+    inline FalcoArticleEventStorage() :
+        manager(), events(this), motion(id()), status(id()), damage(id(), 6),
+        unknown(id()), situation(id(), 8), hit(id(), 0), attack(id(), 1),
+        model(id(), 9), unknown11(id()), capture(id(), 13), shield(id(), 14),
+        reflector(id(), 15), absorber(id(), 16), search(id(), 17), item(id(), 12),
+        motion1(id(), 10) { }
+};
+struct FalcoFollowingVector { Word components[3]; };
+
+static inline Byte* falcoArticleName() {
+    return lbl_108_data_7290;
+}
+
+static inline Byte* getMotionInstances(Byte* motion) {
+    return motion + 0x6C;
+}
+
+static inline void initializeFalcoDescriptor(void* descriptor, Byte* article, int owner, void* resource, Byte* parameters) {
+    Byte* resourceIds = pointer(resource, 4);
+    Word resourceA, resourceB, resourceC;
+    resourceC = reinterpret_cast<FalcoVirtualInterface*>(resourceIds)->slot1C();
+    resourceB = reinterpret_cast<FalcoVirtualInterface*>(resourceIds)->slot18();
+    resourceA = reinterpret_cast<FalcoVirtualInterface*>(resourceIds)->slot10();
+    fn_27_1DC5E8(descriptor, 0x25, parameters, resourceA, resourceB, resourceC,
+        static_cast<unsigned char>(word(parameters, 0)), -1,
+        article + 0x1F70, 0, 0, 0, 0, 0, 0, 0);
+    Byte* const& name = falcoArticleName();
+    fn_27_1D7EF0(article, name, word(descriptor, 4), word(descriptor, 8),
+        owner, resource, article + 0x8C4, 1);
+}
+
+class FalcoArticle {
+public:
+    FalcoArticle(int owner, void* resource, Byte* parameters);
+private:
+    Byte storage[0x1F98];
+};
+
+inline FalcoArticle::FalcoArticle(int owner, void* resource, Byte* parameters) {
+    Byte* article = reinterpret_cast<Byte*>(this);
+    Byte* commands;
+    Byte* following;
+    const FalcoArticleConstants* const constants = &lbl_108_rodata_18;
+    Byte descriptor[64];
+    initializeFalcoDescriptor(descriptor, article, owner, resource, parameters);
+    word(article, 0x3C) = reinterpret_cast<Word>(lbl_108_data_7514);
+    word(article, 0x40) = reinterpret_cast<Word>(lbl_108_data_7514 + 0x64);
+    word(article, 0x48) = reinterpret_cast<Word>(lbl_108_data_7514 + 0x70);
+    word(article, 0x54) = reinterpret_cast<Word>(lbl_108_data_7514 + 0x84);
+    word(article, 0x64) = reinterpret_cast<Word>(lbl_108_data_7514 + 0xDC);
+    word(article, 0x70) = reinterpret_cast<Word>(lbl_108_data_7514 + 0xEC);
+    word(article, 0x7C) = reinterpret_cast<Word>(lbl_108_data_7514 + 0x100);
+    word(article, 0x88) = reinterpret_cast<Word>(lbl_108_data_7514 + 0x118);
+    word(article, 0x90) = reinterpret_cast<Word>(lbl_108_data_7514 + 0x124);
+
+    Byte* modules = article + 0xCC;
+    new (modules) FalcoArticleEventStorage;
+    new (modules + 0x7F8) soModuleAccesser(
+        reinterpret_cast<StageObject*>(article),
+        reinterpret_cast<soResourceModule*>(modules + 0x918),
+        reinterpret_cast<soModelModule*>(modules + 0xA44),
+        reinterpret_cast<soMotionModule*>(modules + 0xBAC),
+        reinterpret_cast<soPostureModule*>(modules + 0xD58),
+        reinterpret_cast<soGroundModule*>(lbl_27_bss_344),
+        reinterpret_cast<soSituationModule*>(modules + 0xDD4),
+        modules + 0xE30,
+        reinterpret_cast<soCollisionAttackModule*>(modules + 0x1028),
+        reinterpret_cast<soCollisionHitModule*>(lbl_27_bss_398),
+        reinterpret_cast<soCollisionShieldModule*>(lbl_27_bss_3AC),
+        reinterpret_cast<soCollisionShieldModule*>(lbl_27_bss_3AC),
+        reinterpret_cast<soCollisionShieldModule*>(lbl_27_bss_3AC),
+        lbl_27_bss_3BC,
+        reinterpret_cast<soCollisionSearchModule*>(lbl_27_bss_3CC),
+        reinterpret_cast<soDamageModule*>(lbl_27_bss_3DC),
+        lbl_27_bss_3F4, lbl_27_bss_404,
+        reinterpret_cast<soStopModule*>(modules + 0x10D4),
+        lbl_27_bss_424, modules + 0x1100,
+        reinterpret_cast<soSoundModule*>(modules + 0x1114),
+        reinterpret_cast<soLinkModule*>(modules + 0x1280),
+        reinterpret_cast<soVisibilityModule*>(modules + 0x12D4),
+        reinterpret_cast<soControllerModule*>(lbl_27_bss_47C),
+        reinterpret_cast<soCameraModule*>(lbl_27_bss_48C),
+        reinterpret_cast<soWorkManageModule*>(modules + 0x12EC),
+        lbl_27_bss_4BC,
+        reinterpret_cast<soAnimCmdModule*>(modules + 0x1320),
+        reinterpret_cast<soStatusModule*>(modules + 0x14DC),
+        lbl_27_bss_170, lbl_27_bss_188,
+        reinterpret_cast<soKineticModule*>(modules + 0x158C),
+        reinterpret_cast<soEventManageModule*>(modules + 0xB8),
+        lbl_27_bss_55C,
+        reinterpret_cast<soEffectModule*>(modules + 0x16F8),
+        lbl_27_bss_584,
+        reinterpret_cast<soAreaModule*>(lbl_27_bss_598),
+        lbl_27_bss_5B0, lbl_27_bss_5D8, lbl_27_bss_5EC, lbl_27_bss_604,
+        reinterpret_cast<soShadowModule*>(lbl_27_bss_614),
+        reinterpret_cast<soItemManageModule*>(lbl_27_bss_628),
+        reinterpret_cast<soColorBlendModule*>(lbl_27_bss_640),
+        lbl_27_bss_654, lbl_27_bss_66C,
+        reinterpret_cast<soSlowModule*>(modules + 0x183C),
+        lbl_27_bss_69C, modules + 0x8D8,
+        reinterpret_cast<soParamCustomizeModule*>(modules + 0x8F0),
+        modules + 0x1858);
+    Heaps::HeapType heapA, heapB, heapC;
+    Word heapSize;
+    heapSize = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot80();
+    heapC = static_cast<Heaps::HeapType>(reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot7C());
+    heapB = static_cast<Heaps::HeapType>(reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot78());
+    heapA = static_cast<Heaps::HeapType>(reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot74());
+    new (modules + 0x8D8) soHeapModuleImpl(heapA, heapB, heapC, heapSize);
+    Byte* customization = modules + 0x8F0;
+    fn_108_7F30(customization, 0);
+    word(customization, 0) = reinterpret_cast<Word>(lbl_108_data_7834);
+    scalar(customization, 8) = constants->one;
+    scalar(customization, 12) = constants->one;
+    Word resourceFlag = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot10();
+    Word resourceSet = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot0C();
+    Word resourceKind = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot08();
+    Byte* ids = modules + 0x900;
+    fn_108_7F30(ids, 0);
+    word(ids, 0) = reinterpret_cast<Word>(lbl_108_data_7A0C);
+    word(ids, 8) = resourceKind;
+    word(ids, 12) = resourceKind;
+    word(ids, 16) = resourceSet;
+    *reinterpret_cast<short*>(ids + 20) = 0;
+    *reinterpret_cast<short*>(ids + 22) = 0;
+    new (ids + 24) soResourceModuleImpl(0, reinterpret_cast<soResourceIdAccesser*>(ids),
+        static_cast<unsigned char>(resourceFlag));
+
+    Byte* model;
+    Word modelData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot68();
+    float modelScale = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot50();
+    model = modules + 0x930;
+    fn_27_CBD88(model, 5, 0);
+    if (lbl_108_bss_220 == 0) {
+        fn_27_197C78(lbl_108_bss_224);
+        __register_global_object(lbl_108_bss_224, reinterpret_cast<void*>(fn_27_82A94), lbl_108_bss_1C0);
+        lbl_108_bss_220 = 1;
+    }
+    new (model + 0x114) soModelModuleImpl(articleAccesser(modules), reinterpret_cast<soArray<soModelNodeSetUp>*>(model),
+        modelScale, reinterpret_cast<void*>(modelData),
+        reinterpret_cast<soArray<soModelVirtualNode>*>(lbl_108_bss_224),
+        reinterpret_cast<soEventObserverRegistrationDesc*>(lbl_27_bss_A48));
+    Word motionEntry[5], statusEntry[5];
+    Word motionResource = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot18();
+    Byte* motion = modules + 0xB10;
+    fn_27_CD8C8(motion, 0);
+    fn_27_D2A38(motion + 0x20, 0);
+    fn_108_85F0(motion + 0x6C, motion);
+    for (int i = 0; i < 1; ++i) {
+        fn_27_AB15C(motionEntry, i == 0 ? motion + 0x20 : 0);
+        reinterpret_cast<Object_vptr_0*>(motion)->slot10(motionEntry);
+        fn_27_AB18C(motionEntry, -1);
+    }
+    fn_27_C7470(motion + 0x88, motionResource, 3);
+    if (lbl_108_bss_238 == 0) {
+        fn_27_197C28(lbl_108_bss_23C);
+        __register_global_object(lbl_108_bss_23C, reinterpret_cast<void*>(fn_27_82794), lbl_108_bss_1E4);
+        lbl_108_bss_238 = 1;
+    }
+    Byte* motionA = lbl_108_bss_23C;
+    if (lbl_108_bss_230 == 0) {
+        fn_27_197C08(lbl_108_bss_234);
+        __register_global_object(lbl_108_bss_234, reinterpret_cast<void*>(fn_27_82754), lbl_108_bss_1D8);
+        lbl_108_bss_230 = 1;
+    }
+    Byte* motionB = lbl_108_bss_234;
+    if (lbl_108_bss_228 == 0) {
+        fn_27_C94E0(lbl_108_bss_22C);
+        __register_global_object(lbl_108_bss_22C, reinterpret_cast<void*>(fn_27_82A14), lbl_108_bss_1CC);
+        lbl_108_bss_228 = 1;
+    }
+    Byte* motionInstances;
+    motionInstances = getMotionInstances(motion);
+    fn_27_13844(motion + 0x9C, articleAccesser(modules), motion + 0x88, motionInstances,
+        motionA, motionB, lbl_27_bss_9BC, lbl_108_bss_22C, eventId(modules), 0, lbl_27_bss_DBC);
+    reinterpret_cast<FalcoVirtualInterface*>(pointer(pointer(modules, 0x8D0), 4))->slot08();
+    Byte* posture = modules + 0xD1C;
+    fn_27_19FF5C(posture, 1, 0);
+    new (posture + 0x3C) soPostureModuleImpl(articleAccesser(modules),
+        reinterpret_cast<soArray<soInterpolation<Vec3f> >*>(posture),
+        reinterpret_cast<soEventObserverRegistrationDesc*>(lbl_27_bss_A48));
+    reinterpret_cast<FalcoVirtualInterface*>(posture + 0x3C)->slot38();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot28();
+    fn_27_3513C(modules + 0xDD4, eventId(modules), articleAccesser(modules), lbl_27_bss_A48);
+    Byte* transition;
+    Word transitionData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot14();
+    transition = modules + 0xE10;
+    fn_108_1070C(transition, transitionData);
+    fn_108_1070C(transition + 0x10, transitionData);
+    fn_27_B5048(transition + 0x20, transition, transition + 0x10,
+        transition, articleAccesser(modules), lbl_27_bss_A48);
+
+    int taskId;
+    Byte* attack;
+    unsigned char taskCategory = static_cast<unsigned char>(word(article, 0x2C) >> 7);
+    taskId = word(article, 0x28);
+    attack = modules + 0xE74;
+    Byte attackPart[152];
+    new (attackPart) soCollisionAttackPart(static_cast<soCollision::Category>(0), false);
+    fn_27_19CB88(attack, 2, attackPart, 0);
+    reinterpret_cast<soCollisionAttackPart*>(attackPart)->~soCollisionAttackPart();
+    fn_27_CB6E0(attack + 0x12C, 1, 0);
+    FalcoAbsoluteAttackRecord absolute;
+    absolute.initialize(constants->one);
+    fn_27_C94AC(attack + 0x1B0, 0, &absolute);
+    fn_108_10764(&absolute, -1);
+    new (attack + 0x1B4) soCollisionAttackModuleImpl(articleAccesser(modules), taskId,
+        static_cast<gfTask::Category>(taskCategory), reinterpret_cast<soArray<soCollisionAttackPart>*>(attack),
+        reinterpret_cast<soArray<soCollisionGroup>*>(attack + 0x12C),
+        reinterpret_cast<soArray<soCollisionAttackAbsolute>*>(attack + 0x1B0),
+        reinterpret_cast<soEventObserverRegistrationDesc*>(lbl_27_bss_A48), true);
+    new (modules + 0x10D4) soStopModuleImpl(articleAccesser(modules));
+    Word hitData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot1C();
+    if (lbl_108_bss_240 == 0) {
+        fn_27_197C18(lbl_108_bss_244);
+        __register_global_object(lbl_108_bss_244, reinterpret_cast<void*>(fn_27_82B14), lbl_108_bss_1F0);
+        lbl_108_bss_240 = 1;
+    }
+    fn_27_687F8(modules + 0x1100, articleAccesser(modules), lbl_108_bss_244, hitData);
+    Byte* sound;
+    Word soundData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot84();
+    sound = modules + 0x1108;
+    fn_27_57FC8(sound);
+    fn_27_561E0(sound + 12, articleAccesser(modules), sound, soundData, 1, 0, lbl_27_bss_A48);
+    Byte* link = modules + 0x1170;
+    fn_27_CBAA0(link, 5, 0);
+    fn_27_6A244(link + 0x110, articleAccesser(modules), link);
+    Word visibilityData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot20();
+    fn_27_5AD88(modules + 0x12D4, articleAccesser(modules), visibilityData, 1);
+    eventId(modules);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot60();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot5C();
+    Word workData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot54();
+    fn_27_A1DA4(modules + 0x12EC, articleAccesser(modules), workData);
+    Word animEvent = eventId(modules);
+    Byte* animCommand = modules + 0x1320;
+    fn_27_711E4(animCommand, animEvent, animCommand + 0x24);
+    fn_27_1AC390(animCommand + 0x24, 0);
+    Byte* status;
+    Word statusData = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot70();
+    Word statusResource = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot24();
+    status = modules + 0x13C4;
+    fn_27_C74BC(status, statusResource, 3);
+    Byte* statusWork = status + 0x10;
+    fn_108_9118(statusWork + 0x14, statusWork, 2, statusWork + 0x8, 2, statusWork + 0x10, 1);
+    reinterpret_cast<FalcoWork*>(statusWork + 0x14)->slot6C();
+    int i;
+    Byte* statusArray = status + 0x48;
+    fn_27_CD8C8(statusArray, 0);
+    fn_27_1A1E04(statusArray + 0x20, 0);
+    fn_108_85F0(statusArray + 0x8C, statusArray);
+    for (i = 0; i < 1; ++i) {
+        fn_27_AB15C(statusEntry, i == 0 ? statusArray + 0x20 : 0);
+        reinterpret_cast<Object_vptr_0*>(statusArray)->slot10(statusEntry);
+        fn_27_AB18C(statusEntry, -1);
+    }
+    fn_27_1A4038(status + 0xEC, 0);
+    word(status, 0x104) = reinterpret_cast<Word>(status + 0x108);
+    fn_27_1A29F0(status + 0x108, 1, lbl_108_data_72A0, 0);
+    reinterpret_cast<FalcoVirtualInterface*>(status + 0x108)->slot3C();
+    fn_27_73930(status + 0x118, articleAccesser(modules), status, status + 0xEC,
+        status + 0x24, status + 0xD4, status + 0x104, statusData, 3, 1);
+    Byte* kinetic = modules + 0x158C;
+    fn_27_1DBE08(kinetic, articleAccesser(modules), kinetic + 0x30, kinetic + 0xB0);
+    fn_27_1AEB6C(kinetic + 0x30, 0);
+    word(kinetic, 0xB0) = reinterpret_cast<Word>(lbl_108_data_7960);
+    Byte* kineticWork = modules + 0x1640;
+    fn_108_9118(kineticWork + 0x38, kineticWork, 7, kineticWork + 0x1C, 6, kineticWork + 0x34, 1);
+    reinterpret_cast<FalcoWork*>(kineticWork + 0x38)->slot6C();
+    Word effectD;
+    Word effectC;
+    Byte* parameterAccesser;
+    Byte* command1;
+    Byte* command2;
+    Byte* command3;
+    Byte* command4;
+    Byte* effect;
+    Word effectA;
+    Word effectB;
+    effectD = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot38();
+    effectC = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot34();
+    effectB = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot30();
+    effectA = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot2C();
+    effect = modules + 0x16A0;
+    fn_27_CBEC8(effect, 1, 0);
+    fn_27_C9FE4(effect + 0x3C, 1, 0);
+    fn_27_D37BC(effect + 0x48, 1, lbl_108_data_72A4, 0);
+    if (lbl_108_bss_248 == 0) {
+        fn_27_C948C(lbl_108_bss_24C);
+        __register_global_object(lbl_108_bss_24C, reinterpret_cast<void*>(fn_27_82C54), lbl_108_bss_1FC);
+        lbl_108_bss_248 = 1;
+    }
+    fn_27_9747C(effect + 0x58, articleAccesser(modules), effect, effectA, effect + 0x48,
+        lbl_108_bss_24C, effectB, lbl_27_bss_A48, effectC, -1, effectD, effect + 0x3C);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot58();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot40();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot3C();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot44();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot48();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot88();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot64();
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot6C();
+    fn_27_5C600(modules + 0x183C, articleAccesser(modules));
+    fn_27_C319C(modules + 0x1858, articleAccesser(modules));
+    if (reinterpret_cast<FalcoVirtualInterface*>(modules + 0x1678)->slot08() == 0) {
+        Byte* work = pointer(pointer(modules, 0x8D0), 0x64);
+        reinterpret_cast<FalcoArrayRegistry*>(work)->add(1, modules + 0x1678);
+    }
+    Byte commandFlag0, commandFlag1, commandFlag2, commandFlag3, commandFlag4;
+    short listenerId0, listenerId1, commandId0, commandId1, commandId2, commandId3, commandId4;
+    void* commandPair0[2];
+    void* commandPair1[2];
+    void* commandPair2[2];
+    void* commandPair3[2];
+    void* commandPair4[2];
+    commands = modules + 0x1874;
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(0, 2);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(0, 1);
+    Word commandData0 = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(0, 0);
+    fn_27_C7744(commands, commandData0, 3);
+    fn_27_D22D0(commands + 0x14, 0);
+    fn_108_9C4C(commands + 0xC0, commands, lbl_27_bss_D8C, lbl_27_bss_D8C);
+    commandFlag0 = 0;
+    fn_108_9C68(commands + 0xDC, eventId(modules), commands + 0x14, 0, 0,
+        constants->one, &commandFlag0);
+    commandId0 = 1;
+    commandPair0[0] = commands + 0xDC;
+    commandPair0[1] = commands + 0xC0;
+    Byte* commandRegistry0 = pointer(pointer(modules, 0x8D0), 0x6C);
+    reinterpret_cast<FalcoPairRegistry*>(commandRegistry0)->add(commandPair0, &commandId0);
+
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(1, 2);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(1, 1);
+    Word commandData1 = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(1, 0);
+    command1 = commands + 0x12C;
+    fn_27_C7744(command1, commandData1, 3);
+    fn_27_D22D0(command1 + 0x14, 0);
+    fn_108_9C4C(command1 + 0xC0, command1, lbl_27_bss_D8C, lbl_27_bss_D8C);
+    commandFlag1 = 0;
+    fn_108_9C68(command1 + 0xDC, eventId(modules), command1 + 0x14, 1, 1,
+        constants->one, &commandFlag1);
+    commandId1 = 2;
+    commandPair1[0] = command1 + 0xDC;
+    commandPair1[1] = command1 + 0xC0;
+    Byte* commandRegistry1 = pointer(pointer(modules, 0x8D0), 0x6C);
+    reinterpret_cast<FalcoPairRegistry*>(commandRegistry1)->add(commandPair1, &commandId1);
+
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(2, 2);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(2, 1);
+    Word commandData2 = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(2, 0);
+    command2 = commands + 0x258;
+    fn_27_C7744(command2, commandData2, 3);
+    fn_27_D22D0(command2 + 0x14, 0);
+    fn_108_9C4C(command2 + 0xC0, command2, lbl_27_bss_D8C, lbl_27_bss_D8C);
+    commandFlag2 = 0;
+    fn_108_9C68(command2 + 0xDC, eventId(modules), command2 + 0x14, 2, 1,
+        constants->one, &commandFlag2);
+    commandId2 = 2;
+    commandPair2[0] = command2 + 0xDC;
+    commandPair2[1] = command2 + 0xC0;
+    Byte* commandRegistry2 = pointer(pointer(modules, 0x8D0), 0x6C);
+    reinterpret_cast<FalcoPairRegistry*>(commandRegistry2)->add(commandPair2, &commandId2);
+
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(3, 2);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(3, 1);
+    Word commandData3 = reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(3, 0);
+    command3 = commands + 0x384;
+    fn_27_C7744(command3, commandData3, 3);
+    fn_27_D22D0(command3 + 0x14, 0);
+    fn_108_9C4C(command3 + 0xC0, command3, lbl_27_bss_D8C, lbl_27_bss_D8C);
+    commandFlag3 = 0;
+    fn_108_9C68(command3 + 0xDC, eventId(modules), command3 + 0x14, 3, 1,
+        constants->one, &commandFlag3);
+    commandId3 = 2;
+    commandPair3[0] = command3 + 0xDC;
+    commandPair3[1] = command3 + 0xC0;
+    Byte* commandRegistry3 = pointer(pointer(modules, 0x8D0), 0x6C);
+    reinterpret_cast<FalcoPairRegistry*>(commandRegistry3)->add(commandPair3, &commandId3);
+
+    command4 = commands + 0x4B0;
+    commandFlag4 = 1;
+    fn_108_9C68(command4, eventId(modules), command4 + 0x50, 4, 1,
+        constants->one, &commandFlag4);
+    fn_27_D22D0(command4 + 0x50, 0);
+    commandId4 = 4;
+    commandPair4[0] = command4;
+    commandPair4[1] = lbl_27_bss_8C4;
+    Byte* commandRegistry4 = pointer(pointer(modules, 0x8D0), 0x6C);
+    reinterpret_cast<FalcoPairRegistry*>(commandRegistry4)->add(commandPair4, &commandId4);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(5, 2);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(5, 1);
+    reinterpret_cast<FalcoVirtualInterface*>(descriptor)->slot90(5, 0);
+
+    fn_27_1DBA64(article + 0x1EF0);
+    FalcoFollowingVector vector0, vector1, vector2, vector3, vector4;
+    fn_108_AA84(&vector4, constants->negativeOne, constants->negativeOne, constants->negativeOne);
+    fn_108_AA84(&vector3, constants->zero, constants->zero, constants->zero);
+    fn_108_AA84(&vector2, constants->negativeOne, constants->negativeOne, constants->negativeOne);
+    fn_108_AA84(&vector1, constants->zero, constants->zero, constants->zero);
+    fn_108_AA84(&vector0, constants->zero, constants->zero, constants->zero);
+    following = article + 0x1F28;
+    fn_108_7F30(following, 0);
+    following[5] |= 0x80;
+    following[6] = 0;
+    word(following, 0) = reinterpret_cast<Word>(lbl_27_data_13730);
+    *reinterpret_cast<FalcoFollowingVector*>(following + 8) = vector0;
+    *reinterpret_cast<FalcoFollowingVector*>(following + 20) = vector1;
+    *reinterpret_cast<FalcoFollowingVector*>(following + 32) = vector2;
+    *reinterpret_cast<FalcoFollowingVector*>(following + 44) = vector3;
+    *reinterpret_cast<FalcoFollowingVector*>(following + 56) = vector4;
+    fn_27_1D90FC(article);
+    listenerId0 = 1;
+    Byte* listeners0 = pointer(pointer(pointer(article, 0x60), 0xD8), 0x7C);
+    reinterpret_cast<FalcoListenerRegistry*>(listeners0)->add(article + 0x1EF0, 0, &listenerId0, -1);
+    listenerId1 = 1;
+    Byte* listeners1 = pointer(pointer(pointer(article, 0x60), 0xD8), 0x7C);
+    reinterpret_cast<FalcoListenerRegistry*>(listeners1)->add(following, 1, &listenerId1, -1);
+    word(article, 0x3C) = reinterpret_cast<Word>(lbl_108_data_72A8);
+    word(article, 0x40) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0x64);
+    word(article, 0x48) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0x70);
+    word(article, 0x54) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0x84);
+    word(article, 0x64) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0xDC);
+    word(article, 0x70) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0xEC);
+    word(article, 0x7C) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0x100);
+    word(article, 0x88) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0x118);
+    word(article, 0x90) = reinterpret_cast<Word>(lbl_108_data_72A8 + 0x124);
+    Byte* const& parameterData = pointer(parameters, 0x34);
+    word(article, 0x1F6C) = reinterpret_cast<Word>(parameterData);
+    parameterAccesser = article + 0x1F70;
+    fn_108_7F30(parameterAccesser, 0);
+    word(parameterAccesser, 12) = 0x25;
+    word(parameterAccesser, 16) = 3999;
+    word(parameterAccesser, 20) = 23999;
+    word(parameterAccesser, 24) = 0;
+    word(parameterAccesser, 8) = reinterpret_cast<Word>(lbl_108_data_7780);
+    word(parameterAccesser, 0) = reinterpret_cast<Word>(lbl_108_data_7780 + 8);
+    word(parameterAccesser, 32) = reinterpret_cast<Word>(parameterData);
+    word(parameterAccesser, 36) = reinterpret_cast<Word>(parameterData + 4);
+    fn_27_1D8FC8(article, word(parameterAccesser, 24));
+}
+
+extern "C" Byte* fn_108_E7EC(Byte* self, int owner, void* resource, Byte* parameters) {
+    new (self) FalcoArticle(owner, resource, parameters);
+    return self;
+}
