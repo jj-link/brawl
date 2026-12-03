@@ -29154,6 +29154,11 @@ havok/fn_802FCB14.cpp:
 havok/fn_802FCC94.cpp:
 	.text       start:0x802FCC94 end:0x802FCCF0
 
+havok/fn_802FE5C0.cpp:
+	.text       start:0x802FE5C0 end:0x802FE97C
+	extab       start:0x800086E4 end:0x800086EC
+	extabindex  start:0x8000B5A8 end:0x8000B5B4
+
 havok/fn_802FE97C.cpp:
 	extab       start:0x800086EC end:0x800086F4
 	extabindex  start:0x8000B5B4 end:0x8000B5C0
