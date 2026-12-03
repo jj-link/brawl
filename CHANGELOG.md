@@ -2,6 +2,11 @@
 
 Historical records preserved from `PLAN.md`. Checkpoints, assignments, next actions, and completion labels below describe the state when recorded; they are not current instructions. In particular, older assembly-transcription entries are not completed C/C++ reconstruction. The current plan and acceptance criteria are in [PLAN.md](PLAN.md).
 
+## ft_kirby, ft_wario and 5 more: 12 functions
+
+- Matched 12 functions in `ft_kirby, ft_wario and 5 more` with decomp-orchestrator: opus 9, sol 3.
+- Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
+
 ## ft_diddy, main and 3 more: 11 functions
 
 - Matched 11 functions in `ft_diddy, main and 3 more` with decomp-orchestrator: opus 9, sol 1, twin 1.
