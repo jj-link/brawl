@@ -7238,3 +7238,140 @@ extern "C" void* fn_124_70(
 } // namespace decomp_orch_fn_124_70
 }  // namespace decomp_orch_fn_124_70
 // decomp-orchestrator: end fn_124_70
+
+// decomp-orchestrator: begin fn_124_2834
+#include <so/so_module_accesser.h>
+#include <sr/sr_common.h>
+#include <types.h>
+template<u32 C1, u32 C2, u32 C3, u32 C4, u32 C5,
+         u32 C6, u32 C7, u32 C8, u32 C9, u32 C10,
+         u32 C11, u32 C12, u32 C13, u32 C14, u32 C15,
+         u32 C16, u32 C17, u32 C18, u32 C19, typename T>
+class soInsideEventManageModuleBuildConfig;
+namespace decomp_orch_fn_124_2834 {
+#pragma force_active on
+
+#ifndef soInsideEventManageModuleBuilder_MEMBER_LIST
+
+
+
+
+template<typename B, typename T>
+class soInsideEventManageModuleBuilder {
+public:
+    ~soInsideEventManageModuleBuilder();
+};
+#endif
+
+typedef soInsideEventManageModuleBuilder<
+    soInsideEventManageModuleBuildConfig<32, 40, 4, 4, 4, 4, 4, 4, 5, 4, 4, 4, 4, 4, 1, 1, 0, 2, 1,
+                                         ftInsideEventManageModuleTypes>,
+    ftInsideEventManageModuleTypes> PurinIEBuilder;
+
+extern "C" {
+void* fn_124_2AA4(void*, short);
+void* fn_124_2B00(void*, short);
+void* fn_124_2B5C(void*, short);
+void* fn_124_2BB8(void*, short);
+void* fn_124_2C14(void*, short);
+void* fn_124_2C70(void*, short);
+void* fn_124_2D4C(void*, short);
+void* fn_124_2DA8(void*, short);
+void* fn_124_2E04(void*, short);
+void* fn_124_2E64(void*, short);
+void* fn_124_2EFC(void*, short);
+void* fn_124_2F58(void*, short);
+void* fn_124_30A8(void*, short);
+void* fn_124_38E0(void*, short);
+void* fn_124_3AB8(void*, short);
+void* fn_124_3B54(void*, short);
+void* fn_124_3BB4(void*, short);
+void* fn_124_3D00(void*, short);
+void* fn_124_4954(void*, short);
+void* fn_124_4A30(void*, short);
+void* fn_124_4AA4(void*, short);
+void* fn_124_4B80(void*, short);
+void* fn_124_4BDC(void*, short);
+void* fn_124_4C48(void*, short);
+void* fn_124_4CF4(void*, short);
+void* fn_124_4D68(void*, short);
+void* fn_124_4DC4(void*, short);
+void* fn_124_4E20(void*, short);
+void* fn_124_4E7C(void*, short);
+void* fn_124_4ED8(void*, short);
+void* fn_124_4F4C(void*, short);
+void* fn_124_4FB8(void*, short);
+void* fn_124_5048(void*, short);
+void* fn_124_50D8(void*, short);
+void* fn_124_515C(void*, short);
+void* fn_124_51E0(void*, short);
+void* fn_124_5314(void*, short);
+void* fn_124_5370(void*, short);
+void* fn_124_53DC(void*, short);
+void* fn_124_5450(void*, short);
+void* fn_124_57B8(void*, short);
+void* fn_124_588C(void*, short);
+void* fn_124_5904(void*, short);
+
+// Unresolved: the original calls the inside-event builder destructor here.
+// This placeholder produces one differing relocation.
+
+void* fn_124_2834(void* self, short del) {
+    if (self) {
+        char* p = static_cast<char*>(self);
+        short d = -1;
+        fn_124_2AA4(p + 0x7ba4, d);
+        fn_124_2B00(p + 0x7b68, d);
+        fn_124_2B5C(p + 0x7b00, d);
+        fn_124_2BB8(p + 0x7ab4, d);
+        fn_124_2C14(p + 0x7960, d);
+        fn_124_2C70(p + 0x7850, d);
+        fn_124_2D4C(p + 0x7808, d);
+        fn_124_2DA8(p + 0x7788, d);
+        fn_124_2E04(p + 0x773c, d);
+        fn_124_2E64(p + 0x73c8, d);
+        fn_124_2EFC(p + 0x7398, d);
+        fn_124_2F58(p + 0x71f4, d);
+        fn_124_30A8(p + 0x5a94, d);
+        fn_124_3B54(p + 0x58b0, d);
+        fn_124_3BB4(p + 0x55a8, d);
+        fn_124_3D00(p + 0x4714, d);
+        fn_124_4954(p + 0x4620, d);
+        fn_124_38E0(p + 0x45ec, d);
+        fn_124_4A30(p + 0x4578, d);
+        fn_124_4AA4(p + 0x3e54, d);
+        fn_124_4B80(p + 0x3e24, d);
+        fn_124_4BDC(p + 0x3c8c, d);
+        fn_124_4C48(p + 0x3c1c, d);
+        fn_124_4CF4(p + 0x3b84, d);
+        fn_124_4D68(p + 0x3b4c, d);
+        fn_124_4DC4(p + 0x3b28, d);
+        fn_124_4E20(p + 0x3af4, d);
+        fn_124_4E7C(p + 0x3a90, d);
+        fn_124_4ED8(p + 0x38e0, d);
+        fn_124_4F4C(p + 0x367c, d);
+        fn_124_4FB8(p + 0x2c10, d);
+        fn_124_5048(p + 0x29f8, d);
+        fn_124_50D8(p + 0x209c, d);
+        fn_124_515C(p + 0x19e0, d);
+        fn_124_51E0(p + 0x196c, d);
+        fn_124_5314(p + 0x1930, d);
+        fn_124_5370(p + 0x1888, d);
+        fn_124_53DC(p + 0x17d4, d);
+        fn_124_5450(p + 0x1440, d);
+        fn_124_57B8(p + 0x1180, d);
+        fn_124_588C(p + 0x115c, d);
+        fn_124_5904(p + 0xac8, d);
+        fn_124_3AB8(p + 0xab0, d);
+        reinterpret_cast<soModuleAccesser*>(p + 0x9d0)
+            ->soModuleAccesser::~soModuleAccesser();
+        reinterpret_cast<PurinIEBuilder*>(self)->~PurinIEBuilder();
+        if (del > 0) {
+            ::operator delete(self);
+        }
+    }
+    return self;
+}
+}
+}  // namespace decomp_orch_fn_124_2834
+// decomp-orchestrator: end fn_124_2834
