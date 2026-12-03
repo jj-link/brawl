@@ -11,6 +11,9 @@ global_destructor_chain.c:
 	.dtors      start:0x00000000 end:0x00000008
 	.bss        start:0x00000000 end:0x00000004
 
+mo_fighter/ft_diddy/ft_diddy_function_70.cpp:
+	.text       start:0x00000070 end:0x00001954
+
 mo_fighter/ft_diddy/ft_diddy_function_1954.cpp:
 	.text       start:0x00001954 end:0x000019F4
 

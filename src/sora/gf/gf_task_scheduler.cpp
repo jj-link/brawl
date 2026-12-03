@@ -91,29 +91,115 @@ void gfTaskScheduler::updateStatusPre() {
 }
 
 // NONMATCHING regswaps
+// decomp-orchestrator: begin process__15gfTaskSchedulerFb
+// decomp-orchestrator: it replaces the file's own definition:
+//| void gfTaskScheduler::process(bool p1) {
+//|     u32 count;
+//|     gfTask* r26;
+//|     gfTask* curr;
+//|     UnkTaskRequest* r31;
+//|     gfTask** r30;
+//|     s32 i;
+//|     s32 j;
+//|     updateStatusPre();
+//|     unk0_1 = 1;
+//|     // loop over ProcessTypes?
+//|     for (i = 0; i < 0x10; i++) {
+//|         unk0_2 = i;
+//|         // UBFIX: logic depends on shift overflow?
+//|         if (!unk8 || !(1 << i)) {
+//|             r30 = unk14;
+//|             // loop over task priority levels?
+//|             for (j = 0; j < unk14Size; j++, r30++) {
+//|                 curr = *r30;
+//|                 unk6 = j;
+//|                 while (curr) {
+//|                     gfTask* r24 = curr->m_prev;
+//|                     gfTask* next = curr->m_next;
+//|                     unkC = curr;
+//|                     unk10 = next;
+//|                     if (p1) {
+//|                         if (curr->m_alive && !curr->unk2C_b5) {
+//|                             curr->process(static_cast<gfTask::ProcessType>(i));
+//|                         }
+//|                     } else {
+//|                         if (curr->m_alive && !curr->getFlag1()) {
+//|                              curr->process(static_cast<gfTask::ProcessType>(i));
+//|                         }
+//|                     }
+//|                     if (!curr->unk2C_b0) {
+//|                         if (!r24) {
+//|                             curr = *r30;
+//|                         } else {
+//|                             curr = unk10;
+//|                         }
+//|                     } else {
+//|                         curr = curr->m_next;
+//|                     }
+//|                 }
+//|             }
+//|         }
+//|     }
+//|
+//|     unkC = nullptr;
+//|     unk10 = nullptr;
+//|
+//|     // Process priority change requests?
+//|     count = m_numPendingPrioUpdates;
+//|     if (count) {
+//|         r31 = m_pendingPrioUpdates;
+//|         for (i = 0; i < count; r31++, i++) {
+//|             r26 = getTaskById(r31->m_category, r31->m_taskId);
+//|             if (r26) {
+//|                 if (!r26->unk2C_b0) {
+//|                     r31->m_task->unk30 = r31->m_priority;
+//|                 } else {
+//|                     unlinkProcessList(r26);
+//|                     r26->unk30 = r31->m_priority;
+//|                     TASKLIST_APPEND(unk14[r26->unk30], r26, m_prev, m_next);
+//|                 }
+//|             }
+//|         }
+//|         m_numPendingPrioUpdates = 0;
+//|     }
+//|     unk0_1 = 0;
+//| }
+#include <gf/gf_task_scheduler.h>
+#include <types.h>
+#pragma force_active on
 void gfTaskScheduler::process(bool p1) {
-    u32 count;
-    gfTask* r26;
-    gfTask* curr;
+    struct Local {
+        static gfTask* findTaskById(gfTask* curr, u32 id) {
+            for (; curr; curr = curr->m_0x10) {
+                if (id == curr->m_taskId) {
+                    return curr;
+                }
+            }
+            return nullptr;
+        }
+    };
     UnkTaskRequest* r31;
+    u32 count;
+    gfTask* r24;
+    gfTask* next;
     gfTask** r30;
     s32 i;
     s32 j;
+    gfTask* r26;
+    gfTask* curr;
+    u32 k;
     updateStatusPre();
     unk0_1 = 1;
-    // loop over ProcessTypes?
     for (i = 0; i < 0x10; i++) {
         unk0_2 = i;
-        // UBFIX: logic depends on shift overflow?
         if (!unk8 || !(1 << i)) {
             r30 = unk14;
-            // loop over task priority levels?
             for (j = 0; j < unk14Size; j++, r30++) {
                 curr = *r30;
                 unk6 = j;
                 while (curr) {
-                    gfTask* r24 = curr->m_prev;
-                    gfTask* next = curr->m_next;
+                    r24 = curr->m_prev;
+                    next = curr->m_next;
                     unkC = curr;
                     unk10 = next;
                     if (p1) {
@@ -122,7 +208,7 @@ void gfTaskScheduler::process(bool p1) {
                         }
                     } else {
                         if (curr->m_alive && !curr->getFlag1()) {
-                             curr->process(static_cast<gfTask::ProcessType>(i));
+                            curr->process(static_cast<gfTask::ProcessType>(i));
                         }
                     }
                     if (!curr->unk2C_b0) {
@@ -142,19 +228,29 @@ void gfTaskScheduler::process(bool p1) {
     unkC = nullptr;
     unk10 = nullptr;
 
-    // Process priority change requests?
     count = m_numPendingPrioUpdates;
     if (count) {
         r31 = m_pendingPrioUpdates;
-        for (i = 0; i < count; r31++, i++) {
-            r26 = getTaskById(r31->m_category, r31->m_taskId);
+        for (k = 0; k < count; r31++, k++) {
+            r26 = Local::findTaskById(unk58[r31->m_category], r31->m_taskId);
             if (r26) {
                 if (!r26->unk2C_b0) {
                     r31->m_task->unk30 = r31->m_priority;
                 } else {
                     unlinkProcessList(r26);
                     r26->unk30 = r31->m_priority;
-                    TASKLIST_APPEND(unk14[r26->unk30], r26, m_prev, m_next);
+                    do {
+                        gfTask* currNode = unk14[r26->unk30];
+                        if (!currNode) {
+                            unk14[r26->unk30] = r26;
+                        } else {
+                            while (currNode->m_next) {
+                                currNode = currNode->m_next;
+                            }
+                            currNode->m_next = r26;
+                            r26->m_prev = currNode;
+                        }
+                    } while (false);
                 }
             }
         }
@@ -162,6 +258,7 @@ void gfTaskScheduler::process(bool p1) {
     }
     unk0_1 = 0;
 }
+// decomp-orchestrator: end process__15gfTaskSchedulerFb
 
 // NONMATCHING regswaps
 // decomp-orchestrator: begin renderPre__15gfTaskSchedulerFv
