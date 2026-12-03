@@ -36219,6 +36219,11 @@ network/fn_803CE924.c:
 	extab       start:0x8000931C end:0x80009324
 	extabindex  start:0x8000C244 end:0x8000C250
 
+network/fn_803CEC14.c:
+	.text       start:0x803CEC14 end:0x803CEEFC
+	extab       start:0x80009324 end:0x8000932C
+	extabindex  start:0x8000C250 end:0x8000C25C
+
 network/fn_803CEEFC.c:
 	extab       start:0x8000932C end:0x80009334
 	extabindex  start:0x8000C25C end:0x8000C268
