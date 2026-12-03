@@ -11192,6 +11192,9 @@ nw4r/fn_801601F8.cpp:
 nw4r/fn_80160254.cpp:
 	.text       start:0x80160254 end:0x801602AC
 
+nw4r/fn_801602AC.cpp:
+	.text       start:0x801602AC end:0x80160328
+
 nw4r/fn_80160328.cpp:
 	.text       start:0x80160328 end:0x801605B0
 
@@ -11811,6 +11814,9 @@ nw4r/fn_8017B7A0.cpp:
 
 nw4r/fn_8017BC34.cpp:
 	.text       start:0x8017BC34 end:0x8017BC38
+
+nw4r/fn_8017BC38.cpp:
+	.text       start:0x8017BC38 end:0x8017C0F0
 
 nw4r/fn_8017C0F0.cpp:
 	.text       start:0x8017C0F0 end:0x8017C48C
@@ -12663,6 +12669,9 @@ nw4r/fn_80190474.cpp:
 
 nw4r/fn_8019065C.cpp:
 	.text       start:0x8019065C end:0x8019070C
+
+nw4r/fn_80190798.cpp:
+	.text       start:0x80190798 end:0x80190840
 
 nw4r/fn_80190840.cpp:
 	.text       start:0x80190840 end:0x8019092C
@@ -35895,6 +35904,11 @@ network/fn_803CDC4C.c:
 	extabindex  start:0x8000C1A8 end:0x8000C1B4
 	.text       start:0x803CDC4C end:0x803CDDB8
 
+network/fn_803CDDB8.c:
+	.text       start:0x803CDDB8 end:0x803CDEDC
+	extab       start:0x800092BC end:0x800092C4
+	extabindex  start:0x8000C1B4 end:0x8000C1C0
+
 network/fn_803CDEDC.c:
 	extab       start:0x800092C4 end:0x800092CC
 	extabindex  start:0x8000C1C0 end:0x8000C1CC
@@ -36619,6 +36633,9 @@ network/fn_803DCE4C.c:
 network/fn_803DCEBC.c:
 	.text       start:0x803DCEBC end:0x803DCF04
 
+network/fn_803DCF04.c:
+	.text       start:0x803DCF04 end:0x803DCFB0
+
 network/fn_803DD224.c:
 	.text       start:0x803DD224 end:0x803DD390
 
@@ -36642,6 +36659,9 @@ network/fn_803DD9DC.c:
 
 network/fn_803DDB2C.c:
 	.text       start:0x803DDB2C end:0x803DDC84
+
+network/fn_803DDC84.c:
+	.text       start:0x803DDC84 end:0x803DDD60
 
 network/fn_803DDD60.c:
 	.text       start:0x803DDD60 end:0x803DDDE4
