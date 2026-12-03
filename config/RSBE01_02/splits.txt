@@ -26680,6 +26680,11 @@ havok/fn_802CDED4.cpp:
 	extabindex  start:0x8000B008 end:0x8000B014
 	.text       start:0x802CDED4 end:0x802CE094
 
+havok/fn_802CE094.cpp:
+	.text       start:0x802CE094 end:0x802CE534
+	extab       start:0x80008308 end:0x80008310
+	extabindex  start:0x8000B014 end:0x8000B020
+
 havok/fn_802CE534.cpp:
 	extab       start:0x80008310 end:0x80008318
 	extabindex  start:0x8000B020 end:0x8000B02C
