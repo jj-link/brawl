@@ -12367,6 +12367,9 @@ nw4r/fn_801843BC.cpp:
 nw4r/fn_801845C8.cpp:
 	.text       start:0x801845C8 end:0x801845D4
 
+nw4r/fn_801845D4.cpp:
+	.text       start:0x801845D4 end:0x801846F8
+
 nw4r/fn_801846F8.cpp:
 	.text       start:0x801846F8 end:0x801847C4
 
@@ -14349,6 +14352,9 @@ nw4r/fn_801A8C84.cpp:
 nw4r/fn_801A8FA0.cpp:
 	.text       start:0x801A8FA0 end:0x801A9028
 
+nw4r/fn_801A9028.cpp:
+	.text       start:0x801A9028 end:0x801A91D0
+
 nw4r/fn_801A91D0.cpp:
 	.text       start:0x801A91D0 end:0x801A926C
 
@@ -14387,6 +14393,9 @@ nw4r/fn_801A9900.cpp:
 
 nw4r/fn_801A9924.cpp:
 	.text       start:0x801A9924 end:0x801A9A60
+
+nw4r/fn_801A9A60.cpp:
+	.text       start:0x801A9A60 end:0x801A9B8C
 
 nw4r/fn_801A9B8C.cpp:
 	.text       start:0x801A9B8C end:0x801A9C14
@@ -16695,6 +16704,9 @@ nw4r/fn_801CFE70.cpp:
 
 nw4r/fn_801CFEEC.cpp:
 	.text       start:0x801CFEEC end:0x801CFFDC
+
+nw4r/fn_801CFFDC.cpp:
+	.text       start:0x801CFFDC end:0x801D00C0
 
 nw4r/fn_801D00C0.cpp:
 	.text       start:0x801D00C0 end:0x801D0130
@@ -22857,6 +22869,9 @@ RVL_SDK/fn_80256D1C.c:
 RVL_SDK/fn_80256DE8.c:
 	.text       start:0x80256DE8 end:0x80256EF0
 
+RVL_SDK/fn_80256EF0.c:
+	.text       start:0x80256EF0 end:0x80257250
+
 RVL_SDK/fn_80257250.c:
 	.text       start:0x80257250 end:0x80257700
 
@@ -24520,6 +24535,9 @@ RVL_SDK/fn_80283D7C.c:
 RVL_SDK/fn_80283E28.c:
 	.text       start:0x80283E28 end:0x80283EB4
 
+RVL_SDK/fn_80283EB4.c:
+	.text       start:0x80283EB4 end:0x80284240
+
 RVL_SDK/fn_80284240.c:
 	.text       start:0x80284240 end:0x802843A8
 
@@ -24702,6 +24720,11 @@ RVL_SDK/fn_8028AD28.c:
 RVL_SDK/fn_8028AE34.c:
 	.text       start:0x8028AE34 end:0x8028AE3C
 
+RVL_SDK/fn_8028AE3C.c:
+	.text       start:0x8028AE3C end:0x8028B0E8
+	extab       start:0x80006568 end:0x80006570
+	extabindex  start:0x8000982C end:0x80009838
+
 RVL_SDK/fn_8028B0E8.c:
 	.text       start:0x8028B0E8 end:0x8028B0F0
 
@@ -24741,6 +24764,11 @@ RVL_SDK/fn_8028D474.c:
 
 RVL_SDK/fn_8028D5C8.c:
 	.text       start:0x8028D5C8 end:0x8028D5D0
+
+RVL_SDK/fn_8028D5D0.c:
+	.text       start:0x8028D5D0 end:0x8028D898
+	extab       start:0x800065B8 end:0x800065C0
+	extabindex  start:0x800098A4 end:0x800098B0
 
 RVL_SDK/fn_8028D898.c:
 	.text       start:0x8028D898 end:0x8028D8A0
@@ -29951,6 +29979,11 @@ havok/fn_802FBF78.cpp:
 	extab       start:0x800086A4 end:0x800086AC
 	extabindex  start:0x8000B548 end:0x8000B554
 
+havok/fn_802FC6AC.cpp:
+	.text       start:0x802FC6AC end:0x802FC824
+	extab       start:0x800086AC end:0x800086B4
+	extabindex  start:0x8000B554 end:0x8000B560
+
 havok/fn_802FC988.cpp:
 	extab       start:0x800086BC end:0x800086C4
 	extabindex  start:0x8000B56C end:0x8000B578
@@ -34950,6 +34983,9 @@ network/fn_803A0DD4.c:
 
 network/fn_803A0F90.c:
 	.text       start:0x803A0F90 end:0x803A0FA0
+
+network/fn_803A0FA0.c:
+	.text       start:0x803A0FA0 end:0x803A112C
 
 network/fn_803A112C.c:
 	.text       start:0x803A112C end:0x803A113C
