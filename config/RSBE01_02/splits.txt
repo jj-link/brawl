@@ -7658,6 +7658,9 @@ sora/misc/fn_800F4048.cpp:
 sora/misc/fn_800F4070.cpp:
 	.text       start:0x800F4070 end:0x800F40EC
 
+sora/misc/fn_800F40EC.cpp:
+	.text       start:0x800F40EC end:0x800F4628
+
 sora/misc/fn_800F4628.cpp:
 	.text       start:0x800F4628 end:0x800F4708
 
@@ -8890,6 +8893,9 @@ sora/misc/fn_801112FC.cpp:
 
 sora/misc/fn_8011135C.cpp:
 	.text       start:0x8011135C end:0x80111458
+
+sora/misc/fn_80111458.cpp:
+	.text       start:0x80111458 end:0x8011176C
 
 sora/misc/fn_8011176C.cpp:
 	.text       start:0x8011176C end:0x801117A4
@@ -14055,6 +14061,9 @@ nw4r/fn_801A2188.cpp:
 nw4r/fn_801A245C.cpp:
 	.text       start:0x801A245C end:0x801A2950
 
+nw4r/fn_801A2950.cpp:
+	.text       start:0x801A2950 end:0x801A2CCC
+
 nw4r/fn_801A3260.cpp:
 	.text       start:0x801A3260 end:0x801A3580
 
@@ -18736,6 +18745,9 @@ RVL_SDK/fn_801F904C.c:
 RVL_SDK/fn_801F928C.c:
 	.text       start:0x801F928C end:0x801F9404
 
+RVL_SDK/fn_801F9404.c:
+	.text       start:0x801F9404 end:0x801F94DC
+
 RVL_SDK/fn_801F94DC.c:
 	.text       start:0x801F94DC end:0x801F9664
 
@@ -19561,6 +19573,9 @@ RVL_SDK/fn_8020B604.c:
 
 RVL_SDK/fn_8020B668.c:
 	.text       start:0x8020B668 end:0x8020B6EC
+
+RVL_SDK/fn_8020B6EC.c:
+	.text       start:0x8020B6EC end:0x8020B834
 
 RVL_SDK/fn_8020B834.c:
 	.text       start:0x8020B834 end:0x8020B898
@@ -25870,6 +25885,11 @@ havok/fn_802B2140.cpp:
 	extabindex  start:0x8000A420 end:0x8000A42C
 	.text       start:0x802B2140 end:0x802B2490
 
+havok/fn_802B2490.cpp:
+	.text       start:0x802B2490 end:0x802B26C8
+	extab       start:0x800073EC end:0x800073F4
+	extabindex  start:0x8000A42C end:0x8000A438
+
 havok/fn_802B2870.cpp:
 	extab       start:0x800073FC end:0x80007404
 	extabindex  start:0x8000A444 end:0x8000A450
@@ -30425,6 +30445,11 @@ havok/fn_803233AC.cpp:
 
 havok/fn_80323784.cpp:
 	.text       start:0x80323784 end:0x80323788
+
+havok/fn_80323788.cpp:
+	.text       start:0x80323788 end:0x80324148
+	extab       start:0x80008D7C end:0x80008D84
+	extabindex  start:0x8000BD28 end:0x8000BD34
 
 havok/fn_8032448C.cpp:
 	extab       start:0x80008D8C end:0x80008D94
