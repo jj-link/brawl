@@ -2,6 +2,11 @@
 
 Historical records preserved from `PLAN.md`. Checkpoints, assignments, next actions, and completion labels below describe the state when recorded; they are not current instructions. In particular, older assembly-transcription entries are not completed C/C++ reconstruction. The current plan and acceptance criteria are in [PLAN.md](PLAN.md).
 
+## main, sora_adv_stage and 4 more: 18 functions
+
+- Matched 18 functions in `main, sora_adv_stage and 4 more` with decomp-orchestrator: opus 9, sol 8, twin 1.
+- Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
+
 ## ft_ganon, main and 2 more: 14 functions
 
 - Matched 14 functions in `ft_ganon, main and 2 more` with decomp-orchestrator: opus 11, sol 3.

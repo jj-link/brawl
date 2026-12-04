@@ -1803,6 +1803,9 @@ sora/mt/mt_trig.cpp:
 sora/misc/fn_800400FC.cpp:
 	.text       start:0x800400FC end:0x800401A4
 
+sora/misc/fn_800401A4.cpp:
+	.text       start:0x800401A4 end:0x800403C4
+
 sora/misc/fn_800403C4.cpp:
 	.text       start:0x800403C4 end:0x800403E8
 
@@ -4093,6 +4096,9 @@ sora/misc/fn_80076674.cpp:
 
 sora/misc/fn_80076714.cpp:
 	.text       start:0x80076714 end:0x80076860
+
+sora/misc/fn_80076860.cpp:
+	.text       start:0x80076860 end:0x800769F8
 
 sora/misc/fn_800769F8.cpp:
 	.text       start:0x800769F8 end:0x80076A6C
@@ -11063,6 +11069,9 @@ nw4r/fn_8015D720.cpp:
 	.text       start:0x8015D720 end:0x8015D72C
 	.ctors      start:0x80406588 end:0x8040658C
 
+nw4r/fn_8015D72C.cpp:
+	.text       start:0x8015D72C end:0x8015D78C
+
 nw4r/fn_8015D78C.cpp:
 	.text       start:0x8015D78C end:0x8015D804
 
@@ -14977,6 +14986,9 @@ nw4r/fn_801BA624.cpp:
 nw4r/fn_801BA7B4.cpp:
 	.text       start:0x801BA7B4 end:0x801BA8F0
 
+nw4r/fn_801BA8F0.cpp:
+	.text       start:0x801BA8F0 end:0x801BAA94
+
 nw4r/fn_801BAA94.cpp:
 	.text       start:0x801BAA94 end:0x801BAAC0
 
@@ -17434,6 +17446,9 @@ RVL_SDK/fn_801E0CC0.c:
 
 RVL_SDK/fn_801E0CFC.c:
 	.text       start:0x801E0CFC end:0x801E0F68
+
+RVL_SDK/fn_801E0F68.c:
+	.text       start:0x801E0F68 end:0x801E104C
 
 RVL_SDK/fn_801E104C.c:
 	.text       start:0x801E104C end:0x801E1224
@@ -31648,6 +31663,9 @@ network/fn_80357798.c:
 
 network/fn_80357D64.c:
 	.text       start:0x80357D64 end:0x80357E38
+
+network/fn_80357E38.c:
+	.text       start:0x80357E38 end:0x803581CC
 
 network/fn_803581CC.c:
 	.text       start:0x803581CC end:0x80358454
