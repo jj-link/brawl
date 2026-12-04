@@ -2654,6 +2654,9 @@ sora/misc/fn_80052250.cpp:
 sora/misc/fn_8005227C.cpp:
 	.text       start:0x8005227C end:0x800522D0
 
+sora/misc/fn_800522D0.cpp:
+	.text       start:0x800522D0 end:0x80052644
+
 sora/misc/fn_80052644.cpp:
 	.text       start:0x80052644 end:0x80052694
 
@@ -4429,6 +4432,9 @@ sora/misc/fn_8007D1AC.cpp:
 
 sora/misc/fn_8007D1BC.cpp:
 	.text       start:0x8007D1BC end:0x8007D224
+
+sora/misc/fn_8007D224.cpp:
+	.text       start:0x8007D224 end:0x8007D5DC
 
 sora/misc/fn_8007D9F8.cpp:
 	.text       start:0x8007D9F8 end:0x8007DC88
@@ -10768,6 +10774,9 @@ sora/misc/fn_80159690.cpp:
 sora/misc/fn_80159704.cpp:
 	.text       start:0x80159704 end:0x8015982C
 
+sora/misc/fn_8015982C.cpp:
+	.text       start:0x8015982C end:0x80159968
+
 sora/misc/fn_80159968.cpp:
 	.text       start:0x80159968 end:0x801599EC
 
@@ -12421,6 +12430,9 @@ nw4r/fn_8018AD5C.cpp:
 
 nw4r/fn_8018AE48.cpp:
 	.text       start:0x8018AE48 end:0x8018AE64
+
+nw4r/fn_8018AE64.cpp:
+	.text       start:0x8018AE64 end:0x8018AEF4
 
 nw4r/fn_8018AEF4.cpp:
 	.text       start:0x8018AEF4 end:0x8018AF4C
@@ -14789,6 +14801,9 @@ nw4r/fn_801B4AB8.cpp:
 
 nw4r/fn_801B4AE8.cpp:
 	.text       start:0x801B4AE8 end:0x801B4AF4
+
+nw4r/fn_801B4AF4.cpp:
+	.text       start:0x801B4AF4 end:0x801B4CB0
 
 nw4r/fn_801B4CB0.cpp:
 	.text       start:0x801B4CB0 end:0x801B4D94
@@ -28348,6 +28363,9 @@ havok/fn_802DF700.cpp:
 havok/fn_802E0304.cpp:
 	.text       start:0x802E0304 end:0x802E0308
 
+havok/fn_802E0308.cpp:
+	.text       start:0x802E0308 end:0x802E069C
+
 havok/fn_802E09D8.cpp:
 	.text       start:0x802E09D8 end:0x802E0A14
 
@@ -33733,6 +33751,9 @@ network/fn_8038E38C.c:
 network/fn_8038E3F0.c:
 	.text       start:0x8038E3F0 end:0x8038E4E8
 
+network/fn_8038E4E8.c:
+	.text       start:0x8038E4E8 end:0x8038E640
+
 network/fn_8038E86C.c:
 	.text       start:0x8038E86C end:0x8038E9E8
 
@@ -35131,6 +35152,9 @@ network/fn_803ADA3C.c:
 
 network/fn_803ADB4C.c:
 	.text       start:0x803ADB4C end:0x803ADC5C
+
+network/fn_803ADC5C.c:
+	.text       start:0x803ADC5C end:0x803ADD18
 
 network/fn_803ADD18.c:
 	.text       start:0x803ADD18 end:0x803ADD34
