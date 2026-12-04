@@ -2,6 +2,11 @@
 
 Historical records preserved from `PLAN.md`. Checkpoints, assignments, next actions, and completion labels below describe the state when recorded; they are not current instructions. In particular, older assembly-transcription entries are not completed C/C++ reconstruction. The current plan and acceptance criteria are in [PLAN.md](PLAN.md).
 
+## ft_marth, ft_pit and 7 more: 27 functions
+
+- Matched 27 functions in `ft_marth, ft_pit and 7 more` with decomp-orchestrator: opus 2, sol 16, twin 9.
+- Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
+
 ## ft_pikmin, main and 4 more: 12 functions
 
 - Matched 12 functions in `ft_pikmin, main and 4 more` with decomp-orchestrator: astra 1, deepseek-v4-1-flash 2, sol 8, twin 1.

@@ -458,3 +458,95 @@ extern "C" void fn_106_B8E8(
 }
 }  // namespace decomp_orch_fn_106_B8E8
 // decomp-orchestrator: end fn_106_B8E8
+
+// decomp-orchestrator: begin fn_106_B5D8
+#include <types.h>
+#include <so/so_module_accesser.h>
+#include <so/so_value_accesser.h>
+namespace decomp_orch_fn_106_B5D8 {
+#pragma force_active on
+
+extern "C" {
+extern const u8 lbl_106_data_534C[], lbl_106_data_5390[], lbl_106_data_544C[], lbl_106_data_EB4[];
+
+
+void fn_27_89DAC(int, soModuleAccesser*);
+}
+static inline soKineticEnergy* castEnergy(soKineticEnergy* energy, const void* type, int flag) {
+    return static_cast<soKineticEnergy*>(__dynamic_cast(energy, 0, type, lbl_106_data_EB4, flag));
+}
+
+
+extern "C" void fn_106_B5D8(ftMarthStatusUniqProcessSpecialHi* self, soModuleAccesser* moduleAccesser) {
+#pragma scheduling off
+#pragma optimization_level 2
+#pragma optimize_for_size on
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+struct MarthSummedSpeed { float x, y; };
+struct MarthAttributeFlag {
+    unsigned short m_mask;
+    MarthAttributeFlag(unsigned short mask) : m_mask(mask) {}
+};
+class MarthKineticSpeedView : public soNullable {
+public:
+    virtual void activate();
+    virtual void deactivate();
+    virtual void addEnergy(soKineticEnergy*, int, soKineticEnergy::AttributeFlag, short);
+    virtual void eraseEnergy(int);
+    virtual void eraseEnergyAll();
+    virtual soKineticEnergy* getEnergy(int);
+    virtual bool isContain(int);
+    virtual void updateEnergy(soModuleAccesser*, soKineticEnergy::AttributeFlag);
+    virtual void clearSpeedAll();
+    virtual void suspendEnergyAll();
+    virtual void resumeEnergyAll();
+    virtual void unableEnergyAll();
+    virtual MarthSummedSpeed getSumSpeed(MarthAttributeFlag);
+};
+    extern const float lbl_106_rodata_28;
+#define constants (&lbl_106_rodata_28)
+    int flag;
+    soKineticEnergy* normal;
+    soKineticEnergy* stop = static_cast<soKineticEnergy*>(__dynamic_cast(moduleAccesser->getKineticModule().getEnergy(3), 0, lbl_106_data_534C, lbl_106_data_EB4, (flag = 1)));
+    soKineticEnergy* gravity = static_cast<soKineticEnergy*>(__dynamic_cast(moduleAccesser->getKineticModule().getEnergy(1), 0, lbl_106_data_544C, lbl_106_data_EB4, flag));
+    Vec2f sumSpeed;
+    MarthSummedSpeed summed = reinterpret_cast<MarthKineticSpeedView*>(&moduleAccesser->getKineticModule())->getSumSpeed(static_cast<unsigned short>(flag));
+    __memcpy(&sumSpeed, &summed, sizeof(sumSpeed));
+    float speedX = sumSpeed.m_x;
+    if (moduleAccesser->getSituationModule().getKind() == 2) {
+        speedX *= soValueAccesser::getConstantFloat(moduleAccesser, 0xFAC, 0);
+        float zero = *constants;
+        {
+            Vec2f speed(speedX, zero);
+            Vec3f rotation;
+            stop->resetEnergy(6, &speed, fn_106_77F4(&rotation, zero, zero, zero), moduleAccesser);
+        }
+        enableEnergy(stop);
+        {
+            Vec2f speed(*constants, zero);
+            Vec3f rotation;
+            gravity->resetEnergy(0, &speed, fn_106_77F4(&rotation, *constants, *constants, *constants), moduleAccesser);
+        }
+        enableEnergy(gravity);
+        soKineticEnergy* normal = static_cast<soKineticEnergy*>(__dynamic_cast(moduleAccesser->getKineticModule().getEnergy(0), 0, lbl_106_data_5390, lbl_106_data_EB4, flag));
+        {
+            Vec2f speed(*constants, *constants);
+            Vec3f rotation;
+            normal->resetEnergy(5, &speed, fn_106_77F4(&rotation, *constants, *constants, *constants), moduleAccesser);
+        }
+        enableEnergy(normal);
+        ::fn_27_89DAC(2, moduleAccesser);
+    } else {
+        soKineticEnergy* normal = static_cast<soKineticEnergy*>(__dynamic_cast(moduleAccesser->getKineticModule().getEnergy(0), 0, lbl_106_data_5390, lbl_106_data_EB4, flag));
+        Vec2f speed(*constants, *constants);
+        Vec3f rotation;
+        normal->resetEnergy(3, &speed, fn_106_77F4(&rotation, *constants, *constants, *constants), moduleAccesser);
+        enableEnergy(normal);
+        ::fn_27_89DAC(3, moduleAccesser);
+        ::fn_27_89DAC(1, moduleAccesser);
+        ::fn_27_89DAC(2, moduleAccesser);
+    }
+}
+}  // namespace decomp_orch_fn_106_B5D8
+// decomp-orchestrator: end fn_106_B5D8
