@@ -1363,6 +1363,10 @@ sora/misc/fn_80030954.cpp:
 sora/misc/fn_800309F8.cpp:
 	.text       start:0x800309F8 end:0x80030B68
 
+sora/misc/fn_80030B68.cpp:
+	.text       start:0x80030B68 end:0x80030DEC
+	.data       start:0x80422FEC end:0x80423010
+
 sora/misc/fn_80030DEC.cpp:
 	.text       start:0x80030DEC end:0x80030F2C
 
@@ -2883,6 +2887,9 @@ sora/misc/fn_80056298.cpp:
 
 sora/misc/fn_800562A4.cpp:
 	.text       start:0x800562A4 end:0x8005630C
+
+sora/misc/fn_80056518.cpp:
+	.text       start:0x80056518 end:0x80056780
 
 sora/misc/fn_80056780.cpp:
 	.text       start:0x80056780 end:0x800567D8
@@ -7329,6 +7336,9 @@ sora/misc/fn_800E0088.cpp:
 
 sora/misc/fn_800E011C.cpp:
 	.text       start:0x800E011C end:0x800E023C
+
+sora/misc/fn_800E0DCC.cpp:
+	.text       start:0x800E0DCC end:0x800E0F7C
 
 sora/misc/fn_800E0F7C.cpp:
 	.text       start:0x800E0F7C end:0x800E10B0
@@ -12466,6 +12476,9 @@ nw4r/fn_80185378.cpp:
 
 nw4r/fn_801853E0.cpp:
 	.text       start:0x801853E0 end:0x801854A8
+
+nw4r/fn_801854A8.cpp:
+	.text       start:0x801854A8 end:0x801856B4
 
 nw4r/fn_801856B4.cpp:
 	.text       start:0x801856B4 end:0x801856BC
@@ -30482,6 +30495,11 @@ havok/fn_8030CEEC.cpp:
 	extabindex  start:0x8000B8CC end:0x8000B8D8
 	.text       start:0x8030CEEC end:0x8030D044
 
+havok/fn_8030D044.cpp:
+	.text       start:0x8030D044 end:0x8030D69C
+	extab       start:0x80008970 end:0x80008988
+	extabindex  start:0x8000B8D8 end:0x8000B8E4
+
 havok/fn_8030D69C.cpp:
 	.text       start:0x8030D69C end:0x8030D6A8
 
@@ -30721,6 +30739,11 @@ havok/fn_8031CF54.cpp:
 	.text       start:0x8031CF54 end:0x8031D108
 	extab       start:0x80008C64 end:0x80008C6C
 	extabindex  start:0x8000BBCC end:0x8000BBD8
+
+havok/fn_8031D108.cpp:
+	.text       start:0x8031D108 end:0x8031D2B0
+	extab       start:0x80008C6C end:0x80008C74
+	extabindex  start:0x8000BBD8 end:0x8000BBE4
 
 havok/fn_8031D2B0.cpp:
 	extab       start:0x80008C74 end:0x80008C7C
@@ -35211,6 +35234,9 @@ network/fn_803A28F4.c:
 network/fn_803A2910.c:
 	.text       start:0x803A2910 end:0x803A2A18
 
+network/fn_803A2A18.c:
+	.text       start:0x803A2A18 end:0x803A2C58
+
 network/fn_803A2C58.c:
 	.text       start:0x803A2C58 end:0x803A2EA4
 
@@ -38376,6 +38402,9 @@ network/fn_803ED9DC.c:
 
 network/fn_803EDCC8.c:
 	.text       start:0x803EDCC8 end:0x803EDF84
+
+network/fn_803EDF84.c:
+	.text       start:0x803EDF84 end:0x803EE098
 
 network/fn_803EE098.c:
 	.text       start:0x803EE098 end:0x803EE1A0
