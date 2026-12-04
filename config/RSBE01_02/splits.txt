@@ -8199,6 +8199,9 @@ sora/misc/fn_800FD650.cpp:
 sora/misc/fn_800FD698.cpp:
 	.text       start:0x800FD698 end:0x800FD728
 
+sora/misc/fn_800FD728.cpp:
+	.text       start:0x800FD728 end:0x800FD878
+
 sora/misc/fn_800FD8E0.cpp:
 	.text       start:0x800FD8E0 end:0x800FD96C
 
@@ -23035,6 +23038,10 @@ RVL_SDK/fn_8025B1F0.c:
 RVL_SDK/fn_8025B344.c:
 	.text       start:0x8025B344 end:0x8025B480
 
+RVL_SDK/fn_8025B480.c:
+	.text       start:0x8025B480 end:0x8025B7D0
+	.data       start:0x80485218 end:0x80485258
+
 RVL_SDK/fn_8025B7D0.c:
 	.text       start:0x8025B7D0 end:0x8025BA20
 
@@ -27315,6 +27322,11 @@ havok/fn_802CC214.cpp:
 	extab       start:0x80008258 end:0x80008260
 	extabindex  start:0x8000AF0C end:0x8000AF18
 
+havok/fn_802CC4EC.cpp:
+	.text       start:0x802CC4EC end:0x802CC72C
+	extab       start:0x80008260 end:0x80008268
+	extabindex  start:0x8000AF18 end:0x8000AF24
+
 havok/fn_802CC72C.cpp:
 	extab       start:0x80008268 end:0x80008270
 	extabindex  start:0x8000AF24 end:0x8000AF30
@@ -29943,6 +29955,10 @@ havok/fn_802F5E44.cpp:
 
 havok/fn_802F666C.cpp:
 	.text       start:0x802F666C end:0x802F66C0
+
+havok/fn_802F66C0.cpp:
+	.text       start:0x802F66C0 end:0x802F7728
+	.data       start:0x8048874C end:0x804887D8
 
 havok/fn_802F7728.cpp:
 	.text       start:0x802F7728 end:0x802F7744
