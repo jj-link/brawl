@@ -734,6 +734,9 @@ sora/gf/gf_file_io_handle.cpp:
 sora/gf/gf_file_io_request.cpp:
 	.text       start:0x80022054 end:0x80022490
 
+sora/misc/fn_80022490.cpp:
+	.text       start:0x80022490 end:0x80022790
+
 sora/misc/fn_80022A90.cpp:
 	.text       start:0x80022A90 end:0x80022AC8
 
@@ -7601,6 +7604,9 @@ sora/misc/fn_800F2AEC.cpp:
 sora/misc/fn_800F2F90.cpp:
 	.text       start:0x800F2F90 end:0x800F30C8
 
+sora/misc/fn_800F30C8.cpp:
+	.text       start:0x800F30C8 end:0x800F3344
+
 sora/misc/fn_800F3344.cpp:
 	.text       start:0x800F3344 end:0x800F3350
 
@@ -9302,6 +9308,9 @@ sora/misc/fn_8012E9FC.cpp:
 
 sora/misc/fn_8012ED7C.cpp:
 	.text       start:0x8012ED7C end:0x8012EF84
+
+sora/misc/fn_8012F32C.cpp:
+	.text       start:0x8012F32C end:0x8012F6AC
 
 sora/misc/fn_8012F6AC.cpp:
 	.text       start:0x8012F6AC end:0x8012F8B4
@@ -18211,6 +18220,10 @@ RVL_SDK/fn_801F256C.c:
 RVL_SDK/fn_801F2644.c:
 	.text       start:0x801F2644 end:0x801F2668
 
+RVL_SDK/fn_801F270C.c:
+	.text       start:0x801F270C end:0x801F2830
+	.data       start:0x80476290 end:0x80476384
+
 RVL_SDK/fn_801F2830.c:
 	.text       start:0x801F2830 end:0x801F28F0
 	.data       start:0x80476384 end:0x80476478
@@ -26051,6 +26064,11 @@ havok/fn_802BD8D8.cpp:
 	extab       start:0x80007A80 end:0x80007A88
 	extabindex  start:0x8000A858 end:0x8000A864
 	.text       start:0x802BD8D8 end:0x802BD934
+
+havok/fn_802BD934.cpp:
+	.text       start:0x802BD934 end:0x802BD9F8
+	extab       start:0x80007A88 end:0x80007AAC
+	extabindex  start:0x8000A864 end:0x8000A870
 
 havok/fn_802BD9F8.cpp:
 	extab       start:0x80007AAC end:0x80007AB4
@@ -35562,6 +35580,9 @@ network/fn_803C1F84.c:
 network/fn_803C20EC.c:
 	.text       start:0x803C20EC end:0x803C22DC
 
+network/fn_803C22DC.c:
+	.text       start:0x803C22DC end:0x803C2498
+
 network/fn_803C2700.c:
 	.text       start:0x803C2700 end:0x803C2734
 
@@ -37383,6 +37404,9 @@ network/fn_803EAAE4.c:
 
 network/fn_803EAE34.c:
 	.text       start:0x803EAE34 end:0x803EAEAC
+
+network/fn_803EAEAC.c:
+	.text       start:0x803EAEAC end:0x803EB068
 
 network/fn_803EB2D0.c:
 	.text       start:0x803EB2D0 end:0x803EB304
