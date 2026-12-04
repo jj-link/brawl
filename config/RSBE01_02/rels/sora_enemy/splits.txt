@@ -1017,6 +1017,9 @@ mo_enemy/sora_enemy/em_create.cpp:
 	.rodata     start:0x00000BD8 end:0x00000BE0
 	.data       start:0x00001980 end:0x000019A0
 
+mo_enemy/sora_enemy/sora_enemy_function_f9ac.cpp:
+	.text       start:0x0000F9AC end:0x0000FB10
+
 mo_enemy/sora_enemy/sora_enemy_function_fb10.cpp:
 	.text       start:0x0000FB10 end:0x0000FB50
 
