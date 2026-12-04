@@ -52,3 +52,26 @@ extern "C" void fn_802DCE20(void* unused, unsigned int** indices, float** values
         ++*(int*)(obj+0xb8);
     }
 }
+struct Vec { float x,y,z,w; };
+struct Context { char pad[0x50]; Vec values[6]; char pad2[8]; int count; };
+struct Work { Vec a,b; };
+extern "C" {
+extern const float lbl_805A4278;
+void fn_8028F9AC(void*, void*, void*, void*, void*, void*);
+void fn_80287FE8(void*, void*, void*);
+void fn_802DCFE4(void*, int** indices, Vec** data, void*, Context* ctx, void* a, void* b) {
+    Work work __attribute__((aligned(16)));
+    ++*indices;
+    char* v0 = (char*)ctx + **indices * 16;
+    ++*indices;
+    char* v1 = (char*)ctx + **indices * 16;
+    work.b.w = lbl_805A4278;
+    fn_8028F9AC(v0 + 0x50, v0 + 0x80, v1 + 0x50, v1 + 0x80, &work.a, &work.b.z);
+    Vec* v = *data;
+    ++*data;
+    work.b.x = v->x;
+    work.b.y = v->y;
+    fn_80287FE8(&work, a, b);
+    ctx->count++;
+}
+}

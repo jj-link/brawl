@@ -54,3 +54,40 @@ extern "C" void fn_6_2FC8(void* dst, Obj* obj) {
  unsigned char buf4C[0x44];
  *(Copy*)dst = obj->getIdx() < 0 ? *(Copy*)fn_800C34D8(buf4C, lbl_6_data_178) : obj->copyTo(obj->getIdx());
 }
+#include <string.h>
+struct Entry {
+    unsigned int count;
+    char* strings;
+    char pad[8];
+};
+struct Data {
+    char padding[0x1A8];
+    Entry entries[1];
+};
+struct Object {
+    char padding[0x1AC];
+    Data* data;
+};
+struct Arg {
+    unsigned int index;
+    char name[1];
+};
+extern "C" int fn_6_308C(const Object* obj, const Arg* arg) {
+    char buf[64];
+    Entry* e = &obj->data->entries[arg->index];
+    buf[0] = 0;
+    strcat(buf, arg->name);
+
+    char* p = e->strings;
+    unsigned int count = e->count;
+    unsigned int i = 0;
+
+    for (; i < count; i++) {
+        if (strcmp(buf, p) == 0 ? true : false) {
+            return i;
+        }
+        p += strlen(p) + 1;
+    }
+
+    return -1;
+}
