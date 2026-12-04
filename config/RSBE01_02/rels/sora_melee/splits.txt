@@ -689,6 +689,9 @@ mo_melee/sora_melee/sora_melee_function_10bb0.cpp:
 mo_melee/sora_melee/sora_melee_function_10ea0.cpp:
 	.text       start:0x00010EA0 end:0x00010EE8
 
+mo_melee/sora_melee/sora_melee_function_10ee8.cpp:
+	.text       start:0x00010EE8 end:0x000110F8
+
 mo_melee/sora_melee/sora_melee_function_110f8.cpp:
 	.text       start:0x000110F8 end:0x00011194
 
@@ -6699,6 +6702,9 @@ mo_melee/sora_melee/sora_melee_function_6f3cc.cpp:
 
 mo_melee/sora_melee/sora_melee_function_6f418.cpp:
 	.text       start:0x0006F418 end:0x0006F518
+
+mo_melee/sora_melee/sora_melee_function_6f518.cpp:
+	.text       start:0x0006F518 end:0x0006F5F8
 
 mo_melee/sora_melee/sora_melee_function_6f5f8.cpp:
 	.text       start:0x0006F5F8 end:0x0006F6E8
@@ -70504,6 +70510,9 @@ mo_melee/sora_melee/sora_melee_function_31a1d8.cpp:
 mo_melee/sora_melee/sora_melee_function_31a3d0.cpp:
 	.text       start:0x0031A3D0 end:0x0031A5BC
 
+mo_melee/sora_melee/sora_melee_function_31a5bc.cpp:
+	.text       start:0x0031A5BC end:0x0031A79C
+
 mo_melee/sora_melee/sora_melee_function_31a79c.cpp:
 	.text       start:0x0031A79C end:0x0031AA10
 
@@ -75404,6 +75413,10 @@ mo_melee/sora_melee/sora_melee_function_3970a0.cpp:
 mo_melee/sora_melee/sora_melee_function_3970e0.cpp:
 	.text       start:0x003970E0 end:0x00397108
 	.ctors      start:0x000004B8 end:0x000004BC
+
+mo_melee/sora_melee/sora_melee_function_397108.cpp:
+	.text       start:0x00397108 end:0x00397460
+	.data       start:0x0009AED8 end:0x0009AF08
 
 mo_melee/sora_melee/sora_melee_function_397460.cpp:
 	.text       start:0x00397460 end:0x00397638
