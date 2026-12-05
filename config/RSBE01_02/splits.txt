@@ -5445,6 +5445,9 @@ sora/misc/fn_800A7500.cpp:
 sora/misc/fn_800A7D5C.cpp:
 	.text       start:0x800A7D5C end:0x800A7D60
 
+sora/misc/fn_800A8270.cpp:
+	.text       start:0x800A8270 end:0x800A85AC
+
 sora/misc/fn_800A888C.cpp:
 	.text       start:0x800A888C end:0x800A8A6C
 
@@ -19269,6 +19272,9 @@ RVL_SDK/fn_801FC4C4.c:
 
 RVL_SDK/fn_801FC4DC.c:
 	.text       start:0x801FC4DC end:0x801FC4EC
+
+RVL_SDK/fn_801FC4EC.c:
+	.text       start:0x801FC4EC end:0x801FC774
 
 RVL_SDK/fn_801FC774.c:
 	.text       start:0x801FC774 end:0x801FC82C
