@@ -31328,6 +31328,12 @@ havok/fn_8032D494.cpp:
 havok/fn_8032D4A0.cpp:
 	.text       start:0x8032D4A0 end:0x8032D4B0
 
+havok/fn_8032D4B0.cpp:
+	.text       start:0x8032D4B0 end:0x8032D524
+	extab       start:0x80009130 end:0x80009138
+	extabindex  start:0x8000BF98 end:0x8000BFA4
+	.ctors      start:0x8040676C end:0x80406770
+
 havok/fn_8032D524.cpp:
 	extab       start:0x80009138 end:0x80009140
 	extabindex  start:0x8000BFA4 end:0x8000BFB0
