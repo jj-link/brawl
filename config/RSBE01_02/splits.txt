@@ -20705,6 +20705,9 @@ RVL_SDK/fn_80220B5C.c:
 RVL_SDK/fn_80220D9C.c:
 	.text       start:0x80220D9C end:0x80221578
 
+RVL_SDK/fn_80221578.c:
+	.text       start:0x80221578 end:0x802217EC
+
 RVL_SDK/fn_802219F8.c:
 	.text       start:0x802219F8 end:0x80222278
 
@@ -32908,6 +32911,9 @@ network/fn_8035EC44.c:
 
 network/fn_8035ECE0.c:
 	.text       start:0x8035ECE0 end:0x8035ED9C
+
+network/fn_8035ED9C.c:
+	.text       start:0x8035ED9C end:0x8035F024
 
 network/fn_8035F024.c:
 	.text       start:0x8035F024 end:0x8035F370
