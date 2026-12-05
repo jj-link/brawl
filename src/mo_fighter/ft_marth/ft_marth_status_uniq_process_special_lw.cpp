@@ -72,14 +72,114 @@ public:
     virtual CounterSpeed getSumSpeed(const unsigned short&);
 };
 
+// decomp-orchestrator: begin fn_106_BFF0
+// decomp-orchestrator: it replaces the file's own definition:
+//| extern "C" void fn_106_BFF0(CounterProcess*, soModuleAccesser* accesser) {
+//|     CounterStopEnergy* stop = static_cast<CounterStopEnergy*>(__dynamic_cast(
+//|         accesser->getKineticModule().getEnergy(3), 0,
+//|         lbl_106_data_534C, lbl_106_data_EB4, 1));
+//|     CounterGravityEnergy* gravity = static_cast<CounterGravityEnergy*>(__dynamic_cast(
+//|         accesser->getKineticModule().getEnergy(1), 0,
+//|         lbl_106_data_544C, lbl_106_data_EB4, 1));
+//|     unsigned short attributes = 1;
+//|     Vec2f speed;
+//|     CounterSpeed sum = reinterpret_cast<CounterKineticModule*>(
+//|         &accesser->getKineticModule())->getSumSpeed(attributes);
+//|     __memcpy(&speed, &sum, sizeof(speed));
+//|     float speedX = speed.m_x;
+//|
+//|     switch (accesser->getStatusModule().getStatusKind()) {
+//|     case 0x115:
+//|         if (accesser->getSituationModule().getKind() == 2) {
+//|             speedX *= soValueAccesser::getConstantFloat(accesser, 0xfb0, 0);
+//|             const float zero = lbl_106_rodata_38[0];
+//|             Vec2f stopSpeed(speedX, zero);
+//|             Vec3f stopRotation;
+//|             stop->base.resetEnergy(6, &stopSpeed,
+//|                 fn_106_77F4(&stopRotation, zero, zero, zero), accesser);
+//|             Vec2f brake(soValueAccesser::getConstantFloat(accesser, 0xfb1, 0), lbl_106_rodata_38[0]);
+//|             fn_106_C390(stop, &brake);
+//|             enableCounterEnergy(&stop->base);
+//|             float gravityZero = lbl_106_rodata_38[0];
+//|             Vec2f gravitySpeed(gravityZero, zero);
+//|             Vec3f gravityRotation;
+//|             gravity->base.resetEnergy(0, &gravitySpeed,
+//|                 fn_106_77F4(&gravityRotation, gravityZero, gravityZero, gravityZero), accesser);
+//|             gravity->acceleration = -soValueAccesser::getConstantFloat(accesser, 0xfb2, 0);
+//|             gravity->limit = soValueAccesser::getConstantFloat(accesser, 0xfb3, 0);
+//|             enableCounterEnergy(&gravity->base);
+//|             fn_27_89DAC(2, accesser);
+//|             accesser->getWorkManageModule().setInt(2, 0x20000000);
+//|         } else {
+//|             accesser->getWorkManageModule().setInt(0, 0x20000000);
+//|         }
+//|         break;
+//|     case 0x11d: {
+//|         float power = accesser->getWorkManageModule().getFloat(0x21000004);
+//|         float multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb4, 0);
+//|         float maximum = soValueAccesser::getConstantFloat(accesser, 0xfb7, 0);
+//|         // The stored rule is a byte; the shared header's enum bitfield view
+//|         // has different signed extraction semantics.
+//|         if (reinterpret_cast<const unsigned char*>(g_ftManager)[0x68] == 1) {
+//|             multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb5, 0);
+//|             maximum = soValueAccesser::getConstantFloat(accesser, 0xfb8, 0);
+//|         }
+//|         multiplier = power * multiplier;
+//|         if (multiplier < soValueAccesser::getConstantFloat(accesser, 0xfb6, 0)) {
+//|             multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb6, 0);
+//|         }
+//|         if (multiplier > maximum) {
+//|             multiplier = maximum;
+//|         }
+//|         accesser->getWorkManageModule().setFloat(multiplier, 0x21000004);
+//|         break;
+//|     }
+//|     }
+//| }
+#include <so/so_module_accesser.h>
+#include <so/so_value_accesser.h>
+#include <ft/ft_manager.h>
+#pragma force_active on
+
+
+
+
+
+
+
+extern "C" {
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+#pragma optimize_for_size on
+#pragma scheduling off
+#pragma optimization_level 2
+
 extern "C" void fn_106_BFF0(CounterProcess*, soModuleAccesser* accesser) {
+    const unsigned short one = 1;
+    CounterGravityEnergy* gravity;
     CounterStopEnergy* stop = static_cast<CounterStopEnergy*>(__dynamic_cast(
         accesser->getKineticModule().getEnergy(3), 0,
-        lbl_106_data_534C, lbl_106_data_EB4, 1));
-    CounterGravityEnergy* gravity = static_cast<CounterGravityEnergy*>(__dynamic_cast(
+        lbl_106_data_534C, lbl_106_data_EB4, one));
+    gravity = static_cast<CounterGravityEnergy*>(__dynamic_cast(
         accesser->getKineticModule().getEnergy(1), 0,
-        lbl_106_data_544C, lbl_106_data_EB4, 1));
-    unsigned short attributes = 1;
+        lbl_106_data_544C, lbl_106_data_EB4, one));
+
+    unsigned short attributes = one;
     Vec2f speed;
     CounterSpeed sum = reinterpret_cast<CounterKineticModule*>(
         &accesser->getKineticModule())->getSumSpeed(attributes);
@@ -95,16 +195,23 @@ extern "C" void fn_106_BFF0(CounterProcess*, soModuleAccesser* accesser) {
             Vec3f stopRotation;
             stop->base.resetEnergy(6, &stopSpeed,
                 fn_106_77F4(&stopRotation, zero, zero, zero), accesser);
-            Vec2f brake(soValueAccesser::getConstantFloat(accesser, 0xfb1, 0), lbl_106_rodata_38[0]);
+
+            Vec2f brake(soValueAccesser::getConstantFloat(accesser, 0xfb1, 0),
+                        lbl_106_rodata_38[0]);
             fn_106_C390(stop, &brake);
             enableCounterEnergy(&stop->base);
+
             float gravityZero = lbl_106_rodata_38[0];
             Vec2f gravitySpeed(gravityZero, zero);
             Vec3f gravityRotation;
             gravity->base.resetEnergy(0, &gravitySpeed,
-                fn_106_77F4(&gravityRotation, gravityZero, gravityZero, gravityZero), accesser);
-            gravity->acceleration = -soValueAccesser::getConstantFloat(accesser, 0xfb2, 0);
-            gravity->limit = soValueAccesser::getConstantFloat(accesser, 0xfb3, 0);
+                fn_106_77F4(&gravityRotation, gravityZero, gravityZero, gravityZero),
+                accesser);
+
+            gravity->acceleration =
+                -soValueAccesser::getConstantFloat(accesser, 0xfb2, 0);
+            gravity->limit =
+                soValueAccesser::getConstantFloat(accesser, 0xfb3, 0);
             enableCounterEnergy(&gravity->base);
             fn_27_89DAC(2, accesser);
             accesser->getWorkManageModule().setInt(2, 0x20000000);
@@ -112,16 +219,20 @@ extern "C" void fn_106_BFF0(CounterProcess*, soModuleAccesser* accesser) {
             accesser->getWorkManageModule().setInt(0, 0x20000000);
         }
         break;
+
     case 0x11d: {
-        float power = accesser->getWorkManageModule().getFloat(0x21000004);
-        float multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb4, 0);
-        float maximum = soValueAccesser::getConstantFloat(accesser, 0xfb7, 0);
-        // The stored rule is a byte; the shared header's enum bitfield view
-        // has different signed extraction semantics.
+        float power;
+        float multiplier;
+        float maximum;
+        power = accesser->getWorkManageModule().getFloat(0x21000004);
+        multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb4, 0);
+        maximum = soValueAccesser::getConstantFloat(accesser, 0xfb7, 0);
+
         if (reinterpret_cast<const unsigned char*>(g_ftManager)[0x68] == 1) {
             multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb5, 0);
             maximum = soValueAccesser::getConstantFloat(accesser, 0xfb8, 0);
         }
+
         multiplier = power * multiplier;
         if (multiplier < soValueAccesser::getConstantFloat(accesser, 0xfb6, 0)) {
             multiplier = soValueAccesser::getConstantFloat(accesser, 0xfb6, 0);
@@ -134,6 +245,7 @@ extern "C" void fn_106_BFF0(CounterProcess*, soModuleAccesser* accesser) {
     }
     }
 }
+// decomp-orchestrator: end fn_106_BFF0
 
 #pragma push
 #pragma scheduling off
