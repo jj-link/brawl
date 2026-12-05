@@ -1739,6 +1739,9 @@ sora/misc/fn_8003D1CC.cpp:
 sora/misc/fn_8003D404.cpp:
 	.text       start:0x8003D404 end:0x8003D4E8
 
+sora/misc/fn_8003D4E8.cpp:
+	.text       start:0x8003D4E8 end:0x8003D654
+
 sora/misc/fn_8003D654.cpp:
 	.text       start:0x8003D654 end:0x8003D794
 
@@ -30335,6 +30338,11 @@ havok/fn_803010E4.cpp:
 
 havok/fn_803010FC.cpp:
 	.text       start:0x803010FC end:0x80301100
+
+havok/fn_80301100.cpp:
+	.text       start:0x80301100 end:0x80301778
+	extab       start:0x80008784 end:0x8000878C
+	extabindex  start:0x8000B698 end:0x8000B6A4
 
 havok/fn_80301778.cpp:
 	.text       start:0x80301778 end:0x80301780
