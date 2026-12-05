@@ -2,6 +2,11 @@
 
 Historical records preserved from `PLAN.md`. Checkpoints, assignments, next actions, and completion labels below describe the state when recorded; they are not current instructions. In particular, older assembly-transcription entries are not completed C/C++ reconstruction. The current plan and acceptance criteria are in [PLAN.md](PLAN.md).
 
+## ft_peach, main and 2 more: 9 functions
+
+- Matched 9 functions in `ft_peach, main and 2 more` with decomp-orchestrator: sol 8, twin 1.
+- Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
+
 ## main and sora_scene: 3 functions
 
 - Matched 3 functions in `main and sora_scene` with decomp-orchestrator: permuter 1, sol 2.
