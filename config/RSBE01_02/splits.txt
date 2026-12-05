@@ -304,6 +304,9 @@ sora/misc/fn_80012E18.cpp:
 sora/misc/fn_800130A8.cpp:
 	.text       start:0x800130A8 end:0x800131B4
 
+sora/misc/fn_800131B4.cpp:
+	.text       start:0x800131B4 end:0x800132E8
+
 sora/misc/fn_800132E8.cpp:
 	.text       start:0x800132E8 end:0x800133BC
 
@@ -7405,6 +7408,9 @@ sora/misc/fn_800E2964.cpp:
 
 sora/misc/fn_800E2B00.cpp:
 	.text       start:0x800E2B00 end:0x800E2FDC
+
+sora/misc/fn_800E2FDC.cpp:
+	.text       start:0x800E2FDC end:0x800E3274
 
 sora/misc/fn_800E3274.cpp:
 	.text       start:0x800E3274 end:0x800E3378
@@ -30794,6 +30800,9 @@ havok/fn_8031AAC4.cpp:
 	extab       start:0x80008C2C end:0x80008C34
 	extabindex  start:0x8000BB78 end:0x8000BB84
 
+havok/fn_8031AB44.cpp:
+	.text       start:0x8031AB44 end:0x8031AC7C
+
 havok/fn_8031AC7C.cpp:
 	.text       start:0x8031AC7C end:0x8031AD4C
 
@@ -32026,6 +32035,10 @@ network/fn_8033D7D4.c:
 
 network/fn_8033DB6C.c:
 	.text       start:0x8033DB6C end:0x8033DD60
+
+network/fn_8033DD60.c:
+	.text       start:0x8033DD60 end:0x8033FC9C
+	.data       start:0x8048AF34 end:0x8048AF80
 
 network/fn_8033FC9C.c:
 	.text       start:0x8033FC9C end:0x8033FE10
