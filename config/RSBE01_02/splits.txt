@@ -9603,6 +9603,9 @@ sora/misc/fn_80134524.cpp:
 sora/misc/fn_80134534.cpp:
 	.text       start:0x80134534 end:0x801345E0
 
+sora/misc/fn_801348D8.cpp:
+	.text       start:0x801348D8 end:0x80134C54
+
 sora/misc/fn_80134C54.cpp:
 	.text       start:0x80134C54 end:0x80134C88
 
@@ -16627,6 +16630,9 @@ nw4r/fn_801CDADC.cpp:
 nw4r/fn_801CDB9C.cpp:
 	.text       start:0x801CDB9C end:0x801CDC14
 
+nw4r/fn_801CDC14.cpp:
+	.text       start:0x801CDC14 end:0x801CDEA0
+
 nw4r/fn_801CE0D0.cpp:
 	.text       start:0x801CE0D0 end:0x801CE3FC
 
@@ -18288,6 +18294,9 @@ RVL_SDK/fn_801ED648.c:
 RVL_SDK/fn_801ED66C.c:
 	.text       start:0x801ED66C end:0x801ED7D8
 
+RVL_SDK/fn_801ED7D8.c:
+	.text       start:0x801ED7D8 end:0x801ED908
+
 RVL_SDK/fn_801EE720.c:
 	.text       start:0x801EE720 end:0x801EE880
 
@@ -19700,6 +19709,10 @@ RVL_SDK/fn_80209AE8.c:
 RVL_SDK/fn_80209F1C.c:
 	.text       start:0x80209F1C end:0x8020A0C0
 
+RVL_SDK/fn_8020A0C0.c:
+	.text       start:0x8020A0C0 end:0x8020A24C
+	.data       start:0x8047BEF0 end:0x8047C030
+
 RVL_SDK/fn_8020A24C.c:
 	.text       start:0x8020A24C end:0x8020A2E8
 
@@ -19987,6 +20000,9 @@ RVL_SDK/fn_8020E740.c:
 
 RVL_SDK/fn_8020E98C.c:
 	.text       start:0x8020E98C end:0x8020EB24
+
+RVL_SDK/fn_8020EB24.c:
+	.text       start:0x8020EB24 end:0x8020ECB4
 
 RVL_SDK/fn_8020F00C.c:
 	.text       start:0x8020F00C end:0x8020F130
@@ -20591,6 +20607,9 @@ RVL_SDK/fn_8021C97C.c:
 
 RVL_SDK/fn_8021C9AC.c:
 	.text       start:0x8021C9AC end:0x8021DA28
+
+RVL_SDK/fn_8021DA28.c:
+	.text       start:0x8021DA28 end:0x8021DC5C
 
 RVL_SDK/fn_8021DC5C.c:
 	.text       start:0x8021DC5C end:0x8021DE7C
@@ -30689,6 +30708,11 @@ havok/fn_80315780.cpp:
 havok/fn_8031590C.cpp:
 	.text       start:0x8031590C end:0x80315A84
 
+havok/fn_80317420.cpp:
+	.text       start:0x80317420 end:0x80317644
+	extab       start:0x80008BD4 end:0x80008BDC
+	extabindex  start:0x8000BAF4 end:0x8000BB00
+
 havok/fn_8031830C.cpp:
 	extab       start:0x80008BE4 end:0x80008BEC
 	extabindex  start:0x8000BB0C end:0x8000BB18
@@ -35131,6 +35155,9 @@ network/fn_8039FB14.c:
 network/fn_8039FC78.c:
 	.text       start:0x8039FC78 end:0x8039FD68
 
+network/fn_8039FD68.c:
+	.text       start:0x8039FD68 end:0x8039FEB0
+
 network/fn_8039FEB0.c:
 	.text       start:0x8039FEB0 end:0x803A001C
 
@@ -35943,6 +35970,9 @@ network/fn_803B2A48.c:
 
 network/fn_803B2A90.c:
 	.text       start:0x803B2A90 end:0x803B2B3C
+
+network/fn_803B2BD8.c:
+	.text       start:0x803B2BD8 end:0x803B2DB0
 
 network/fn_803B2DB0.c:
 	.text       start:0x803B2DB0 end:0x803B2F1C
