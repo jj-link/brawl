@@ -1,0 +1,62 @@
+#pragma force_active on
+#pragma use_lmw_stmw on
+
+static inline void write_plane(unsigned char *out, int row, int tile_x,
+                               int column, int plane, unsigned short value)
+{
+    int block = (row + plane) + tile_x;
+    ((unsigned short *)out)[column + block * 16] = value;
+}
+
+void fn_802672A4(void *arg0, unsigned int arg1, unsigned int arg2)
+{
+                int tile_x;
+    int row_skip;
+    unsigned char *out;
+    int row, lum;
+    int column;
+    unsigned char *info, *base;
+    unsigned char *pix = (unsigned char *)arg0 + 0x1848;
+    signed char *u = (signed char *)arg0 + 0x1888;
+    signed char *v = (signed char *)arg0 + 0x18C8;
+    unsigned int x;
+    int x_end, y_end, stride;
+    int blue;
+    int green, red;
+    int width, height;
+    info = *(unsigned char **)((unsigned char *)arg0 + 0x19D0);
+    stride = (*(unsigned int *)(info + 0x48) >> 1) & 0x7FFFFFFE;
+    base = *(unsigned char **)(info + 0x64);
+    width = 8 / (int)info[0x2C];
+    x_end = arg1 + width;
+    y_end = arg2 + width;
+    row_skip = 8 - width;
+    for (; (int)arg2 < y_end; arg2++) {
+        out = base + ((arg2 & 3) << 3);
+        row = ((int)arg2 >> 2) * stride;
+        for (x = arg1; (int)x < x_end; x++) {
+            int uval = *u++;
+            int vval = *v++;
+            lum = *pix++;
+            green = (-(uval * 0x58 + vval * 0xB7) >> 8) + lum;
+            blue = ((vval * 0x167) >> 8) + lum;
+            red = ((uval * 0x1C6) >> 8) + lum;
+            if ((blue | green | red) >> 8) {
+                red = red > 255 ? 255 : (red < 0 ? 0 : red);
+                green = green > 255 ? 255 : (green < 0 ? 0 : green);
+                blue = blue > 255 ? 255 : (blue < 0 ? 0 : blue);
+            }
+            {
+                tile_x = ((int)x >> 2) * 2;
+                column = x & 3;
+                write_plane(out, row, tile_x, column, 0,
+                            (unsigned char)blue + 0xFF00);
+                write_plane(out, row, tile_x, column, 1,
+                            ((unsigned char)green << 8) + (unsigned char)red);
+            }
+        }
+        pix += row_skip;
+        u += row_skip;
+        v += row_skip;
+    }
+}
