@@ -6868,6 +6868,9 @@ sora/misc/fn_800D846C.cpp:
 sora/misc/fn_800D8544.cpp:
 	.text       start:0x800D8544 end:0x800D85A8
 
+sora/misc/fn_800D85A8.cpp:
+	.text       start:0x800D85A8 end:0x800D88E0
+
 sora/misc/fn_800D88E0.cpp:
 	.text       start:0x800D88E0 end:0x800D89DC
 
@@ -9516,6 +9519,9 @@ sora/misc/fn_80132000.cpp:
 
 sora/misc/fn_80132004.cpp:
 	.text       start:0x80132004 end:0x80132078
+
+sora/misc/fn_80132078.cpp:
+	.text       start:0x80132078 end:0x801321FC
 
 sora/misc/fn_801321FC.cpp:
 	.text       start:0x801321FC end:0x80132210
@@ -14407,6 +14413,9 @@ nw4r/fn_801A8900.cpp:
 nw4r/fn_801A89B0.cpp:
 	.text       start:0x801A89B0 end:0x801A8A00
 
+nw4r/fn_801A8A00.cpp:
+	.text       start:0x801A8A00 end:0x801A8ADC
+
 nw4r/fn_801A8ADC.cpp:
 	.text       start:0x801A8ADC end:0x801A8B54
 
@@ -16141,6 +16150,9 @@ nw4r/fn_801C5D08.cpp:
 
 nw4r/fn_801C5DAC.cpp:
 	.text       start:0x801C5DAC end:0x801C5E14
+
+nw4r/fn_801C5E14.cpp:
+	.text       start:0x801C5E14 end:0x801C5EF8
 
 nw4r/fn_801C5EF8.cpp:
 	.text       start:0x801C5EF8 end:0x801C6050
@@ -28990,6 +29002,9 @@ havok/fn_802E2378.cpp:
 havok/fn_802E23CC.cpp:
 	.text       start:0x802E23CC end:0x802E25A8
 
+havok/fn_802E2840.cpp:
+	.text       start:0x802E2840 end:0x802E2A9C
+
 havok/fn_802E2A9C.cpp:
 	.text       start:0x802E2A9C end:0x802E2B0C
 
@@ -32041,6 +32056,9 @@ network/fn_80342544.c:
 
 network/fn_80342554.c:
 	.text       start:0x80342554 end:0x803425D8
+
+network/fn_803425D8.c:
+	.text       start:0x803425D8 end:0x8034296C
 
 network/fn_8034296C.c:
 	.text       start:0x8034296C end:0x80342A90
