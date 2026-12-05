@@ -7471,3 +7471,36 @@ extern "C" acCmdInterpreter* fn_124_7590(acCmdInterpreter* self, s16 manageId,
 }
 }  // namespace decomp_orch_fn_124_7590
 // decomp-orchestrator: end fn_124_7590
+
+// decomp-orchestrator: begin fn_124_1A60
+class soGimmickEventObserver;
+namespace decomp_orch_fn_124_1A60 {
+#pragma force_active on
+
+
+#ifndef NW4R_TYPES_H
+
+
+template <class T>
+class soEventObserver {
+public:
+    ~soEventObserver();
+};
+#endif
+
+struct ObserverBase : soEventObserver<soGimmickEventObserver> {
+    ~ObserverBase() {}
+};
+
+extern "C" void* fn_124_1A60(void* object, short deleting) {
+    if (object != 0) {
+        reinterpret_cast<ObserverBase*>(
+            static_cast<char*>(object) + 4)->~ObserverBase();
+        if (deleting > 0) {
+            operator delete(object);
+        }
+    }
+    return object;
+}
+}  // namespace decomp_orch_fn_124_1A60
+// decomp-orchestrator: end fn_124_1A60

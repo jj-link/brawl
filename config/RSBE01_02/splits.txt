@@ -15271,6 +15271,9 @@ nw4r/fn_801B8390.cpp:
 nw4r/fn_801B8458.cpp:
 	.text       start:0x801B8458 end:0x801B8540
 
+nw4r/fn_801B8540.cpp:
+	.text       start:0x801B8540 end:0x801B8818
+
 nw4r/fn_801B8818.cpp:
 	.text       start:0x801B8818 end:0x801B885C
 
@@ -32938,6 +32941,9 @@ network/fn_803612EC.c:
 
 network/fn_8036133C.c:
 	.text       start:0x8036133C end:0x80361680
+
+network/fn_80361680.c:
+	.text       start:0x80361680 end:0x8036180C
 
 network/fn_8036180C.c:
 	.text       start:0x8036180C end:0x80361878
