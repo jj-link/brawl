@@ -9388,6 +9388,9 @@ sora/misc/fn_80122978.cpp:
 sora/misc/fn_80122D6C.cpp:
 	.text       start:0x80122D6C end:0x80122E7C
 
+sora/misc/fn_80122E7C.cpp:
+	.text       start:0x80122E7C end:0x80123270
+
 sora/misc/fn_80123270.cpp:
 	.text       start:0x80123270 end:0x80123824
 
@@ -14536,8 +14539,14 @@ nw4r/fn_801AA1A0.cpp:
 nw4r/fn_801AA26C.cpp:
 	.text       start:0x801AA26C end:0x801AA2C4
 
+nw4r/fn_801AA2C4.cpp:
+	.text       start:0x801AA2C4 end:0x801AA390
+
 nw4r/fn_801AA390.cpp:
 	.text       start:0x801AA390 end:0x801AA410
+
+nw4r/fn_801AA410.cpp:
+	.text       start:0x801AA410 end:0x801AA534
 
 nw4r/fn_801AA534.cpp:
 	.text       start:0x801AA534 end:0x801AA558
@@ -20806,6 +20815,9 @@ RVL_SDK/fn_80227164.c:
 
 RVL_SDK/fn_8022728C.c:
 	.text       start:0x8022728C end:0x802274B0
+
+RVL_SDK/fn_80227728.c:
+	.text       start:0x80227728 end:0x80227E54
 
 RVL_SDK/fn_80227E54.c:
 	.text       start:0x80227E54 end:0x80228138
@@ -37465,6 +37477,11 @@ network/fn_803D4CB8.c:
 	extab       start:0x80009434 end:0x8000943C
 	extabindex  start:0x8000C3E8 end:0x8000C3F4
 	.text       start:0x803D4CB8 end:0x803D4E0C
+
+network/fn_803D4E0C.c:
+	.text       start:0x803D4E0C end:0x803D4FC4
+	extab       start:0x8000943C end:0x80009444
+	extabindex  start:0x8000C3F4 end:0x8000C400
 
 network/fn_803D4FC4.c:
 	extab       start:0x80009444 end:0x8000944C

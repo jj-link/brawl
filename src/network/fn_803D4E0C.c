@@ -1,0 +1,116 @@
+#include <types.h>
+#include <string.h>
+#include <RVLFaceLib/RFL_MiddleDatabase.h>
+#include <RVLFaceLib/RFLi_Model.h>
+#pragma force_active on
+
+typedef struct RawCharData {
+    u16 padding0 : 1;
+    u16 sex : 1;
+    u16 birthMonth : 4;
+    u16 birthDay : 5;
+    u16 favoriteColor : 4;
+    u16 favorite : 1;
+    wchar_t name[10];
+    u8 height;
+    u8 build;
+    u8 createID[8];
+    u16 faceType : 3;
+    u16 faceColor : 3;
+    u16 faceTex : 4;
+    u16 padding2 : 3;
+    u16 localonly : 1;
+    u16 type : 2;
+    u16 hairType : 7;
+    u16 hairColor : 3;
+    u16 hairFlip : 1;
+    u16 padding3 : 5;
+    u16 eyebrowType : 5;
+    u16 eyebrowRotate : 5;
+    u16 padding4 : 6;
+    u16 eyebrowColor : 3;
+    u16 eyebrowScale : 4;
+    u16 eyebrowY : 5;
+    u16 eyebrowX : 4;
+    u16 eyeType : 6;
+    u16 eyeRotate : 5;
+    u16 eyeY : 5;
+    u16 eyeColor : 3;
+    u16 eyeScale : 4;
+    u16 eyeX : 4;
+    u16 padding5 : 5;
+    u16 noseType : 4;
+    u16 noseScale : 4;
+    u16 noseY : 5;
+    u16 padding6 : 3;
+    u16 mouthType : 5;
+    u16 mouthColor : 2;
+    u16 mouthScale : 4;
+    u16 mouthY : 5;
+    u16 glassType : 4;
+    u16 glassColor : 3;
+    u16 glassScale : 4;
+    u16 glassY : 5;
+    u16 mustacheType : 2;
+    u16 beardType : 2;
+    u16 beardColor : 3;
+    u16 beardScale : 4;
+    u16 beardY : 5;
+    u16 moleType : 1;
+    u16 moleScale : 4;
+    u16 moleY : 5;
+    u16 moleX : 5;
+    u16 padding8 : 1;
+} RawCharData;
+
+void fn_803D4E0C(const RawCharData* raw, RFLiCharInfo* info) {
+    info->faceline.type = raw->faceType;
+    info->faceline.color = raw->faceColor;
+    info->faceline.texture = raw->faceTex;
+    info->hair.type = raw->hairType;
+    info->hair.color = raw->hairColor;
+    info->hair.flip = raw->hairFlip;
+    info->eye.type = raw->eyeType;
+    info->eye.color = raw->eyeColor;
+    info->eye.scale = raw->eyeScale;
+    info->eye.rotate = raw->eyeRotate;
+    info->eye.x = raw->eyeX;
+    info->eye.y = raw->eyeY;
+    info->eyebrow.type = raw->eyebrowType;
+    info->eyebrow.color = raw->eyebrowColor;
+    info->eyebrow.scale = raw->eyebrowScale;
+    info->eyebrow.rotate = raw->eyebrowRotate;
+    info->eyebrow.x = raw->eyebrowX;
+    info->eyebrow.y = raw->eyebrowY;
+    info->nose.type = raw->noseType;
+    info->nose.scale = raw->noseScale;
+    info->nose.y = raw->noseY;
+    info->mouth.type = raw->mouthType;
+    info->mouth.color = raw->mouthColor;
+    info->mouth.scale = raw->mouthScale;
+    info->mouth.y = raw->mouthY;
+    info->beard.mustache = raw->mustacheType;
+    info->beard.type = raw->beardType;
+    info->beard.color = raw->beardColor;
+    info->beard.scale = raw->beardScale;
+    info->beard.y = raw->beardY;
+    info->glass.type = raw->glassType;
+    info->glass.color = raw->glassColor;
+    info->glass.scale = raw->glassScale;
+    info->glass.y = raw->glassY;
+    info->mole.type = raw->moleType;
+    info->mole.scale = raw->moleScale;
+    info->mole.x = raw->moleX;
+    info->mole.y = raw->moleY;
+    info->body.height = raw->height;
+    info->body.build = raw->build;
+    memcpy(info->personal.name, raw->name, sizeof(raw->name));
+    info->personal.name[10] = 0;
+    memcpy(info->createID.data, raw->createID, sizeof(raw->createID));
+    info->personal.sex = raw->sex;
+    info->personal.bmonth = raw->birthMonth;
+    info->personal.bday = raw->birthDay;
+    info->personal.color = raw->favoriteColor;
+    info->personal.favorite = raw->favorite;
+    info->personal.localOnly = raw->localonly;
+}
