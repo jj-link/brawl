@@ -18439,6 +18439,9 @@ RVL_SDK/fn_801EF020.c:
 RVL_SDK/fn_801EF064.c:
 	.text       start:0x801EF064 end:0x801EF0E0
 
+RVL_SDK/fn_801EF0E0.c:
+	.text       start:0x801EF0E0 end:0x801EF280
+
 RVL_SDK/fn_801EF280.c:
 	.text       start:0x801EF280 end:0x801EF4E4
 	.data       start:0x80475CB0 end:0x80475D18
@@ -23779,6 +23782,10 @@ RVL_SDK/fn_80274AD0.c:
 RVL_SDK/fn_80275CB0.cpp:
 	.text       start:0x80275CB0 end:0x80276770
 	.data       start:0x80485E50 end:0x80485E78
+
+RVL_SDK/fn_80276770.cpp:
+	.text       start:0x80276770 end:0x80277F90
+	.data       start:0x80485E78 end:0x80485EA0
 
 RVL_SDK/fn_80277F90.c:
 	.text       start:0x80277F90 end:0x802781F0
