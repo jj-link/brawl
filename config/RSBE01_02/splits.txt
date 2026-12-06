@@ -3088,31 +3088,8 @@ sora/misc/fn_8005AD04.cpp:
 	.text       start:0x8005AD04 end:0x8005AD3C
 
 sora/misc/fn_8005AD3C.cpp:
-	.text       start:0x8005AD3C end:0x8005B2FC
-
-sora/misc/fn_8005B2FC.cpp:
-	.text       start:0x8005B2FC end:0x8005B44C
-
-sora/misc/fn_8005B44C.cpp:
-	.text       start:0x8005B44C end:0x8005B46C
-
-sora/misc/fn_8005B46C.cpp:
-	.text       start:0x8005B46C end:0x8005B4C4
-
-sora/misc/fn_8005B4C4.cpp:
-	.text       start:0x8005B4C4 end:0x8005B584
-
-sora/misc/fn_8005B6F0.cpp:
-	.text       start:0x8005B6F0 end:0x8005B830
-
-sora/misc/fn_8005B830.cpp:
-	.text       start:0x8005B830 end:0x8005B834
-
-sora/misc/fn_8005B834.cpp:
-	.text       start:0x8005B834 end:0x8005B838
-
-sora/misc/fn_8005B838.cpp:
-	.text       start:0x8005B838 end:0x8005BB58
+	.text       start:0x8005AD3C end:0x8005BB58
+	.sdata2     start:0x805A18E8 end:0x805A1910
 
 sora/misc/fn_8005BB58.cpp:
 	.text       start:0x8005BB58 end:0x8005BB98
