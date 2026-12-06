@@ -24418,6 +24418,9 @@ RVL_SDK/fn_8027CCA0.c:
 	.text       start:0x8027CCA0 end:0x8027CD04
 	.ctors      start:0x804065EC end:0x804065F0
 
+RVL_SDK/fn_8027CD04.cpp:
+	.text       start:0x8027CD04 end:0x8027CD94
+
 RVL_SDK/fn_8027CD94.cpp:
 	.text       start:0x8027CD94 end:0x8027CE3C
 
@@ -24720,6 +24723,9 @@ RVL_SDK/fn_80280750.c:
 
 RVL_SDK/fn_80280784.cpp:
 	.text       start:0x80280784 end:0x80280840
+
+RVL_SDK/fn_80280840.cpp:
+	.text       start:0x80280840 end:0x802808C0
 
 RVL_SDK/fn_802808C0.cpp:
 	.text       start:0x802808C0 end:0x8028096C
@@ -28626,6 +28632,9 @@ havok/fn_802D7D34.cpp:
 havok/fn_802D7F20.cpp:
 	.text       start:0x802D7F20 end:0x802D7F3C
 
+havok/fn_802D7F3C.cpp:
+	.text       start:0x802D7F3C end:0x802D7FC0
+
 havok/fn_802D7FC0.cpp:
 	.text       start:0x802D7FC0 end:0x802D7FC8
 
@@ -32442,6 +32451,9 @@ network/fn_8034296C.c:
 
 network/fn_80342A90.c:
 	.text       start:0x80342A90 end:0x80342BA8
+
+network/fn_80343118.c:
+	.text       start:0x80343118 end:0x80343500
 
 network/fn_80343500.c:
 	.text       start:0x80343500 end:0x803437E4
@@ -38438,6 +38450,9 @@ network/fn_803E16C8.c:
 
 network/fn_803E18B0.c:
 	.text       start:0x803E18B0 end:0x803E1CA8
+
+network/fn_803E1CA8.c:
+	.text       start:0x803E1CA8 end:0x803E1E24
 
 network/fn_803E1E24.c:
 	.text       start:0x803E1E24 end:0x803E2074
