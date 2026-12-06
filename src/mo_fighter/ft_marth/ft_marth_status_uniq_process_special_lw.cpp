@@ -277,58 +277,194 @@ using decomp_orch_fn_106_C390::fn_106_C390;
 // decomp-orchestrator: end fn_106_C390
 #pragma pop
 
-extern "C" void fn_106_C3A4(CounterProcess*, soModuleAccesser* accesser) {
+// decomp-orchestrator: begin fn_106_C3A4
+// decomp-orchestrator: it replaces the file's own definition:
+//| extern "C" void fn_106_C3A4(CounterProcess*, soModuleAccesser* accesser) {
+//|     switch (accesser->getStatusModule().getStatusKind()) {
+//|     case 0x115: {
+//|         bool changed;
+//|         {
+//|             soWorkManageModule* work = &accesser->getWorkManageModule();
+//|             soSituationModule* situation = &accesser->getSituationModule();
+//|             int previous = work->getInt(0x20000000);
+//|             int current = situation->getKind();
+//|             changed = current != previous;
+//|         }
+//|         if (changed) {
+//|             CounterStopEnergy& stop = *static_cast<CounterStopEnergy*>(__dynamic_cast(
+//|                 accesser->getKineticModule().getEnergy(3), 0,
+//|                 lbl_106_data_534C, lbl_106_data_EB4, 1));
+//|             CounterGravityEnergy& gravity = *static_cast<CounterGravityEnergy*>(__dynamic_cast(
+//|                 accesser->getKineticModule().getEnergy(1), 0,
+//|                 lbl_106_data_544C, lbl_106_data_EB4, 1));
+//|             unsigned short attributes = 1;
+//|             Vec2f speed;
+//|             CounterSpeed sum = reinterpret_cast<CounterKineticModule*>(
+//|                 &accesser->getKineticModule())->getSumSpeed(attributes);
+//|             __memcpy(&speed, &sum, sizeof(speed));
+//|             float speedX = speed.m_x;
+//|             float speedY = speed.m_y;
+//|             if (accesser->getSituationModule().getKind() == 2) {
+//|                 Vec2f stopSpeed(speedX, lbl_106_rodata_38[0]);
+//|                 Vec3f stopRotation;
+//|                 stop.base.resetEnergy(6, &stopSpeed,
+//|                     fn_106_77F4(&stopRotation, lbl_106_rodata_38[0], lbl_106_rodata_38[0], lbl_106_rodata_38[0]), accesser);
+//|                 Vec2f brake(soValueAccesser::getConstantFloat(accesser, 0xfb1, 0), lbl_106_rodata_38[0]);
+//|                 fn_106_C390(&stop, &brake);
+//|                 enableCounterEnergy(&stop.base);
+//|                 Vec2f gravitySpeed(lbl_106_rodata_38[0], speedY);
+//|                 Vec3f gravityRotation;
+//|                 gravity.base.resetEnergy(0, &gravitySpeed,
+//|                     fn_106_77F4(&gravityRotation, lbl_106_rodata_38[0], lbl_106_rodata_38[0], lbl_106_rodata_38[0]), accesser);
+//|                 gravity.acceleration = -soValueAccesser::getConstantFloat(accesser, 0xfb2, 0);
+//|                 gravity.limit = soValueAccesser::getConstantFloat(accesser, 0xfb3, 0);
+//|                 enableCounterEnergy(&gravity.base);
+//|                 fn_27_89DAC(2, accesser);
+//|                 accesser->getWorkManageModule().setInt(2, 0x20000000);
+//|             } else {
+//|                 accesser->getWorkManageModule().setInt(0, 0x20000000);
+//|             }
+//|         }
+//|         break;
+//|     }
+//|     case 0x11d:
+//|         break;
+//|     }
+//| }
+#include <so/so_module_accesser.h>
+#include <so/so_value_accesser.h>
+#include <ft/ft_manager.h>
+namespace decomp_orch_fn_106_C3A4 {
+#pragma force_active on
+
+
+
+
+
+
+
+extern "C" {
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+#pragma push
+#pragma scheduling off
+#pragma optimize_for_size on
+#pragma opt_propagation off
+#pragma optimization_level 2
+
+static inline void updateCounter(soModuleAccesser* arg) {
+    soSituationModule* situation;
+    soModuleAccesser* const accesser = arg;
+    int one;
+    CounterGravityEnergy* gravity;
+    CounterStopEnergy* stop;
+
     switch (accesser->getStatusModule().getStatusKind()) {
     case 0x115: {
-        bool changed;
-        {
-            soWorkManageModule* work = &accesser->getWorkManageModule();
-            soSituationModule* situation = &accesser->getSituationModule();
-            int previous = work->getInt(0x20000000);
-            int current = situation->getKind();
-            changed = current != previous;
+        soWorkManageModule* work = &accesser->getWorkManageModule();
+        soSituationModule* const situation = &accesser->getSituationModule();
+        int previous = work->getInt(0x20000000);
+        int current = situation->getKind();
+
+        if (current == previous) {
+            break;
         }
-        if (changed) {
-            CounterStopEnergy& stop = *static_cast<CounterStopEnergy*>(__dynamic_cast(
-                accesser->getKineticModule().getEnergy(3), 0,
-                lbl_106_data_534C, lbl_106_data_EB4, 1));
-            CounterGravityEnergy& gravity = *static_cast<CounterGravityEnergy*>(__dynamic_cast(
-                accesser->getKineticModule().getEnergy(1), 0,
-                lbl_106_data_544C, lbl_106_data_EB4, 1));
-            unsigned short attributes = 1;
-            Vec2f speed;
-            CounterSpeed sum = reinterpret_cast<CounterKineticModule*>(
-                &accesser->getKineticModule())->getSumSpeed(attributes);
-            __memcpy(&speed, &sum, sizeof(speed));
-            float speedX = speed.m_x;
-            float speedY = speed.m_y;
-            if (accesser->getSituationModule().getKind() == 2) {
-                Vec2f stopSpeed(speedX, lbl_106_rodata_38[0]);
-                Vec3f stopRotation;
-                stop.base.resetEnergy(6, &stopSpeed,
-                    fn_106_77F4(&stopRotation, lbl_106_rodata_38[0], lbl_106_rodata_38[0], lbl_106_rodata_38[0]), accesser);
-                Vec2f brake(soValueAccesser::getConstantFloat(accesser, 0xfb1, 0), lbl_106_rodata_38[0]);
-                fn_106_C390(&stop, &brake);
-                enableCounterEnergy(&stop.base);
-                Vec2f gravitySpeed(lbl_106_rodata_38[0], speedY);
-                Vec3f gravityRotation;
-                gravity.base.resetEnergy(0, &gravitySpeed,
-                    fn_106_77F4(&gravityRotation, lbl_106_rodata_38[0], lbl_106_rodata_38[0], lbl_106_rodata_38[0]), accesser);
-                gravity.acceleration = -soValueAccesser::getConstantFloat(accesser, 0xfb2, 0);
-                gravity.limit = soValueAccesser::getConstantFloat(accesser, 0xfb3, 0);
-                enableCounterEnergy(&gravity.base);
-                fn_27_89DAC(2, accesser);
-                accesser->getWorkManageModule().setInt(2, 0x20000000);
-            } else {
-                accesser->getWorkManageModule().setInt(0, 0x20000000);
-            }
+
+        one = 1;
+        stop = static_cast<CounterStopEnergy*>(__dynamic_cast(
+            accesser->getKineticModule().getEnergy(3), 0,
+            lbl_106_data_534C, lbl_106_data_EB4, one));
+
+        gravity = static_cast<CounterGravityEnergy*>(__dynamic_cast(
+            accesser->getKineticModule().getEnergy(1), 0,
+            lbl_106_data_544C, lbl_106_data_EB4, one));
+        unsigned short attributes = one;
+
+        Vec2f gravitySpeed;
+        Vec2f brake;
+        Vec2f stopSpeed;
+        CounterSpeed sum = reinterpret_cast<CounterKineticModule*>(
+            &accesser->getKineticModule())->getSumSpeed(attributes);
+        Vec2f speed;
+        Vec3f gravityRotation;
+        Vec3f stopRotation;
+        __memcpy(&speed, &sum, sizeof(speed));
+
+        float speedY;
+        float speedX;
+        speedX = speed.m_x;
+        speedY = speed.m_y;
+
+        if (accesser->getSituationModule().getKind() == 2) {
+            stopSpeed.m_x = speedX;
+            stopSpeed.m_y = lbl_106_rodata_38[0];
+            stop->base.resetEnergy(
+                6, &stopSpeed,
+                fn_106_77F4(
+                    &stopRotation,
+                    lbl_106_rodata_38[0],
+                    lbl_106_rodata_38[0],
+                    lbl_106_rodata_38[0]),
+                accesser);
+
+            brake.m_x = soValueAccesser::getConstantFloat(accesser, 0xfb1, 0);
+            brake.m_y = lbl_106_rodata_38[0];
+            fn_106_C390(stop, &brake);
+            enableCounterEnergy(&stop->base);
+
+            gravitySpeed.m_x = lbl_106_rodata_38[0];
+            gravitySpeed.m_y = speedY;
+            gravity->base.resetEnergy(
+                0, &gravitySpeed,
+                fn_106_77F4(
+                    &gravityRotation,
+                    lbl_106_rodata_38[0],
+                    lbl_106_rodata_38[0],
+                    lbl_106_rodata_38[0]),
+                accesser);
+
+            gravity->acceleration =
+                -soValueAccesser::getConstantFloat(accesser, 0xfb2, 0);
+            gravity->limit =
+                soValueAccesser::getConstantFloat(accesser, 0xfb3, 0);
+            enableCounterEnergy(&gravity->base);
+
+            fn_27_89DAC(2, accesser);
+            accesser->getWorkManageModule().setInt(2, 0x20000000);
+        } else {
+            accesser->getWorkManageModule().setInt(0, 0x20000000);
         }
         break;
     }
+
     case 0x11d:
         break;
     }
 }
+
+extern "C" void fn_106_C3A4(CounterProcess*, soModuleAccesser* arg) {
+    updateCounter(arg);
+}
+
+#pragma pop
+}  // namespace decomp_orch_fn_106_C3A4
+using decomp_orch_fn_106_C3A4::fn_106_C3A4;
+// decomp-orchestrator: end fn_106_C3A4
 
 // The original stop callback intentionally performs no work.
 extern "C" void fn_106_C674(CounterProcess*, soModuleAccesser*) { }
