@@ -1870,6 +1870,9 @@ sora/mt/mt_trig.cpp:
 	.text       start:0x8003FD5C end:0x8003FFC4
 	.sdata2     start:0x805A1770 end:0x805A179C
 
+sora/misc/fn_8003FFC4.cpp:
+	.text       start:0x8003FFC4 end:0x800400FC
+
 sora/misc/fn_800400FC.cpp:
 	.text       start:0x800400FC end:0x800401A4
 
@@ -1914,6 +1917,9 @@ sora/misc/fn_8004104C.cpp:
 
 sora/misc/fn_80041104.cpp:
 	.text       start:0x80041104 end:0x80041218
+
+sora/misc/fn_80041218.cpp:
+	.text       start:0x80041218 end:0x800414C0
 
 sora/misc/fn_800414C0.cpp:
 	.text       start:0x800414C0 end:0x80041528
