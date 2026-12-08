@@ -31380,6 +31380,12 @@ havok/fn_80320E7C.cpp:
 	extab       start:0x80008D44 end:0x80008D4C
 	extabindex  start:0x8000BCEC end:0x8000BCF8
 
+havok/fn_8032117C.cpp:
+	.text       start:0x8032117C end:0x80322590
+	extab       start:0x80008D4C end:0x80008D64
+	extabindex  start:0x8000BCF8 end:0x8000BD04
+	.data       start:0x80488B08 end:0x80488CB8
+
 havok/fn_803227E8.cpp:
 	.text       start:0x803227E8 end:0x803227F4
 	.ctors      start:0x80406758 end:0x8040675C
