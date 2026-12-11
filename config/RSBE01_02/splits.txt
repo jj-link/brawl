@@ -25196,6 +25196,11 @@ RVL_SDK/fn_80287AD0.c:
 	.text       start:0x80287AD0 end:0x80287B04
 	.ctors      start:0x80406614 end:0x80406618
 
+RVL_SDK/fn_80287B04.c:
+	.text       start:0x80287B04 end:0x80287FE8
+	extab       start:0x800064E0 end:0x800064E8
+	extabindex  start:0x80009760 end:0x8000976C
+
 RVL_SDK/fn_80288AAC.c:
 	.text       start:0x80288AAC end:0x80288B20
 
