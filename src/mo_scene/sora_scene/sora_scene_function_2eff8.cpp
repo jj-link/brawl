@@ -1,0 +1,262 @@
+#include <types.h>
+#include <gm/gm_global.h>
+#pragma force_active on
+
+extern "C" {
+
+extern s32 lbl_1_bss_1A4C;
+extern u32 lbl_kind_stub;
+}
+
+struct Ent { u32 id; u32* p; };
+__declspec(force_export) static const u32 kPad[0x608 / 4] = {
+    0x00010203,0x03040506,0x0708090a,0x0b0c0d0d,0x0e0e0e0f,0x10111213,0x14151617,0x18191919,
+    0x1919191a,0x1b1c1d1e,0x1f202122,0x00000000,
+    0x05010000,0,0x06000000,0,0x07000000,0,0x08000000,0,0x09010001,0,0x0a000000,0,0x0b000000,0,0x0c000000,0,0x0d000000,0,0x0e000000,0,
+    0x0f010002,0,0x10000000,0,0x11010003,0,0x12010004,0,0x13010005,0,0x14010006,0,0x15010007,0,0x16000000,0,
+    0x17000000,0,0x18010008,0,0x19010009,0,0x1a000000,0,0x1b000000,0,0x1c01000a,0,0x1d01000b,0,0x1e000000,0,
+    0x1f000000,0,0x2001000c,0,0x2101000d,0,0x22000000,0,0x23000000,0,0x24000000,0,0x25000000,0,0x2601000e,0,
+    0x27000000,0,0x28000000,0,0x29000000,0,0x2a01000f,0,0x2b000000,0,0x2c000000,0,0x2d000000,0,0x2e010010,0,
+    0x2f010011,0,0x30010112,0,0x31010113,0,0x32010014,0,0x33010015,0,0x34010016,0,0x35000000,0,0x36000000,0,
+    0x37010017,0,0x38010018,0,0x39000000,0,0x3a000000,0,0x3b000000,0,0x3c010019,0,0x3d000000,0,0x3e000000,0,
+    0x3f000000,0,0x40000000,0,0x41000000,0,0x42000000,0,0x43000000,0,0x4401001a,0,0x4501001b,0,0x46000000,0,
+    0x4701001c,0,0x48000000,0,0x4901001d,0,0x4a000000,0,0x4b01001e,0,0x4c01001f,0,0x4d000000,0,0x4e010020,0,
+    0x4f010021,0,0x50010022,0,0x51000000,0,0x52010023,0,0x53010024,0,0x54000000,0,0x55010025,0,0x56010026,0,
+    0x57000000,0,0x58000000,0,0x59000000,0,0x5a010027,0,0x5b000000,0,0x5c010028,0,0x5d010029,0,0x5e000000,0,
+    0x5f01002a,0,0x60000000,0,0x6101002b,0,0x62000000,0,0x6301002c,0,0x64000000,0,0x6501002d,0,0x6601002e,0,
+    0x67020001,0x04440400,0x68000000,0,0x69000000,0,0x6a000000,0,0x6b020001,0x00000400,0x6c000000,0,0x6d01002f,0,0x6e000000,0,
+    0x6f000000,0,0x70000000,0,0x71000000,0,0x72000000,0,0x73000000,0,0x74020001,0x00000600,0x75000000,0,0x76000000,0,
+    0x77000000,0,0x78000000,0,0x01000100,0x02000000,0x03000100,0,0x03010100,0x02000000,0x04000100,0x01000000,0x04010100,0x02000000,0x04020100,0x02000000,
+    0x05000100,0,0x05010200,0x02000000,0x06000100,0x02000000,0x07000100,0x02000000,0x08000100,0x02000000,0x08010100,0x02000000,0x08020100,0x02000000,0x08030100,0x02000000,
+    0x09000100,0x02000000,0x09010100,0x02000000,0x09020100,0x02000000,0x0a000100,0x03000000,0x0a010100,0x02000000,0x0a020100,0x02000000,0x0a020500,0x01000000,0x0c000100,0x02000000,
+    0x0e000100,0x02000000,0x0e010100,0x02000000,0x10000100,0,0x10010100,0,0x10000200,0,0x10010200,0,0x10020100,0,0x10030100,0,
+    0x12000100,0x02000000,0x12010100,0x02000000,0x14000100,0,0x16000100,0x02000000,0x16000300,0x02000000,0x16010100,0x02000000,0x18000100,0x01000000,0x18010100,0x01000000,
+    0x19000100,0x02000000,0x1a000100,0,0x1b000100,0x02000000,0x1b010100,0x01000000,0x1b020100,0x01000000,0x1c000200,0x02000000,0x1c010100,0x02000000,0x1c020100,0x02000000,
+    0x1c030100,0x02000000,0x1d000100,0x02000000,0x1e000100,0,0x1f000100,0x02000000,0x1f010100,0x02000000,0x20000100,0,0x21000100,0x02000000,0x21010100,0x01000000,
+    0x21020100,0x01000000,0x22000100,0x02000000,0x23000100,0,0x24000100,0x02000000,0x25000100,0,0x25010100,0,0x25020100,0,0x25030100,0,
+    0x27000100,0,0x28000100,0x01000000,0x28010100,0x02000000,0x29000100,0x03000000,0x2a000101,0,0x2a000102,0,0x2a000103,0,0x2a000104,0,
+    0x2a010100,0};
+#define DECLARE_WORD(x) extern "C" u32 lbl_1_rodata_##x;
+DECLARE_WORD(DA0) DECLARE_WORD(DA8) DECLARE_WORD(DB0) DECLARE_WORD(DB8) DECLARE_WORD(DC0) DECLARE_WORD(DC8)
+DECLARE_WORD(DD0) DECLARE_WORD(DD8) DECLARE_WORD(DE0) DECLARE_WORD(DE8) DECLARE_WORD(DF0) DECLARE_WORD(DF8)
+DECLARE_WORD(E00) DECLARE_WORD(E08) DECLARE_WORD(E10) DECLARE_WORD(E18) DECLARE_WORD(E20) DECLARE_WORD(E28)
+DECLARE_WORD(E30) DECLARE_WORD(E38) DECLARE_WORD(E40) DECLARE_WORD(E48) DECLARE_WORD(E50) DECLARE_WORD(E58)
+DECLARE_WORD(E60) DECLARE_WORD(E68) DECLARE_WORD(E70) DECLARE_WORD(E78) DECLARE_WORD(E80) DECLARE_WORD(E88)
+DECLARE_WORD(E90) DECLARE_WORD(E98) DECLARE_WORD(EA0) DECLARE_WORD(EA8) DECLARE_WORD(EB0) DECLARE_WORD(EB8)
+DECLARE_WORD(EC0) DECLARE_WORD(EC8) DECLARE_WORD(ED0) DECLARE_WORD(ED8) DECLARE_WORD(EE0) DECLARE_WORD(EE8)
+DECLARE_WORD(EF0) DECLARE_WORD(EF8) DECLARE_WORD(F00) DECLARE_WORD(F08) DECLARE_WORD(F10) DECLARE_WORD(F18)
+DECLARE_WORD(F20) DECLARE_WORD(F28) DECLARE_WORD(F30) DECLARE_WORD(F38) DECLARE_WORD(F40) DECLARE_WORD(F48)
+DECLARE_WORD(F50) DECLARE_WORD(F58) DECLARE_WORD(F60) DECLARE_WORD(F68) DECLARE_WORD(F70) DECLARE_WORD(F78)
+DECLARE_WORD(F80) DECLARE_WORD(F88) DECLARE_WORD(F90) DECLARE_WORD(F98) DECLARE_WORD(FA0) DECLARE_WORD(FA8)
+DECLARE_WORD(FB0) DECLARE_WORD(FB8) DECLARE_WORD(FC0) DECLARE_WORD(FC8) DECLARE_WORD(FD0) DECLARE_WORD(FD8)
+DECLARE_WORD(FE0) DECLARE_WORD(FE8) DECLARE_WORD(FF0) DECLARE_WORD(FF8) DECLARE_WORD(1000) DECLARE_WORD(1008)
+DECLARE_WORD(1010) DECLARE_WORD(1018) DECLARE_WORD(1020) DECLARE_WORD(1028) DECLARE_WORD(1030) DECLARE_WORD(1038)
+DECLARE_WORD(1040) DECLARE_WORD(1048) DECLARE_WORD(1050) DECLARE_WORD(1058) DECLARE_WORD(1060) DECLARE_WORD(1068)
+DECLARE_WORD(1070) DECLARE_WORD(1078) DECLARE_WORD(1080) DECLARE_WORD(1088) DECLARE_WORD(1090) DECLARE_WORD(1098)
+DECLARE_WORD(10A0) DECLARE_WORD(10A8) DECLARE_WORD(10B0) DECLARE_WORD(10B8) DECLARE_WORD(10C0) DECLARE_WORD(10C8)
+DECLARE_WORD(10D0) DECLARE_WORD(10D8) DECLARE_WORD(10E0) DECLARE_WORD(10E8) DECLARE_WORD(10F0) DECLARE_WORD(10F8)
+DECLARE_WORD(1100) DECLARE_WORD(1108) DECLARE_WORD(1110) DECLARE_WORD(1118) DECLARE_WORD(1120) DECLARE_WORD(1128)
+DECLARE_WORD(1130) DECLARE_WORD(1138) DECLARE_WORD(1140) DECLARE_WORD(1148) DECLARE_WORD(1150) DECLARE_WORD(1158)
+DECLARE_WORD(1160) DECLARE_WORD(1168) DECLARE_WORD(1170) DECLARE_WORD(1178) DECLARE_WORD(1180) DECLARE_WORD(1188)
+DECLARE_WORD(1190) DECLARE_WORD(1198) DECLARE_WORD(11A0) DECLARE_WORD(11A8) DECLARE_WORD(11B0) DECLARE_WORD(11B8)
+DECLARE_WORD(11C0) DECLARE_WORD(11C8) DECLARE_WORD(11D0) DECLARE_WORD(11D8) DECLARE_WORD(11E0) DECLARE_WORD(11E8)
+DECLARE_WORD(11F0) DECLARE_WORD(11F8) DECLARE_WORD(1200) DECLARE_WORD(1208) DECLARE_WORD(1210) DECLARE_WORD(1218)
+DECLARE_WORD(1220) DECLARE_WORD(1228) DECLARE_WORD(1230) DECLARE_WORD(1238) DECLARE_WORD(1240) DECLARE_WORD(1248)
+DECLARE_WORD(1250) DECLARE_WORD(1258) DECLARE_WORD(1260) DECLARE_WORD(1268) DECLARE_WORD(1270) DECLARE_WORD(1278)
+DECLARE_WORD(1280) DECLARE_WORD(1288) DECLARE_WORD(1290) DECLARE_WORD(1298) DECLARE_WORD(12A0) DECLARE_WORD(12A8)
+DECLARE_WORD(12B0) DECLARE_WORD(12B8) DECLARE_WORD(12C0) DECLARE_WORD(12C8) DECLARE_WORD(12D0) DECLARE_WORD(12D8)
+DECLARE_WORD(12E0) DECLARE_WORD(12E8) DECLARE_WORD(12F0) DECLARE_WORD(12F8) DECLARE_WORD(1300) DECLARE_WORD(1308)
+DECLARE_WORD(1310) DECLARE_WORD(1318) DECLARE_WORD(1320) DECLARE_WORD(1328) DECLARE_WORD(1330) DECLARE_WORD(1338)
+DECLARE_WORD(1340) DECLARE_WORD(1348) DECLARE_WORD(1350) DECLARE_WORD(1358) DECLARE_WORD(1360) DECLARE_WORD(1368)
+DECLARE_WORD(1370)
+#undef DECLARE_WORD
+#define A(x) (&lbl_1_rodata_##x)
+#define I(n) ((u32*)(n))
+static const Ent kTbl[0x1C1] = {
+{0x16,I(1)},{5,A(DA0)},{0x19,I(0)},{1,A(1140)},{5,A(DB8)},{0xc,I(3)},{5,A(DB0)},{0x15,I(2)},
+{5,A(DA8)},{5,A(DC0)},{4,A(1148)},{0xa,I(6)},{5,A(DC8)},{3,A(1150)},{0x18,I(0)},{0xe,I(3)},
+{5,A(DD0)},{0x15,I(2)},{5,A(DD8)},{0x17,I(0)},{0x1d,I(1)},{8,I(0)},{7,I(0)},{0x16,I(2)},
+{0xa,I(0x19)},{5,A(DE0)},{0,A(1158)},{0xa,I(0x19)},{5,A(DE8)},{0,A(1160)},{5,A(DF0)},{0,A(1168)},
+{5,A(DF8)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(3)},{0xe,I(5)},{5,A(E00)},{0,A(1170)},
+{5,A(E10)},{0x15,I(4)},{5,A(E08)},{0,A(1170)},{5,A(E18)},{0,A(1178)},{0x17,I(0)},{8,I(0)},
+{7,I(0)},{0x16,I(4)},{5,A(E20)},{0,A(1180)},{5,A(E28)},{0x17,I(0)},{8,I(0)},{7,I(0)},
+{0x16,I(5)},{0,A(1188)},{5,A(E30)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(6)},{5,A(E38)},
+{3,A(1190)},{5,A(E40)},{0,A(1198)},{0,A(11A0)},{1,A(11A8)},{5,A(E48)},{0x17,I(0)},{8,I(0)},
+{7,I(0)},{0x16,I(7)},{0xa,I(0x1b)},{5,A(E50)},{0,A(11B0)},{5,A(E58)},{3,A(11B8)},{5,A(E60)},
+{0,A(11C0)},{5,A(E68)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(8)},{0xa,I(0x13)},{5,A(E70)},
+{0,A(11C8)},{5,A(E78)},{4,A(11D0)},{0,A(11D8)},{5,A(E80)},{0,A(11E0)},{5,A(E88)},{8,I(0)},
+{0xe,I(3)},{5,A(E98)},{0x15,I(2)},{5,A(E90)},{0x17,I(0)},{7,I(0)},{0x16,I(9)},{5,A(EA0)},
+{5,A(EA8)},{0,A(11E8)},{0x10,I(2)},{0x15,I(5)},{6,A(1128)},{2,I(0)},{8,I(0)},{7,I(0)},
+{5,A(EB0)},{8,I(0)},{5,A(EB8)},{0x17,I(0)},{7,I(0)},{0x16,I(0xa)},{0xa,I(4)},{5,A(EC0)},
+{0,A(11F0)},{5,A(EC8)},{0,A(11F8)},{5,A(ED0)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0xb)},
+{0xe,I(8)},{5,A(ED8)},{5,A(EE8)},{1,A(1200)},{5,A(EF8)},{1,A(1208)},{5,A(F10)},{0x15,I(7)},
+{5,A(EE0)},{5,A(EF0)},{1,A(1210)},{5,A(F00)},{1,A(1218)},{5,A(F08)},{0,A(1220)},{5,A(F18)},
+{0,A(1228)},{5,A(F20)},{8,I(0)},{5,A(F28)},{0x17,I(0)},{7,I(0)},{0x16,I(0xc)},{5,A(F30)},
+{0,A(1230)},{5,A(F38)},{1,A(1238)},{5,A(F40)},{8,I(0)},{0xe,I(3)},{5,A(F50)},{0x15,I(2)},
+{5,A(F48)},{0x17,I(0)},{7,I(0)},{0x16,I(0xd)},{5,A(F58)},{0,A(1240)},{0xe,I(3)},{5,A(F68)},
+{0x15,I(2)},{5,A(F60)},{8,I(0)},{5,A(F70)},{5,A(F78)},{0x17,I(0)},{7,I(0)},{0x16,I(0xe)},
+{0,A(1248)},{0x12,I(7)},{5,A(F80)},{0,A(1250)},{1,A(1258)},{5,A(F88)},{5,A(F90)},{0x15,I(5)},
+{6,A(1138)},{2,I(2)},{8,I(0)},{7,I(0)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0xf)},
+{5,A(F98)},{0,A(1260)},{0xd,I(4)},{5,A(FA0)},{3,A(1268)},{5,A(FA8)},{0x17,I(0)},{8,I(0)},
+{7,I(0)},{0x16,I(0x10)},{5,A(FB0)},{3,A(1270)},{5,A(FB8)},{0x17,I(0)},{0x1d,I(0xe)},{0x1d,I(0x10)},
+{8,I(0)},{7,I(0)},{0x16,I(0x11)},{5,A(FC0)},{0,A(1278)},{5,A(FC8)},{0x17,I(0)},{8,I(0)},
+{7,I(0)},{0x16,I(0x12)},{0,A(1280)},{5,A(FD0)},{1,A(1288)},{5,A(FD8)},{0,A(1290)},{0x11,I(3)},
+{5,A(FE0)},{0x15,I(5)},{6,A(1130)},{2,I(1)},{8,I(0)},{7,I(0)},{0x17,I(0)},{8,I(0)},
+{7,I(0)},{0x16,I(0x13)},{0,A(1298)},{5,A(FE8)},{1,A(12A0)},{5,A(FF0)},{0,A(12A8)},{5,A(FF8)},
+{3,A(12B0)},{5,A(1000)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0x14)},{5,A(1008)},{0,A(12B8)},
+{5,A(1010)},{4,A(12C0)},{5,A(1018)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0x15)},{5,A(1020)},
+{0,A(12C8)},{5,A(1028)},{0x1a,I(0)},{1,A(12D0)},{0xf,I(3)},{5,A(1038)},{0x15,I(2)},{5,A(1030)},
+{8,I(0)},{5,A(1040)},{0x17,I(0)},{7,I(0)},{0x16,I(0x16)},{5,A(1048)},{4,A(12D8)},{0x17,I(0)},
+{8,I(0)},{7,I(0)},{0x16,I(0x17)},{0xa,I(0x2a)},{5,A(1050)},{0,A(12E0)},{5,A(1058)},{0,A(12E8)},
+{5,A(1060)},{1,A(12F0)},{5,A(1068)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0x18)},{5,A(1070)},
+{0,A(12F8)},{5,A(1078)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0x19)},{5,A(1080)},{3,A(1300)},
+{5,A(1088)},{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0x1a)},{5,A(1090)},{0,A(1308)},{5,A(1098)},
+{0x17,I(0)},{8,I(0)},{7,I(0)},{0x16,I(0x1b)},{0,A(1310)},{5,A(10A0)},{4,A(1318)},{5,A(10A8)},
+{0,A(1320)},{5,A(10B0)},{3,A(1328)},{5,A(10B8)},{5,A(10C0)},{0x17,I(0)},{0x1d,I(0xa)},{0x1d,I(0x13)},
+{0x1d,I(0x14)},{0x1d,I(0x1a)},{0x1d,I(0x1b)},{8,I(0)},{7,I(0)},{0x16,I(0x1c)},{5,A(10C8)},{5,A(10D0)},
+{0,A(1330)},{5,A(10D8)},{0x17,I(0)},{0x1d,I(0x17)},{0x1d,I(0x18)},{0x1d,I(0x19)},{0x1d,I(0x1c)},{0x1d,I(2)},
+{0x1d,I(3)},{0x1d,I(4)},{0x1d,I(5)},{0x1d,I(6)},{0x1d,I(7)},{0x1d,I(8)},{0x1d,I(9)},{0x1d,I(0xb)},
+{0x1d,I(0xc)},{0x1d,I(0xd)},{0x1d,I(0xf)},{0x1d,I(0x11)},{0x1d,I(0x12)},{0x1d,I(0x15)},{0x1d,I(0x16)},{8,I(0)},
+{7,I(0)},{0x16,I(0x1d)},{5,A(10E0)},{0,A(1338)},{0xa,I(0x23)},{5,A(10E8)},{1,A(1340)},{5,A(10F0)},
+{0x17,I(0)},{0x1e,I(2)},{0x1e,I(3)},{0x1e,I(4)},{0x1e,I(5)},{0x1e,I(6)},{0x1e,I(7)},{0x1e,I(8)},
+{0x1e,I(9)},{0x1e,I(0xb)},{0x1e,I(0xc)},{0x1e,I(0xd)},{0x1e,I(0xf)},{0x1e,I(0x11)},{0x1e,I(0x12)},{0x1e,I(0x15)},
+{0x1e,I(0x16)},{8,I(0)},{7,I(0)},{0x16,I(0x1e)},{0xa,I(6)},{5,A(10F8)},{0,A(1348)},{5,A(1100)},
+{0x13,I(2)},{0x15,I(2)},{6,A(1108)},{0x14,I(2)},{0x15,I(2)},{6,A(1110)},{0x17,I(0)},{8,I(0)},
+{7,I(0)},{0x16,I(0x1f)},{0x1b,A(1350)},{0x15,I(9)},{0x16,I(0x20)},{0x1b,A(1358)},{0x15,I(6)},{0x16,I(0x21)},
+{0x1b,A(1360)},{0x15,I(3)},{0x16,I(0x22)},{0x1b,A(1368)},{0x16,I(0x63)},{5,A(1118)},{3,A(1370)},{8,I(0)},
+{5,A(1120)},{0x1c,I(0)},{7,I(0)},
+{0x00200020,I(0x00200020)},{0x00200020,I(0x00200020)},{0x00600064,I(0x00640064)},{0x006400e4,I(0x00e400e4)},
+{0x01e403e4,I(0x03e803e8)},{0x03e803e8,I(0x03ea03ea)},{0x03ea03ea,I(0x03ea03f2)},{0x03f003f0,I(0x03f003f0)},
+{0x03f003f0,I(0x001e0000)},{0x0006000e,I(0x000f000d)},{0xffff0100,I(0x0119ffff)},{0xffff021c,I(0xffffffff)},
+{0x0207ffff,I(0x031b031f)},{0xffff0413,I(0x04180425)},{0xffff0502,I(0x0505ffff)},{0x06040608,I(0xffff800d)},
+{0x800e800f,I(0x00000019)},{0x00020005,I(0xffff031f)},{0xffffffff,I(0x0321031d)},{0xffffffff,I(0x03130318)},
+{0x0325ffff,I(0xffff0215)},{0xffff0603,I(0xffff8007)},{0x80150201,I(0x021a020a)},{0xffff0718,I(0x07240310)},
+{0xffff001b,I(0x001f0021)},{0x001d0013,I(0x00250010)},{0xffff0818,I(0x0824082a)},{0xffff090d,I(0x090e0907)},
+{0x090fffff,I(0x080d080e)},{0x08070815,I(0x080f0814)},{0xffffffff,I(0x000d000e)},{0x0001001c,I(0x00070018)},
+{0x00030004,I(0x00080015)},{0x001a000a,I(0x0024002a)},{0x000f0014,I(0x0026ffff)},{0x4000ffff,I(0x000b0023)},
+{0x000c0009,I(0xffff0006)},{0xffff0000,I(0xffff0000)}
+};
+
+static inline u32 slotVal() {
+    s32 x = lbl_1_bss_1A4C;
+    if (x > 0x21) x = 0x21;
+    u8* adv = *(u8**)((u8*)g_GameGlobal + 0x30);
+    return *(u32*)(adv + x * 0x14 + 4);
+}
+
+static inline u32 kindOf(void* arg0) {
+    s32 idx = *(s32*)((u8*)arg0 + 0x10);
+    return *kTbl[idx].p;
+}
+
+static inline void pushReward() {
+    u8* adv = *(u8**)((u8*)g_GameGlobal + 0x30);
+    if ((s8)adv[0x5FA] < 0x62) {
+        *(s32*)(adv + (s32)(s8)adv[0x5FA] * 8 + 0x2E0) = 1;
+        adv[(s32)(s8)adv[0x5FA] * 8 + 0x2E4] = 0xFF;
+        adv[0x5FA] = adv[0x5FA] + 1;
+    }
+}
+
+extern "C" void fn_1_2EFF8(void* arg0) {
+    s32 i19;
+    u8* game = (u8*)g_GameGlobal;
+    u8* mm = *(u8**)(game + 0x8);
+    u8* adv = *(u8**)(game + 0x30);
+
+    ((s8*)adv)[0x2B6] = -1;
+
+    u32 kind = kindOf(arg0);
+    if (kind - 0x10010000 == 0x100 || kind - 0x10010000 == 0x200) {
+        if (!((adv[0x4924] >> 5) & 1)) {
+            u8 v = adv[0x2BA];
+
+            if ((u32)(slotVal() - 3) > 1) {
+                if (kind - 0x10010000 == 0x100) {
+                    if (mm[0x98] == 2) v = 5;
+                    else v = 2;
+                } else if (kind - 0x10010000 == 0x200) {
+                    v = -(mm[0x98] == 0) & 0x19;
+                }
+
+                pushReward();
+            } else if (adv[0x2B4] <= 1) {
+                v = adv[0x2B9];
+            }
+
+            adv[0x2B6] = v;
+
+            u8 a8[15] = {0x5A,0x5A,0x5A,0x50,0x50,0x50,0x46,0x46,0x46,0x3C,0x3C,0x3C,0x32,0x32,0x32};
+            u16 a38[15] = {12,12,12,12,12,12,12,12,12,12,12,12,12,12,12};
+            u16 a18[15] = {8,8,8,8,8,8,8,8,8,8,8,8,8,8,8};
+            f32 a94[15] = {0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f};
+            f32 a58[15] = {0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f,0.9f};
+
+            u8* paramAdv = *(u8**)((u8*)g_GameGlobal + 0x30);
+            s32 t7 = paramAdv[0x5FD];
+            s32 lo = t7 - 5;
+            i19 = t7 - paramAdv[0x4916];
+            if (i19 < lo) i19 = lo;
+            if (i19 < 0) i19 = 0;
+            if (i19 > 0xE) i19 = 0xE;
+
+            u8 index = (u8)i19;
+            mm[0x112] = 0;
+            mm[0x113] = a8[index];
+            u16 first = a38[index];
+            u16 second = a18[index];
+            *(u16*)(mm + 0x11C) = first;
+            *(u16*)(mm + 0x11E) = second;
+            *(f32*)(mm + 0x128) = a94[index];
+            *(f32*)(mm + 0x12C) = a58[index];
+        }
+    }
+
+    ((s8*)adv)[0x2B7] = -1;
+    if (kindOf(arg0) - 0x01000000 == 0x100) {
+        u32 s4 = slotVal();
+        if ((u32)(s4 - 3) > 1) {
+            if (mm[0x98] == 0) adv[0x2B7] = 6;
+            else adv[0x2B7] = 0;
+        } else {
+            if ((adv[0x607] >> 2) & 1) adv[0x2B7] = 6;
+            else adv[0x2B7] = 0;
+        }
+    }
+
+    if (kindOf(arg0) - 0x1F010000 == 0x100) {
+        u32 s4 = slotVal();
+        if ((u32)(s4 - 3) > 1) {
+            if (mm[0x98] == 0x24) adv[0x2B7] = 0x18;
+            else adv[0x2B7] = 0x24;
+        } else {
+            if (adv[0x607] & 1) adv[0x2B7] = 0x24;
+            else adv[0x2B7] = 0x18;
+        }
+    }
+
+    u32 k3 = kindOf(arg0);
+    if (k3 - 0x16000000 == 0x300 ||
+        k3 - 0x16010000 == 0x100) {
+        u32 s4 = slotVal();
+        if ((u32)(s4 - 3) > 1) *(u32*)(adv + 0x489C) |= 2;
+    }
+
+    ((s8*)adv)[0x4922] = -1;
+    ((s8*)adv)[0x4923] = -1;
+
+    if (kindOf(arg0) - 0x16010000 == 0x100) {
+        u32 s4 = slotVal();
+        if ((u32)(s4 - 3) <= 1) {
+            for (s32 i = 0; i < (s32)adv[0x2B4]; i++) {
+                s32 k = (s8)adv[0x2B9 + i];
+                if (k == 0x1F || k == 0x21 || k == 0x1D) adv[0x4922] = 2;
+            }
+        }
+    }
+
+    if (kindOf(arg0) - 0x1C010000 == 0x100) {
+        adv[0x4922] = 3;
+        adv[0x4923] = 3;
+    }
+}
