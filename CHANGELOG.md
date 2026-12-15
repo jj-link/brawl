@@ -2,6 +2,11 @@
 
 Historical records preserved from `PLAN.md`. Checkpoints, assignments, next actions, and completion labels below describe the state when recorded; they are not current instructions. In particular, older assembly-transcription entries are not completed C/C++ reconstruction. The current plan and acceptance criteria are in [PLAN.md](PLAN.md).
 
+## ft_iceclimber, ft_ike and 9 more: 12 functions
+
+- Matched 12 functions in `ft_iceclimber, ft_ike and 9 more` with decomp-orchestrator: sol 4, twin 8.
+- Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
+
 ## sora_menu_tour and st_jungle: 2 functions
 
 - Matched 2 functions in `sora_menu_tour and st_jungle` with decomp-orchestrator: sol 2.
