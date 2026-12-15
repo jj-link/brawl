@@ -3538,6 +3538,9 @@ sora/misc/fn_80062CF0.cpp:
 sora/misc/fn_80062F60.cpp:
 	.text       start:0x80062F60 end:0x80063084
 
+sora/misc/fn_80063084.cpp:
+	.text       start:0x80063084 end:0x800632D0
+
 sora/misc/fn_800632D0.cpp:
 	.text       start:0x800632D0 end:0x800633B4
 
@@ -11796,8 +11799,14 @@ nw4r/fn_80162714.cpp:
 nw4r/fn_80162774.cpp:
 	.text       start:0x80162774 end:0x80162798
 
+nw4r/fn_80162798.cpp:
+	.text       start:0x80162798 end:0x801627CC
+
 nw4r/fn_80162894.cpp:
 	.text       start:0x80162894 end:0x801628B4
+
+nw4r/fn_801628B4.cpp:
+	.text       start:0x801628B4 end:0x80162908
 
 nw4r/fn_80162908.cpp:
 	.text       start:0x80162908 end:0x80162974
@@ -11810,6 +11819,9 @@ nw4r/fn_80162B0C.cpp:
 
 nw4r/fn_80162B40.cpp:
 	.text       start:0x80162B40 end:0x80162BD0
+
+nw4r/fn_80162BD0.cpp:
+	.text       start:0x80162BD0 end:0x80162C04
 
 nw4r/fn_80162C04.cpp:
 	.text       start:0x80162C04 end:0x80162C48
@@ -17525,6 +17537,9 @@ RVL_SDK/fn_801D5098.c:
 RVL_SDK/fn_801D50A0.c:
 	.text       start:0x801D50A0 end:0x801D50A8
 
+RVL_SDK/fn_801D50A8.c:
+	.text       start:0x801D50A8 end:0x801D50BC
+
 RVL_SDK/fn_801D50BC.c:
 	.text       start:0x801D50BC end:0x801D50C4
 
@@ -17741,6 +17756,9 @@ RVL_SDK/fn_801D7718.c:
 
 RVL_SDK/fn_801D7774.c:
 	.text       start:0x801D7774 end:0x801D77A0
+
+RVL_SDK/fn_801D77CC.c:
+	.text       start:0x801D77CC end:0x801D7800
 
 RVL_SDK/fn_801D7800.c:
 	.text       start:0x801D7800 end:0x801D7810
@@ -18592,6 +18610,9 @@ RVL_SDK/fn_801EBD2C.c:
 RVL_SDK/fn_801EC158.c:
 	.text       start:0x801EC158 end:0x801EC184
 
+RVL_SDK/fn_801EC184.c:
+	.text       start:0x801EC184 end:0x801EC1B8
+
 RVL_SDK/fn_801EC1B8.c:
 	.text       start:0x801EC1B8 end:0x801EC284
 
@@ -18615,6 +18636,12 @@ RVL_SDK/fn_801EC708.c:
 
 RVL_SDK/fn_801EC7B8.c:
 	.text       start:0x801EC7B8 end:0x801EC834
+
+RVL_SDK/fn_801EC868.c:
+	.text       start:0x801EC868 end:0x801EC8B4
+
+RVL_SDK/fn_801EC8B4.c:
+	.text       start:0x801EC8B4 end:0x801EC8DC
 
 RVL_SDK/fn_801EC8DC.c:
 	.text       start:0x801EC8DC end:0x801EC934
