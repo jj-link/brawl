@@ -28834,6 +28834,12 @@ havok/fn_802D5CAC.cpp:
 havok/fn_802D5CB4.cpp:
 	.text       start:0x802D5CB4 end:0x802D5CBC
 
+havok/fn_802D5CBC.cpp:
+	.text       start:0x802D5CBC end:0x802D5D88
+	extab       start:0x800085D4 end:0x800085DC
+	extabindex  start:0x8000B410 end:0x8000B41C
+	.ctors      start:0x80406694 end:0x80406698
+
 havok/fn_802D5D88.cpp:
 	.text       start:0x802D5D88 end:0x802D5DA8
 
@@ -29090,6 +29096,10 @@ havok/fn_802D942C.cpp:
 
 havok/fn_802D944C.cpp:
 	.text       start:0x802D944C end:0x802D94A8
+
+havok/fn_802D94A8.cpp:
+	.text       start:0x802D94A8 end:0x802D9518
+	.ctors      start:0x804066AC end:0x804066B0
 
 havok/fn_802D9518.cpp:
 	.text       start:0x802D9518 end:0x802D95D0
@@ -29547,6 +29557,14 @@ havok/fn_802DE94C.cpp:
 	.text       start:0x802DE94C end:0x802DE99C
 	.ctors      start:0x804066D8 end:0x804066DC
 
+havok/fn_802DE99C.cpp:
+	.text       start:0x802DE99C end:0x802DEA10
+	.ctors      start:0x804066DC end:0x804066E0
+
+havok/fn_802DEA10.cpp:
+	.text       start:0x802DEA10 end:0x802DEA84
+	.ctors      start:0x804066E0 end:0x804066E4
+
 havok/fn_802DF6E4.cpp:
 	.text       start:0x802DF6E4 end:0x802DF700
 
@@ -29850,6 +29868,10 @@ havok/fn_802E44EC.cpp:
 
 havok/fn_802E46A8.cpp:
 	.text       start:0x802E46A8 end:0x802E46B0
+
+havok/fn_802E46B0.cpp:
+	.text       start:0x802E46B0 end:0x802E4724
+	.ctors      start:0x80406708 end:0x8040670C
 
 havok/fn_802E4724.cpp:
 	.text       start:0x802E4724 end:0x802E4744
@@ -32199,6 +32221,12 @@ havok/fn_8032F454.cpp:
 	extabindex  start:0x8000C0C4 end:0x8000C0D0
 	.text       start:0x8032F454 end:0x8032F514
 	.ctors      start:0x8040679C end:0x804067A0
+
+havok/fn_8032F514.cpp:
+	.text       start:0x8032F514 end:0x8032F584
+	extab       start:0x80009224 end:0x8000922C
+	extabindex  start:0x8000C0D0 end:0x8000C0DC
+	.ctors      start:0x804067A0 end:0x804067A4
 
 havok/fn_8032F584.cpp:
 	extab       start:0x8000922C end:0x80009234

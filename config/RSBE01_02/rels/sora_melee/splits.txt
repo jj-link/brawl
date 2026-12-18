@@ -2783,6 +2783,10 @@ mo_melee/sora_melee/sora_melee_function_30e5c.cpp:
 mo_melee/sora_melee/sora_melee_function_30e60.cpp:
 	.text       start:0x00030E60 end:0x00030EA0
 
+mo_melee/sora_melee/sora_melee_function_30ea0.cpp:
+	.text       start:0x00030EA0 end:0x00030EC8
+	.ctors      start:0x0000000C end:0x00000010
+
 mo_melee/sora_melee/sora_melee_function_30ec8.cpp:
 	.text       start:0x00030EC8 end:0x00030FC8
 
