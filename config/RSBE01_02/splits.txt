@@ -4287,7 +4287,8 @@ sora/misc/fn_80077200.cpp:
 	.text       start:0x80077200 end:0x80077288
 
 sora/misc/fn_80077288.cpp:
-	.text       start:0x80077288 end:0x80077334
+	.text       start:0x80077288 end:0x8007748C
+	.sdata2     start:0x805A1AF0 end:0x805A1B04
 
 sora/misc/fn_8007748C.cpp:
 	.text       start:0x8007748C end:0x80077490
@@ -12848,11 +12849,9 @@ nw4r/fn_80185EA4.cpp:
 nw4r/fn_80185F34.cpp:
 	.text       start:0x80185F34 end:0x80186048
 
-nw4r/fn_80186628.cpp:
-	.text       start:0x80186628 end:0x80186D6C
-
-nw4r/fn_80186D6C.cpp:
-	.text       start:0x80186D6C end:0x80187BB4
+nw4r/fn_80186048.cpp:
+	.text       start:0x80186048 end:0x80187BB4
+	.sdata2     start:0x805A30F8 end:0x805A3110
 
 nw4r/fn_80187BB4.cpp:
 	.text       start:0x80187BB4 end:0x80187CB4
