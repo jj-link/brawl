@@ -38405,6 +38405,11 @@ network/fn_803D60FC.c:
 	extabindex  start:0x8000C4B4 end:0x8000C4C0
 	.text       start:0x803D60FC end:0x803D6150
 
+network/fn_803D6150.c:
+	.text       start:0x803D6150 end:0x803D620C
+	extab       start:0x800094C4 end:0x800094CC
+	extabindex  start:0x8000C4C0 end:0x8000C4CC
+
 network/fn_803D620C.c:
 	.text       start:0x803D620C end:0x803D6224
 
