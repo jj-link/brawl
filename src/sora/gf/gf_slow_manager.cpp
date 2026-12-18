@@ -33,22 +33,46 @@ void gfSlowManager::update() {
 }
 
 // NONMATCHING regswap
+// decomp-orchestrator: begin requestSlow__13gfSlowManagerFUc
+// decomp-orchestrator: it replaces the file's own definition:
+//| u32 gfSlowManager::requestSlow(u8 rate) {
+//|     u8 res = 0xFF;
+//|     SlowRequest* reqs = s_gfSlowManager.m_reqs;
+//|     SlowRequest* curr;
+//|     for (u8 i = 0; i < NRequests; i++) {
+//|         curr = &reqs[i];
+//|         if (curr->m_state == StateInactive) {
+//|             res = i;
+//|             s_needsUpdate = true;
+//|             curr->m_state = StateActive;
+//|             curr->m_slowRate = rate;
+//|             break;
+//|         }
+//|     }
+//|     return static_cast<u32>(res) << 24;
+//| }
+#include <gf/gf_slow_manager.h>
+#include <types.h>
+#pragma force_active on
 u32 gfSlowManager::requestSlow(u8 rate) {
-    u8 res = 0xFF;
+    u8 index = 0xFF;
+    u8& res = index;
     SlowRequest* reqs = s_gfSlowManager.m_reqs;
     SlowRequest* curr;
     for (u8 i = 0; i < NRequests; i++) {
         curr = &reqs[i];
         if (curr->m_state == StateInactive) {
-            res = i;
             s_needsUpdate = true;
             curr->m_state = StateActive;
             curr->m_slowRate = rate;
+            res = i;
             break;
         }
     }
+done:
     return static_cast<u32>(res) << 24;
 }
+// decomp-orchestrator: end requestSlow__13gfSlowManagerFUc
 
 bool gfSlowManager::removeRequest(const u8& idx) {
     bool res = false;
