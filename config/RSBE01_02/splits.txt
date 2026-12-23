@@ -34639,6 +34639,10 @@ network/fn_8037A0A0.c:
 network/fn_8037A260.c:
 	.text       start:0x8037A260 end:0x8037A3A4
 
+network/fn_8037A3A4.c:
+	.text       start:0x8037A3A4 end:0x8037ABA0
+	.data       start:0x80490098 end:0x804900C0
+
 network/fn_8037ABA0.c:
 	.text       start:0x8037ABA0 end:0x8037AC14
 
