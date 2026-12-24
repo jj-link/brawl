@@ -9,15 +9,18 @@
 #include <so/kinetic/so_kinetic_energy.h>
 #include <so/link/so_link_module_impl.h>
 #include <so/link/so_link_event_presenter.h>
-#pragma force_active on
 
 using nw4r::math::VEC3;
 
 extern "C" {
-extern const float lbl_27_rodata_2628, lbl_27_rodata_262C;
 extern char lbl_27_data_2E5F8[], lbl_27_data_CDF8[];
 void* __dynamic_cast(void*, long, const void*, const void*, short);
 void fn_27_89DAC(int, soModuleAccesser*);
+}
+
+extern "C" {
+extern const float lbl_27_rodata_2628;
+extern const float lbl_27_rodata_262C;
 }
 
 struct TaskObjectBase {
@@ -162,4 +165,87 @@ extern "C" void fn_27_18EF58(void*, soModuleAccesser* self) {
         0x16, &Vec2f(lbl_27_rodata_2628, lbl_27_rodata_2628),
         &Vec3f(lbl_27_rodata_2628, lbl_27_rodata_2628, lbl_27_rodata_2628), self);
     reinterpret_cast<unsigned char*>(energy)[5] |= 0x80;
+}
+
+#pragma force_active off
+namespace {
+#define PSVECScale LocalScale
+#define PSVECNormalize LocalNormalize
+#define PSVECAdd LocalAdd
+#define PSVECDotProduct LocalDot
+#include <../src/revolution/MTX/vec.c>
+#undef PSVECDotProduct
+#undef PSVECAdd
+#undef PSVECNormalize
+#undef PSVECScale
+}
+#pragma force_active on
+#include <mt/mt_vector.h>
+
+static inline Vec3f ScaleVector(const Vec3f& in, float factor) {
+    Vec3f out;
+    LocalScale(reinterpret_cast<const Vec*>(&in), reinterpret_cast<Vec*>(&out), factor);
+    return out;
+}
+
+static inline void SubtractVector(register Vec3f* out, register const Vec3f* lhs,
+                                  register const Vec3f* rhs) {
+    register f32 fr4, fr3, fr2, fr1, fr0;
+    asm {
+        psq_l fr0, Vec3f.m_x(lhs), 0, 0
+        psq_l fr1, Vec3f.m_x(rhs), 0, 0
+        psq_l fr2, Vec3f.m_z(lhs), 1, 0
+        psq_l fr3, Vec3f.m_z(rhs), 1, 0
+        ps_sub fr0, fr0, fr1
+        ps_sub fr4, fr2, fr3
+        psq_st fr0, Vec3f.m_x(out), 0, 0
+        psq_st fr4, Vec3f.m_z(out), 1, 0
+    }
+}
+
+extern "C" void fn_8003DE70(VEC3*);
+
+extern "C" void fn_27_18F368(void*, soModuleAccesser* self) {
+    float a = self->getWorkManageModule().getFloat(0x21000008);
+    float b = self->getWorkManageModule().getFloat(0x21000007);
+
+    Vec3f target(b, a, lbl_27_rodata_2628);
+    Vec3f origin(self->getPostureModule().getPos());
+    Vec3f diff;
+    SubtractVector(&diff, &target, &origin);
+
+    float threshold = self->getWorkManageModule().getFloat(0x2100000a);
+    float len2 = diff.m_z * diff.m_z + (diff.m_x * diff.m_x + diff.m_y * diff.m_y);
+    float scale;
+
+    if ((float)(double)nw4r::ut::Abs(len2) <= lbl_27_rodata_262C) {
+        scale = lbl_27_rodata_2628;
+    } else {
+        scale = len2 * rsqrtf(len2);
+    }
+
+    Vec3f result;
+
+    if (scale < threshold) {
+        result.m_x = diff.m_x;
+        result.m_y = diff.m_y;
+    } else {
+        fn_8003DE70(reinterpret_cast<VEC3*>(&diff));
+        Vec3f scaled = ScaleVector(diff, threshold);
+        result.m_x = scaled.m_x;
+        result.m_y = scaled.m_y;
+        result.m_z = scaled.m_z;
+    }
+
+    soKineticEnergy* energy = static_cast<soKineticEnergy*>(__dynamic_cast(
+        self->getKineticModule().getEnergy(3), 0,
+        lbl_27_data_2E5F8, lbl_27_data_CDF8, 1));
+
+    Vec2f local(result.m_x, result.m_y);
+    *reinterpret_cast<Vec2f*>(reinterpret_cast<char*>(energy) + 8) = local;
+}
+
+extern "C" {
+const float lbl_27_rodata_2628 = 0.0f;
+const float lbl_27_rodata_262C = 1.1754943508222875e-38f;
 }
