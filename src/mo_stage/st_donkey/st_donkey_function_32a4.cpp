@@ -3,9 +3,10 @@
 #include <sr/sr_common.h>
 #include <gr/gr_calc_world_callback.h>
 
-extern "C" void fn_50_1F78(void*, const char*);
+struct Obj;
+extern "C" Obj* fn_50_1F78(Obj*, const char*);
 extern "C" char lbl_50_data_10D0[];
-extern "C" const float lbl_50_rodata_78;
+extern "C" const float lbl_50_rodata_78[3];
 
 struct Object_vptr_3c_base { char pad[0x3c]; };
 class Object_vptr_3c : public Object_vptr_3c_base {
@@ -95,9 +96,9 @@ struct Object {
     char storage[0x178];
 
     Object(const char* name) {
-        fn_50_1F78(this, name);
+        fn_50_1F78(reinterpret_cast<Obj*>(this), name);
         *(void**)((char*)this + 0x3c) = lbl_50_data_10D0;
-        float f = lbl_50_rodata_78;
+        float f = lbl_50_rodata_78[0];
         *(int*)((char*)this + 0x164) = 0;
         *(float*)((char*)this + 0x168) = f;
         *(float*)((char*)this + 0x16c) = f;
@@ -118,3 +119,180 @@ extern "C" Object* fn_50_32A4(void* a, const char* b, const char* c) {
     }
     return obj;
 }
+
+extern "C" {
+void* fn_50_2034(void*, int);
+void __dl__FPv(void*);
+}
+
+extern "C" void* fn_50_3390(void* p, int n) {
+    if (p) {
+        fn_50_2034(p, 0);
+        if (n > 0) {
+            __dl__FPv(p);
+        }
+    }
+    return p;
+}
+
+#include <mt/mt_vector.h>
+#include <gr/gr_yakumono.h>
+#include <nw4r/ut/ut_algorithm.h>
+#include <nw4r/math/math_arithmetic.h>
+
+struct MotionParameters {
+    char pad[0x40];
+    float speed;
+};
+
+struct Endpoints {
+    Vec3f first;
+    Vec3f second;
+};
+
+class DonkeyGround : public grYakumono {
+public:
+    virtual void* getStageData();
+    virtual void fn_50_20F4(float);
+    virtual void fn_50_37DC(float);
+    unsigned char state;
+    char pad3[3];
+    float timer;
+    char pad4[0x164 - 0x158];
+    Endpoints* endpoints;
+    float direction;
+    Vec3f position;
+};
+
+extern "C" void fn_8003DE70(nw4r::math::VEC3*);
+
+static inline void subtractEndpoints(register Vec3f* out, register const Vec3f* lhs,
+                                     register const Vec3f* rhs) {
+    register float resultZ, rhsZ, lhsZ, rhsXY, lhsXY;
+    asm {
+        psq_l lhsXY, Vec3f.m_x(lhs), 0, 0
+        psq_l rhsXY, Vec3f.m_x(rhs), 0, 0
+        psq_l lhsZ, Vec3f.m_z(lhs), 1, 0
+        psq_l rhsZ, Vec3f.m_z(rhs), 1, 0
+        ps_sub lhsXY, lhsXY, rhsXY
+        ps_sub resultZ, lhsZ, rhsZ
+        psq_st lhsXY, Vec3f.m_x(out), 0, 0
+        psq_st resultZ, Vec3f.m_z(out), 1, 0
+    }
+}
+
+extern "C" void fn_50_33E8(DonkeyGround* self, float delta) {
+    const float* constants = lbl_50_rodata_78;
+
+    if (!self->m_isUpdate)
+        return;
+
+    if (self->endpoints) {
+        MotionParameters* parameters = static_cast<MotionParameters*>(self->getStageData());
+        if (!parameters)
+            return;
+
+        self->timer -= delta;
+        if (self->timer < constants[0])
+            self->timer = constants[0];
+
+        switch (self->state) {
+        case 0: {
+            Endpoints* ep = self->endpoints;
+            if (ep->first.m_y == ep->second.m_y)
+                break;
+
+            Vec3f displacement;
+
+            if (self->direction > constants[0]) {
+                Vec3f tmp_pos;
+                subtractEndpoints(&tmp_pos, &ep->first, &ep->second);
+                displacement = tmp_pos;
+            }
+            if (self->direction < constants[0]) {
+                Vec3f tmp_neg;
+                ep = self->endpoints;
+                subtractEndpoints(&tmp_neg, &ep->second, &ep->first);
+                displacement = tmp_neg;
+            }
+
+            float magnitude = displacement.m_z * displacement.m_z +
+                (displacement.m_x * displacement.m_x +
+                 displacement.m_y * displacement.m_y);
+
+            if ((float)(double)nw4r::math::FAbs(magnitude) <= constants[1])
+                magnitude = constants[0];
+            else
+                magnitude = magnitude * rsqrtf(magnitude);
+
+            fn_8003DE70(reinterpret_cast<nw4r::math::VEC3*>(&displacement));
+
+            float absDir = nw4r::ut::Abs(self->direction);
+            float scale = magnitude * absDir;
+            displacement.m_x *= scale;
+            displacement.m_y *= scale;
+            displacement.m_z *= scale;
+
+            if (self->direction > constants[0]) {
+                float newY = self->endpoints->second.m_y + displacement.m_y;
+                float newZ = self->endpoints->second.m_z;
+                self->position.m_x = self->endpoints->second.m_x;
+                self->position.m_y = newY;
+                self->position.m_z = newZ;
+            }
+            if (self->direction < constants[0]) {
+                float newY = self->endpoints->first.m_y + displacement.m_y;
+                float newZ = self->endpoints->first.m_z;
+                self->position.m_x = self->endpoints->first.m_x;
+                self->position.m_y = newY;
+                self->position.m_z = newZ;
+            }
+
+            self->state = 1;
+            break;
+        }
+
+        case 1: {
+            if (self->direction > constants[0])
+                self->position.m_y += parameters->speed * delta;
+            if (self->direction < constants[0])
+                self->position.m_y -= parameters->speed * delta;
+
+            unsigned int reached = 0;
+            if (self->direction > constants[0] &&
+                self->position.m_y > self->endpoints->first.m_y)
+                reached = 1;
+            if (self->direction < constants[0] &&
+                self->position.m_y < self->endpoints->second.m_y)
+                reached = 1;
+
+            if (reached != 0 && reached == 1) {
+                self->setVisibility(0);
+                self->setEnableCollisionStatus(false);
+
+                if (self->direction > constants[0])
+                    self->position.m_y = self->endpoints->second.m_y;
+                if (self->direction < constants[0])
+                    self->position.m_y = self->endpoints->first.m_y;
+
+                self->state = 2;
+                self->timer = constants[2];
+            }
+            break;
+        }
+
+        case 2:
+            if (constants[0] == self->timer) {
+                self->setVisibility(1);
+                self->setEnableCollisionStatus(true);
+                self->state = 1;
+            }
+            break;
+        }
+    }
+
+    self->fn_50_20F4(delta);
+    self->fn_50_37DC(delta);
+}
+
+extern "C" const float lbl_50_rodata_78[3] = {0.0f, 1.1754944e-38f, 1.0f};
