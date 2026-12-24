@@ -77,14 +77,54 @@ void utRelocate::locateExtern(const char* externName, void* addr) {
 // NONMATCHING regswaps
 // Resolve all undefined references in this utRelocate against
 // the symbols defined in other
+// decomp-orchestrator: begin resolveReference__10utRelocateFPC10utRelocate
+// decomp-orchestrator: it replaces the file's own definition:
+//| void utRelocate::resolveReference(const utRelocate* other) {
+//|     for (s32 i = 0; i < m_hdr.nImports; i++) {
+//|         const char* importName = getImportName(i, m_hdr.nImports);
+//|         if (importName) {
+//|             void* addr = reinterpret_cast<void*>(other->getPublicAddress(importName));
+//|             if (!addr)
+//|                 OSReport("utRelocate: not found symbol! ->[%s] \n", importName);
+//|             locateExtern(importName, addr);
+//|         }
+//|     }
+//| }
+#include <cstring>
+#include <revolution/OS.h>
+#include <types.h>
+#include <ut/ut_relocate.h>
+#pragma force_active on
 void utRelocate::resolveReference(const utRelocate* other) {
-    for (s32 i = 0; i < m_hdr.nImports; i++) {
-        const char* importName = getImportName(i, m_hdr.nImports);
+    extern const char lbl_8042B5D4[];
+    u32 j;
+    u32 importOffset;
+    void* addr;
+    u32 symbolOffset;
+    s32 i;
+    u32 count;
+    const DATSymbol* sym;
+    for (i = 0, importOffset = 0; i < m_hdr.nImports; importOffset += sizeof(DATImport), ++i) {
+        const char* importName;
+        if (i < 0 || m_hdr.nImports <= i)
+            importName = nullptr;
+        else
+            importName = m_strtabStart + reinterpret_cast<const DATImport*>(reinterpret_cast<const char*>(m_importStart) + importOffset)->name;
         if (importName) {
-            void* addr = reinterpret_cast<void*>(other->getPublicAddress(importName));
+            count = other->m_hdr.nSymbols;
+            for (j = 0, symbolOffset = 0; j < count; symbolOffset += sizeof(DATSymbol), ++j) {
+                sym = other->m_symtabStart;
+                if (!std::strcmp(other->m_strtabStart + reinterpret_cast<const DATSymbol*>(reinterpret_cast<const char*>(sym) + symbolOffset)->name, importName)) {
+                    addr = other->m_dataStart + sym[j].offset;
+                    goto found;
+                }
+            }
+            addr = nullptr;
+        found:
             if (!addr)
-                OSReport("utRelocate: not found symbol! ->[%s] \n", importName);
+                OSReport(lbl_8042B5D4, importName);
             locateExtern(importName, addr);
         }
     }
 }
+// decomp-orchestrator: end resolveReference__10utRelocateFPC10utRelocate
