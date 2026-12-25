@@ -30,3 +30,25 @@ extern "C" void fn_2_35994(Self* self) {
         lbl_2_rodata_1408.func(self);
     self->obj->state = 6;
 }
+#include <types.h>
+#include <ef/ef_screen.h>
+extern "C" const float lbl_2_rodata_14C8;
+struct Sub {
+    char pad[0x1D0];
+    int unk1D0;
+};
+struct Arg {
+    char pad[0x40];
+    Sub* unk40;
+};
+extern "C" void fn_2_35AE8(Arg* arg0) {
+    GXColor color;
+    arg0->unk40->unk1D0 = 32;
+    color.b = 0;
+    color.g = 0;
+    color.r = 0;
+    float duration = lbl_2_rodata_14C8;
+    color.a = 0xFF;
+    GXColor copy = color;
+    g_efScreen->requestFill(duration, 7, 0x80, &copy);
+}
