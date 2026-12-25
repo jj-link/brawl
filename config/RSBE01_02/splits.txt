@@ -25867,6 +25867,11 @@ havok/fn_80294D68.cpp:
 havok/fn_80294DAC.cpp:
 	.text       start:0x80294DAC end:0x80294DD4
 
+havok/fn_80294DD4.cpp:
+	.text       start:0x80294DD4 end:0x80295068
+	extab       start:0x80006698 end:0x800066A0
+	extabindex  start:0x800099F4 end:0x80009A00
+
 havok/fn_80295068.cpp:
 	.text       start:0x80295068 end:0x8029507C
 
