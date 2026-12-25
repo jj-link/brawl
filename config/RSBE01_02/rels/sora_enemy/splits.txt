@@ -3399,6 +3399,10 @@ mo_enemy/sora_enemy/sora_enemy_function_346f4.cpp:
 mo_enemy/sora_enemy/sora_enemy_function_34700.cpp:
 	.text       start:0x00034700 end:0x00034728
 
+mo_enemy/sora_enemy/sora_enemy_function_34728.cpp:
+	.text       start:0x00034728 end:0x00034784
+	.ctors      start:0x0000001C end:0x00000020
+
 mo_enemy/sora_enemy/sora_enemy_function_34784.cpp:
 	.text       start:0x00034784 end:0x00034790
 
