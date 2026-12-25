@@ -1709,6 +1709,10 @@ mo_fighter/ft_dedede/ft_dedede_function_10b18.cpp:
 mo_fighter/ft_dedede/ft_dedede_function_10d20.cpp:
 	.text       start:0x00010D20 end:0x00010D60
 
+mo_fighter/ft_dedede/ft_dedede_function_10d60.cpp:
+	.text       start:0x00010D60 end:0x00010DC8
+	.ctors      start:0x0000001C end:0x00000020
+
 mo_fighter/ft_dedede/ft_dedede_function_10dc8.cpp:
 	.text       start:0x00010DC8 end:0x00010DD4
 
@@ -1732,6 +1736,10 @@ mo_fighter/ft_dedede/ft_dedede_function_111a0.cpp:
 
 mo_fighter/ft_dedede/ft_dedede_function_11268.cpp:
 	.text       start:0x00011268 end:0x000112A8
+
+mo_fighter/ft_dedede/ft_dedede_function_112a8.cpp:
+	.text       start:0x000112A8 end:0x00011310
+	.ctors      start:0x00000020 end:0x00000024
 
 mo_fighter/ft_dedede/ft_dedede_function_11310.cpp:
 	.text       start:0x00011310 end:0x00011320
@@ -1794,6 +1802,10 @@ mo_fighter/ft_dedede/ft_dedede_function_120dc.cpp:
 
 mo_fighter/ft_dedede/ft_dedede_function_1213c.cpp:
 	.text       start:0x0001213C end:0x0001217C
+
+mo_fighter/ft_dedede/ft_dedede_function_1217c.cpp:
+	.text       start:0x0001217C end:0x000121E4
+	.ctors      start:0x0000002C end:0x00000030
 
 mo_fighter/ft_dedede/ft_dedede_function_121e4.cpp:
 	.text       start:0x000121E4 end:0x00012204

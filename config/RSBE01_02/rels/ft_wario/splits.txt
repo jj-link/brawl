@@ -2760,6 +2760,10 @@ mo_fighter/ft_wario/ft_wario_function_1a088.cpp:
 mo_fighter/ft_wario/ft_wario_function_1a3d8.cpp:
 	.text       start:0x0001A3D8 end:0x0001A418
 
+mo_fighter/ft_wario/ft_wario_function_1a418.cpp:
+	.text       start:0x0001A418 end:0x0001A480
+	.ctors      start:0x00000064 end:0x00000068
+
 mo_fighter/ft_wario/ft_wario_function_1a480.cpp:
 	.text       start:0x0001A480 end:0x0001A490
 

@@ -1623,6 +1623,10 @@ mo_fighter/ft_robot/ft_robot_function_101f8.cpp:
 mo_fighter/ft_robot/ft_robot_function_1038c.cpp:
 	.text       start:0x0001038C end:0x000103CC
 
+mo_fighter/ft_robot/ft_robot_function_103cc.cpp:
+	.text       start:0x000103CC end:0x00010434
+	.ctors      start:0x00000014 end:0x00000018
+
 mo_fighter/ft_robot/ft_robot_function_10434.cpp:
 	.text       start:0x00010434 end:0x00010444
 

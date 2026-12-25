@@ -2016,6 +2016,10 @@ mo_fighter/ft_kirby/ft_kirby_function_16014.cpp:
 mo_fighter/ft_kirby/ft_kirby_function_1609c.cpp:
 	.text       start:0x0001609C end:0x000160DC
 
+mo_fighter/ft_kirby/ft_kirby_function_160dc.cpp:
+	.text       start:0x000160DC end:0x00016144
+	.ctors      start:0x00000010 end:0x00000014
+
 mo_fighter/ft_kirby/ft_kirby_function_16144.cpp:
 	.text       start:0x00016144 end:0x00016150
 
@@ -2039,6 +2043,10 @@ mo_fighter/ft_kirby/ft_kirby_function_16764.cpp:
 
 mo_fighter/ft_kirby/ft_kirby_function_16810.cpp:
 	.text       start:0x00016810 end:0x00016850
+
+mo_fighter/ft_kirby/ft_kirby_function_16850.cpp:
+	.text       start:0x00016850 end:0x000168B8
+	.ctors      start:0x00000014 end:0x00000018
 
 mo_fighter/ft_kirby/ft_kirby_function_168b8.cpp:
 	.text       start:0x000168B8 end:0x000168C8
@@ -2251,6 +2259,10 @@ mo_fighter/ft_kirby/ft_kirby_function_1c0f8.cpp:
 
 mo_fighter/ft_kirby/ft_kirby_function_1c18c.cpp:
 	.text       start:0x0001C18C end:0x0001C1CC
+
+mo_fighter/ft_kirby/ft_kirby_function_1c1cc.cpp:
+	.text       start:0x0001C1CC end:0x0001C234
+	.ctors      start:0x00000028 end:0x0000002C
 
 mo_fighter/ft_kirby/ft_kirby_function_1c234.cpp:
 	.text       start:0x0001C234 end:0x0001C244
