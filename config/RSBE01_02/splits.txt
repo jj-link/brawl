@@ -32162,6 +32162,11 @@ havok/fn_8032A008.cpp:
 	extab       start:0x80008FB4 end:0x80008FBC
 	extabindex  start:0x8000BEF0 end:0x8000BEFC
 
+havok/fn_8032A0EC.cpp:
+	.text       start:0x8032A0EC end:0x8032A22C
+	extab       start:0x80008FBC end:0x80008FC4
+	extabindex  start:0x8000BEFC end:0x8000BF08
+
 havok/fn_8032A22C.cpp:
 	extab       start:0x80008FC4 end:0x80008FCC
 	extabindex  start:0x8000BF08 end:0x8000BF14
