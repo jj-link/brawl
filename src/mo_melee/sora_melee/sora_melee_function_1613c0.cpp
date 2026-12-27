@@ -85,3 +85,18 @@ extern "C" void fn_27_1614D8(
 
     fn_27_89D08(0, accesser, 5, &motion2, &rotation2);
 }
+extern "C" {
+extern const float lbl_27_rodata_1FC0;
+void fn_27_89D08(int, soModuleAccesser*, int, Vec2f*, Vec3f*);
+void fn_27_1615F0(int, int, const Vec2f* p, soModuleAccesser* acc) {
+    const float speed = p->m_x;
+    Vec2f first;
+    first.m_x = speed;
+    Vec3f b(lbl_27_rodata_1FC0, lbl_27_rodata_1FC0, lbl_27_rodata_1FC0);
+    first.m_y = lbl_27_rodata_1FC0;
+    fn_27_89D08(2, acc, 0, &first, &b);
+    Vec3f other(lbl_27_rodata_1FC0, lbl_27_rodata_1FC0, lbl_27_rodata_1FC0);
+    Vec2f second(lbl_27_rodata_1FC0, lbl_27_rodata_1FC0);
+    fn_27_89D08(0, acc, 8, &second, &other);
+}
+}
