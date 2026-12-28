@@ -4,6 +4,11 @@ Historical records preserved from `PLAN.md`. Checkpoints, assignments, next acti
 
 ## ft_dedede: 1 functions
 
+- Matched 1 functions in `ft_dedede` with decomp-orchestrator: twin 1.
+- Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
+
+## ft_dedede: 1 functions
+
 - Matched 1 functions in `ft_dedede` with decomp-orchestrator: sol 1.
 - Each matched the original in the full build, and the build's hash check passed. `thunk` entries are compiler-generated multiple-inheritance thunks written as standalone C.
 
