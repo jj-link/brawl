@@ -25725,6 +25725,11 @@ RVL_SDK/fn_8028C678.c:
 RVL_SDK/fn_8028CFA4.c:
 	.text       start:0x8028CFA4 end:0x8028CFAC
 
+RVL_SDK/fn_8028CFAC.c:
+	.text       start:0x8028CFAC end:0x8028D184
+	extab       start:0x800065A0 end:0x800065A8
+	extabindex  start:0x80009880 end:0x8000988C
+
 RVL_SDK/fn_8028D184.c:
 	.text       start:0x8028D184 end:0x8028D18C
 
