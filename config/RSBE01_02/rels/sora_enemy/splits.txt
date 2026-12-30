@@ -1424,6 +1424,11 @@ mo_enemy/sora_enemy/sora_enemy_function_137d8.cpp:
 mo_enemy/sora_enemy/sora_enemy_function_13818.cpp:
 	.text       start:0x00013818 end:0x00013878
 
+mo_enemy/sora_enemy/sora_enemy_function_13878.cpp:
+	.text       start:0x00013878 end:0x000152CC
+	.rodata     start:0x00000C18 end:0x00000C38
+	.data       start:0x00002528 end:0x00002618
+
 mo_enemy/sora_enemy/sora_enemy_function_152cc.cpp:
 	.text       start:0x000152CC end:0x00015324
 
