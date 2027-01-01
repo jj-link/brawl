@@ -31649,6 +31649,11 @@ havok/fn_8030B338.cpp:
 	extabindex  start:0x8000B878 end:0x8000B884
 	.text       start:0x8030B338 end:0x8030B6BC
 
+havok/fn_8030B6BC.cpp:
+	.text       start:0x8030B6BC end:0x8030B884
+	extab       start:0x80008918 end:0x80008920
+	extabindex  start:0x8000B884 end:0x8000B890
+
 havok/fn_8030B884.cpp:
 	.text       start:0x8030B884 end:0x8030BFB8
 	extab       start:0x80008920 end:0x80008938
